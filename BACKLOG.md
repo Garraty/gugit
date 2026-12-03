@@ -34,3 +34,7 @@
 Данные рабочей копии уже обновляются в фоне. Для отображения можно переиспользовать `ChangeCollectionView` из Local Changes. Основная работа — добавить отдельное состояние в панель истории и при выборе файла подставлять diff для нужного состояния (`staged` или `unstaged`).
 
 Исходники — [Dashboard](src/Views/Repository.axaml#L651), [панель истории](src/Views/Histories.axaml), [обновление рабочей копии](src/ViewModels/Repository.cs#L1464), [дерево в Local Changes](src/Views/WorkingCopy.axaml#L158).
+
+## 5. Фокус на первом unstaged-файле при переходе в Local Changes
+
+При каждом переключении на Local Changes переводить клавиатурный фокус на первый файл в списке Unstaged Changes, если в списке есть файлы.
