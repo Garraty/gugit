@@ -8,6 +8,20 @@
 
 Исходники — [ChromelessWindow.cs](src/Views/ChromelessWindow.cs#L106), [Preferences.axaml.cs](src/Views/Preferences.axaml.cs#L136), [Launcher.axaml.cs](src/Views/Launcher.axaml.cs#L297), [LauncherPage.cs](src/ViewModels/LauncherPage.cs#L108).
 
+## 4. Изменения рабочей копии в Dashboard и модальное окно Local Changes
+
+**Выполнено.**
+
+**Средняя сложность.**
+
+Закрепить над графом Dashboard строку «Рабочая копия» с отдельными счётчиками Unstaged и Staged и кнопкой «Открыть изменения». Счётчики обновляются вместе с данными рабочей копии. Если часть правок файла добавлена в индекс, а часть ещё нет, файл учитывается в обоих счётчиках. Вкладка Changes показывает diff выбранного коммита или пары веток.
+
+Перенести содержимое страницы Local Changes в отдельное модальное окно с изменяемым размером. В окне слева находятся списки Unstaged и Staged, справа — diff, внизу — поле сообщения и кнопки коммита. Дерево веток и тегов остаётся в основном окне. Пока Local Changes открыто, основное окно недоступно для взаимодействия. После закрытия восстанавливается фокус в основном окне, а выбор в графе и позиция прокрутки Dashboard сохраняются.
+
+Переиспользовать существующую панель `WorkingCopy` и её данные. Кнопка «Открыть изменения», текущее сочетание для Local Changes и кнопка разрешения конфликтов открывают это окно. Подтверждения Discard, Stash и других операций открываются поверх Local Changes. Доработки Local Changes из пунктов 5–7 относятся к новому окну.
+
+Исходники — [Dashboard](src/Views/Repository.axaml#L651), [панель WorkingCopy](src/Views/Repository.axaml#L858), [обновление рабочей копии](src/ViewModels/Repository.cs#L1464), [клавиатурный переход](src/Views/Launcher.axaml.cs#L262), [переход к конфликтам](src/Views/Repository.axaml.cs#L112).
+
 ## 6. Открытие окна Local Changes по Ctrl+Space
 
 **Выполнено.** В Dashboard сочетание `Ctrl+Space` открывает окно Local Changes.
