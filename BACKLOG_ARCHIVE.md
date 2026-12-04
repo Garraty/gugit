@@ -22,6 +22,10 @@
 
 Исходники — [Dashboard](src/Views/Repository.axaml#L651), [панель WorkingCopy](src/Views/Repository.axaml#L858), [обновление рабочей копии](src/ViewModels/Repository.cs#L1464), [клавиатурный переход](src/Views/Launcher.axaml.cs#L262), [переход к конфликтам](src/Views/Repository.axaml.cs#L112).
 
+## 5. Фокус на первом файле при открытии Local Changes
+
+**Выполнено.** При открытии Local Changes выделяется первый видимый файл в Unstaged. Если Unstaged пуст, фокус переходит на первый видимый файл в Staged. В режиме дерева пропускаются папки. Если оба списка пусты, сохраняется обычный фокус окна.
+
 ## 6. Открытие окна Local Changes по Ctrl+Space
 
 **Выполнено.** В Dashboard сочетание `Ctrl+Space` открывает окно Local Changes.

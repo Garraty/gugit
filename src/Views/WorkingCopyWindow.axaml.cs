@@ -1,8 +1,10 @@
+using System;
 using System.Threading.Tasks;
 
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 
 namespace SourceGit.Views
 {
@@ -38,6 +40,17 @@ namespace SourceGit.Views
                 if (previousFocus is { IsEffectivelyVisible: true } && TopLevel.GetTopLevel(previousFocus) == owner)
                     previousFocus.Focus();
             }
+        }
+
+        protected override void OnOpened(EventArgs e)
+        {
+            base.OnOpened(e);
+
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (IsVisible)
+                    WorkingCopyContent.FocusFirstFile();
+            }, DispatcherPriority.Loaded);
         }
 
         private static void SuppressLocalChangesShortcut(object sender, KeyEventArgs e)

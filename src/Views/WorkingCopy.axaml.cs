@@ -17,6 +17,12 @@ namespace SourceGit.Views
             InitializeComponent();
         }
 
+        internal void FocusFirstFile()
+        {
+            if (!UnstagedChangesView.TryFocusFirstFile())
+                StagedChangesView.TryFocusFirstFile();
+        }
+
         private void OnMainLayoutSizeChanged(object sender, SizeChangedEventArgs e)
         {
             if (sender is not Grid grid)

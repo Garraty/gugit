@@ -37,6 +37,20 @@ namespace SourceGit.Views
     {
         protected override Type StyleKeyOverride => typeof(ListBox);
 
+        internal bool TryFocusFirstFile()
+        {
+            foreach (var item in Items)
+            {
+                if (item is Models.Change or ViewModels.ChangeTreeNode { IsFolder: false })
+                {
+                    Select(item);
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         protected override void OnKeyDown(KeyEventArgs e)
         {
             if (SelectedItems is [ViewModels.ChangeTreeNode node] && e.KeyModifiers == KeyModifiers.None)
@@ -263,6 +277,9 @@ namespace SourceGit.Views
 
             return null;
         }
+
+        internal bool TryFocusFirstFile() =>
+            this.FindDescendantOfType<ChangeCollectionContainer>()?.TryFocusFirstFile() == true;
 
         public void TakeFocus()
         {

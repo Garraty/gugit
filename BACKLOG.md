@@ -19,10 +19,6 @@
 
 Исходники — [RepositoryToolbar.axaml](src/Views/RepositoryToolbar.axaml#L92), [Launcher.axaml.cs](src/Views/Launcher.axaml.cs#L129), [App.axaml](src/App.axaml#L42), [ExternalTool.cs](src/Models/ExternalTool.cs#L124), [Hotkeys.axaml](src/Views/Hotkeys.axaml#L42).
 
-## 5. Фокус на первом файле при открытии Local Changes
-
-При каждом открытии окна Local Changes переводить клавиатурный фокус на первый файл в списке Unstaged. Если этот список пуст, фокусировать первый файл в Staged. Если оба списка пусты, сохранять текущее поведение фокуса.
-
 ## 7. Редактирование файлов в панели просмотра изменений
 
 На вкладке Local Changes дать возможность редактировать файл рабочей копии прямо в панели просмотра diff и сохранять правки в файл.
