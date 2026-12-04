@@ -25,7 +25,6 @@ namespace SourceGit.Views
             // Set the panel's context before it can inherit the window's LauncherPage context.
             window.WorkingCopyContent.DataContext = repo.WorkingCopy;
             window.DataContext = page;
-            repo.ShouldOpenWorkingCopyOnLoad = false;
             page.IsWorkingCopyOpen = true;
 
             try

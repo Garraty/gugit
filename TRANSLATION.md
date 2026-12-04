@@ -1253,7 +1253,6 @@ This document shows the translation status of each locale file in the repository
 - Text.Preferences.General.CheckRepositoryStatusOnWelcome
 - Text.Preferences.General.DateFormat
 - Text.Preferences.General.EnableCompactFolders
-- Text.Preferences.General.ShowChangesPageByDefault
 - Text.Preferences.General.ShowChangesTabInCommitDetailByDefault
 - Text.Preferences.General.ShowRelativeTimeInGraph
 - Text.Preferences.General.ShowTagsInGraph
@@ -1741,7 +1740,6 @@ This document shows the translation status of each locale file in the repository
 - Text.Preferences.DiffMerge.MergeArgs.Tip
 - Text.Preferences.General.CheckRepositoryStatusOnWelcome
 - Text.Preferences.General.EnableCompactFolders
-- Text.Preferences.General.ShowChangesPageByDefault
 - Text.Preferences.General.ShowChangesTabInCommitDetailByDefault
 - Text.Preferences.General.ShowRelativeTimeInGraph
 - Text.Preferences.General.Use24Hours
@@ -2189,7 +2187,6 @@ This document shows the translation status of each locale file in the repository
 - Text.Preferences.DiffMerge.MergeArgs.Tip
 - Text.Preferences.General.CheckRepositoryStatusOnWelcome
 - Text.Preferences.General.EnableCompactFolders
-- Text.Preferences.General.ShowChangesPageByDefault
 - Text.Preferences.General.ShowChangesTabInCommitDetailByDefault
 - Text.Preferences.General.ShowRelativeTimeInGraph
 - Text.Preferences.General.Use24Hours

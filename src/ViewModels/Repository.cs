@@ -125,8 +125,6 @@ namespace SourceGit.ViewModels
             get => SelectedViewIndex == 1;
         }
 
-        internal bool ShouldOpenWorkingCopyOnLoad { get; set; }
-
         public string Filter
         {
             get => _filter;
@@ -564,7 +562,6 @@ namespace SourceGit.ViewModels
             _histories = new Histories(this);
             _workingCopy = new WorkingCopy(this) { CommitMessage = _uiStates.LastCommitMessage };
             _stashesPage = new StashesPage(this);
-            ShouldOpenWorkingCopyOnLoad = !IsBare && Preferences.Instance.ShowLocalChangesByDefault;
             _lastFetchTime = DateTime.Now;
             _autoFetchTimer = new Timer(AutoFetchByTimer, null, 5000, 5000);
             RefreshAll();

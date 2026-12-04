@@ -1,11 +1,9 @@
 using System;
-using System.Threading.Tasks;
 
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 namespace SourceGit.Views
@@ -92,15 +90,6 @@ namespace SourceGit.Views
         {
             base.OnLoaded(e);
             UpdateLeftSidebarLayout();
-
-            if (DataContext is ViewModels.Repository { ShouldOpenWorkingCopyOnLoad: true } repo)
-            {
-                Dispatcher.UIThread.Post(async () =>
-                {
-                    if (IsLoaded && ReferenceEquals(DataContext, repo))
-                        await OpenWorkingCopyAsync();
-                }, DispatcherPriority.Background);
-            }
         }
 
         private async void OnOpenConfigure(object sender, RoutedEventArgs e)
@@ -123,18 +112,11 @@ namespace SourceGit.Views
         private async void OnOpenWorkingCopy(object sender, RoutedEventArgs e)
         {
             e.Handled = true;
-            await OpenWorkingCopyAsync();
-        }
-
-        private Task OpenWorkingCopyAsync()
-        {
             if (TopLevel.GetTopLevel(this) is Launcher owner &&
                 this.FindAncestorOfType<LauncherPage>() is { DataContext: ViewModels.LauncherPage page })
             {
-                return WorkingCopyWindow.ShowAsync(owner, page);
+                await WorkingCopyWindow.ShowAsync(owner, page);
             }
-
-            return Task.CompletedTask;
         }
 
         private async void OnAbortInProgress(object sender, RoutedEventArgs e)
