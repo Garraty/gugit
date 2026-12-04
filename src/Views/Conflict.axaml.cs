@@ -1,7 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.VisualTree;
 
 namespace SourceGit.Views
 {
@@ -14,9 +13,13 @@ namespace SourceGit.Views
 
         private void OnPressedSHA(object sender, PointerPressedEventArgs e)
         {
-            var repoView = this.FindAncestorOfType<Repository>();
-            if (repoView is { DataContext: ViewModels.Repository repo } && sender is TextBlock text)
+            if (this.FindRepository() is { } repo && sender is TextBlock text)
+            {
+                if (TopLevel.GetTopLevel(this) is WorkingCopyWindow window)
+                    window.Close();
+
                 repo.NavigateToCommit(text.Text);
+            }
 
             e.Handled = true;
         }

@@ -1,0 +1,29 @@
+<v:ChromelessWindow xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="using:SourceGit.ViewModels"
+                    xmlns:v="using:SourceGit.Views"
+                    x:Class="SourceGit.Views.WorkingCopyWindow"
+                    x:DataType="vm:LauncherPage"
+                    x:Name="ThisWindow"
+                    Icon="/App.ico"
+                    Title="{DynamicResource Text.WorkingCopy}"
+                    Width="1100" Height="720" MinWidth="800" MinHeight="520"
+                    WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="Auto,*">
+    <Grid Grid.Row="0" Height="28" IsVisible="{Binding !#ThisWindow.UseSystemWindowFrame}">
+      <Border Background="{DynamicResource Brush.TitleBar}"
+              BorderThickness="0,0,0,1" BorderBrush="{DynamicResource Brush.Border2}"
+              DoubleTapped="MaximizeOrRestoreWindow"
+              PointerPressed="BeginMoveWindow"/>
+
+      <TextBlock Classes="bold" HorizontalAlignment="Center" VerticalAlignment="Center"
+                 Text="{DynamicResource Text.WorkingCopy}"/>
+      <v:CaptionButtons HorizontalAlignment="Right" IsVisible="{OnPlatform True, macOS=False}"/>
+    </Grid>
+
+    <Border Grid.Row="1" IsEnabled="{Binding Popup, Converter={x:Static ObjectConverters.IsNull}}">
+      <v:WorkingCopy x:Name="WorkingCopyContent"/>
+    </Border>
+    <v:LauncherPageOverlay Grid.Row="1"/>
+  </Grid>
+</v:ChromelessWindow>

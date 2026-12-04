@@ -95,7 +95,6 @@ namespace SourceGit.ViewModels
                 if (SetProperty(ref _selectedViewIndex, value))
                 {
                     OnPropertyChanged(nameof(IsDashboardVisible));
-                    OnPropertyChanged(nameof(IsWorkingCopyVisible));
                     OnPropertyChanged(nameof(IsStashesVisible));
                 }
             }
@@ -121,15 +120,12 @@ namespace SourceGit.ViewModels
             get => SelectedViewIndex == 0;
         }
 
-        public bool IsWorkingCopyVisible
+        public bool IsStashesVisible
         {
             get => SelectedViewIndex == 1;
         }
 
-        public bool IsStashesVisible
-        {
-            get => SelectedViewIndex == 2;
-        }
+        internal bool ShouldOpenWorkingCopyOnLoad { get; set; }
 
         public string Filter
         {
@@ -270,6 +266,18 @@ namespace SourceGit.ViewModels
         {
             get => _localChangesCount;
             private set => SetProperty(ref _localChangesCount, value);
+        }
+
+        public int UnstagedChangesCount
+        {
+            get => _unstagedChangesCount;
+            private set => SetProperty(ref _unstagedChangesCount, value);
+        }
+
+        public int StagedChangesCount
+        {
+            get => _stagedChangesCount;
+            private set => SetProperty(ref _stagedChangesCount, value);
         }
 
         public int StashesCount
@@ -556,7 +564,7 @@ namespace SourceGit.ViewModels
             _histories = new Histories(this);
             _workingCopy = new WorkingCopy(this) { CommitMessage = _uiStates.LastCommitMessage };
             _stashesPage = new StashesPage(this);
-            _selectedViewIndex = Preferences.Instance.ShowLocalChangesByDefault ? 1 : 0;
+            ShouldOpenWorkingCopyOnLoad = !IsBare && Preferences.Instance.ShowLocalChangesByDefault;
             _lastFetchTime = DateTime.Now;
             _autoFetchTimer = new Timer(AutoFetchByTimer, null, 5000, 5000);
             RefreshAll();
@@ -1482,6 +1490,16 @@ namespace SourceGit.ViewModels
 
                 changes.Sort((l, r) => Models.NumericSort.Compare(l.Path, r.Path));
 
+                var unstagedCount = 0;
+                var stagedCount = 0;
+                foreach (var change in changes)
+                {
+                    if (change.WorkTree != Models.ChangeState.None)
+                        unstagedCount++;
+                    if (change.Index != Models.ChangeState.None)
+                        stagedCount++;
+                }
+
                 Dispatcher.UIThread.Post(() =>
                 {
                     if (token.IsCancellationRequested)
@@ -1489,6 +1507,8 @@ namespace SourceGit.ViewModels
 
                     _workingCopy.SetData(changes);
                     LocalChangesCount = changes.Count;
+                    UnstagedChangesCount = unstagedCount;
+                    StagedChangesCount = stagedCount;
                     OnPropertyChanged(nameof(InProgressContext));
                     GetOwnerPage()?.ChangeDirtyState(Models.DirtyState.HasLocalChanges, changes.Count == 0);
                 });
@@ -2097,6 +2117,8 @@ namespace SourceGit.ViewModels
 
         private int _localBranchesCount = 0;
         private int _localChangesCount = 0;
+        private int _unstagedChangesCount;
+        private int _stagedChangesCount;
         private int _stashesCount = 0;
 
         private string _filter = string.Empty;

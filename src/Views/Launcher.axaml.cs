@@ -260,11 +260,11 @@ namespace SourceGit.Views
                             e.Handled = true;
                             return;
                         case Key.D2 or Key.NumPad2:
-                            repo.SelectedViewIndex = 1;
                             e.Handled = true;
+                            await WorkingCopyWindow.ShowAsync(this, vm.ActivePage);
                             return;
-                        case Key.D3 or Key.NumPad3:
-                            repo.SelectedViewIndex = 2;
+                        case Key.D3 or Key.NumPad3 when !repo.IsBare:
+                            repo.SelectedViewIndex = 1;
                             e.Handled = true;
                             return;
                         case Key.P when e.KeyModifiers.HasFlag(KeyModifiers.Shift):

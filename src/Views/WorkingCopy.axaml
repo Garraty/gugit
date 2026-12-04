@@ -26,15 +26,8 @@
 
       <!-- Search Filter -->
       <Border Grid.Row="0" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource Brush.Border0}">
-        <Grid ColumnDefinitions="Auto,*,Auto,Auto">
-          <ToggleButton Grid.Column="0"
-                        Classes="sidebar_expander"
-                        Width="32"
-                        VerticalAlignment="Center"
-                        IsVisible="{Binding Source={x:Static vm:Preferences.Instance}, Path=Layout.IsSidebarCollapsedInLocalChanges, Mode=OneWay}"
-                        IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=Layout.IsSidebarCollapsedInLocalChanges, Mode=TwoWay}"/>
-          
-          <TextBox Grid.Column="1"
+        <Grid ColumnDefinitions="*,Auto,Auto">
+          <TextBox Grid.Column="0"
                    x:Name="LocalChangesSearchBox"
                    Height="24"
                    Margin="4,0"
@@ -67,7 +60,7 @@
             </TextBox.InnerRightContent>
           </TextBox>
 
-          <Button Grid.Column="2"
+          <Button Grid.Column="1"
                   Classes="icon_button"
                   VerticalAlignment="Center"
                   Command="{Binding DiscardAllChanges}"
@@ -75,7 +68,7 @@
             <Path Width="14" Height="14" Data="{StaticResource Icons.Undo}"/>
           </Button>
           
-          <v:ChangeViewModeSwitcher Grid.Column="3"
+          <v:ChangeViewModeSwitcher Grid.Column="2"
                                     Width="26"
                                     VerticalAlignment="Center"
                                     ViewMode="{Binding Source={x:Static vm:Preferences.Instance}, Path=ChangeViewMode, Mode=TwoWay}"/>

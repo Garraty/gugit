@@ -1,0 +1,73 @@
+using System.Threading.Tasks;
+
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+
+namespace SourceGit.Views
+{
+    public partial class WorkingCopyWindow : ChromelessWindow
+    {
+        public WorkingCopyWindow()
+        {
+            InitializeComponent();
+            AddHandler(KeyDownEvent, OnEscape, RoutingStrategies.Bubble, handledEventsToo: true);
+        }
+
+        public static async Task ShowAsync(Launcher owner, ViewModels.LauncherPage page)
+        {
+            if (!owner.IsVisible || owner.DataContext is not ViewModels.Launcher launcher || launcher.ActivePage != page ||
+                page.Data is not ViewModels.Repository { IsBare: false } repo || page.IsWorkingCopyOpen || page.Popup != null)
+                return;
+
+            var previousFocus = owner.FocusManager?.GetFocusedElement() as Control;
+            var window = new WorkingCopyWindow();
+            // Set the panel's context before it can inherit the window's LauncherPage context.
+            window.WorkingCopyContent.DataContext = repo.WorkingCopy;
+            window.DataContext = page;
+            repo.ShouldOpenWorkingCopyOnLoad = false;
+            page.IsWorkingCopyOpen = true;
+
+            try
+            {
+                await window.ShowDialog(owner);
+            }
+            finally
+            {
+                page.IsWorkingCopyOpen = false;
+                if (previousFocus is { IsEffectivelyVisible: true } && TopLevel.GetTopLevel(previousFocus) == owner)
+                    previousFocus.Focus();
+            }
+        }
+
+        private void OnEscape(object sender, KeyEventArgs e)
+        {
+            if (e is not { Key: Key.Escape, KeyModifiers: KeyModifiers.None })
+                return;
+
+            if (DataContext is ViewModels.LauncherPage { Popup: not null } page)
+                page.CancelPopup();
+            else
+                Close();
+
+            e.Handled = true;
+        }
+
+        protected override void OnClosing(WindowClosingEventArgs e)
+        {
+            base.OnClosing(e);
+
+            if (DataContext is not ViewModels.LauncherPage page)
+                return;
+
+            if (e.CloseReason is WindowCloseReason.WindowClosing or WindowCloseReason.Undefined &&
+                (page.Popup is { InProgress: true } || WorkingCopyContent.DataContext is ViewModels.WorkingCopy { IsCommitting: true }))
+            {
+                e.Cancel = true;
+            }
+
+            if (!e.Cancel)
+                page.CancelPopup();
+        }
+    }
+}

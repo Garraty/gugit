@@ -1707,7 +1707,7 @@ namespace SourceGit.Views
             if (!patch.IsValid)
                 return;
 
-            if (this.FindAncestorOfType<Repository>()?.DataContext is not ViewModels.Repository repo)
+            if (this.FindRepository() is not { } repo)
                 return;
 
             var tmpFile = Path.GetTempFileName();
@@ -1733,7 +1733,7 @@ namespace SourceGit.Views
             if (!patch.IsValid)
                 return;
 
-            if (this.FindAncestorOfType<Repository>()?.DataContext is not ViewModels.Repository repo)
+            if (this.FindRepository() is not { } repo)
                 return;
 
             var tmpFile = Path.GetTempFileName();
@@ -1759,7 +1759,7 @@ namespace SourceGit.Views
             if (!patch.IsValid)
                 return;
 
-            if (this.FindAncestorOfType<Repository>()?.DataContext is not ViewModels.Repository repo)
+            if (this.FindRepository() is not { } repo)
                 return;
 
             var tmpFile = Path.GetTempFileName();

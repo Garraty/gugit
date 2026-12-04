@@ -31,6 +31,12 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _popup, value);
         }
 
+        public bool IsWorkingCopyOpen
+        {
+            get => _isWorkingCopyOpen;
+            set => SetProperty(ref _isWorkingCopyOpen, value);
+        }
+
         public AvaloniaList<Models.Notification> Notifications
         {
             get;
@@ -126,5 +132,6 @@ namespace SourceGit.ViewModels
         private object _data = null;
         private Models.DirtyState _dirtyState = Models.DirtyState.None;
         private Popup _popup = null;
+        private bool _isWorkingCopyOpen;
     }
 }

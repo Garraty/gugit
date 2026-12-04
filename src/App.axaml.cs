@@ -76,7 +76,7 @@ namespace SourceGit
         #region Utility Functions
         public static async Task<bool> AskConfirmAsync(string message, Models.ConfirmButtonType buttonType = Models.ConfirmButtonType.OkCancel)
         {
-            if (Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime { MainWindow: { } owner })
+            if (GetConfirmationOwner() is { } owner)
             {
                 var confirm = new Views.Confirm();
                 confirm.SetData(message, buttonType);
@@ -88,7 +88,7 @@ namespace SourceGit
 
         public static async Task<Models.ConfirmEmptyCommitResult> AskConfirmEmptyCommitAsync(bool hasLocalChanges, bool hasSelectedUnstaged)
         {
-            if (Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime { MainWindow: { } owner })
+            if (GetConfirmationOwner() is { } owner)
             {
                 var confirm = new Views.ConfirmEmptyCommit();
                 confirm.TxtMessage.Text = Text(hasLocalChanges ? "ConfirmEmptyCommit.WithLocalChanges" : "ConfirmEmptyCommit.NoLocalChanges");
@@ -98,6 +98,20 @@ namespace SourceGit
             }
 
             return Models.ConfirmEmptyCommitResult.Cancel;
+        }
+
+        private static Window GetConfirmationOwner()
+        {
+            if (Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime { MainWindow: { } owner })
+                return null;
+
+            foreach (var window in owner.OwnedWindows)
+            {
+                if (window is Views.WorkingCopyWindow { IsVisible: true })
+                    return window;
+            }
+
+            return owner;
         }
 
         public static void SetLocale(string localeKey)

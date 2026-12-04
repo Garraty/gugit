@@ -5,11 +5,20 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
 using Avalonia.Media;
+using Avalonia.VisualTree;
 
 namespace SourceGit.Views
 {
     public static class ControlExtensions
     {
+        public static ViewModels.Repository FindRepository(this Control control)
+        {
+            if (control.FindAncestorOfType<WorkingCopy>()?.DataContext is ViewModels.WorkingCopy workingCopy)
+                return workingCopy.Repository;
+
+            return control.FindAncestorOfType<Repository>()?.DataContext as ViewModels.Repository;
+        }
+
         public static Control CreateFromViewModels(object data)
         {
             var dataTypeName = data.GetType().FullName;

@@ -7,7 +7,6 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
-using Avalonia.VisualTree;
 
 namespace SourceGit.Views
 {
@@ -24,8 +23,8 @@ namespace SourceGit.Views
                 return;
 
             var layout = ViewModels.Preferences.Instance.Layout;
-            var width = grid.Bounds.Width;
-            var leftWidth = Math.Max(width - 304, 300);
+            var columns = grid.ColumnDefinitions;
+            var leftWidth = Math.Max(e.NewSize.Width - columns[1].Width.Value - columns[2].MinWidth, columns[0].MinWidth);
 
             if (layout.WorkingCopyLeftWidth.Value - leftWidth > 1.0)
                 layout.WorkingCopyLeftWidth = new GridLength(leftWidth, GridUnitType.Pixel);
@@ -33,8 +32,7 @@ namespace SourceGit.Views
 
         private async void OnOpenAssumeUnchanged(object sender, RoutedEventArgs e)
         {
-            var repoView = this.FindAncestorOfType<Repository>();
-            if (repoView is { DataContext: ViewModels.Repository repo })
+            if (DataContext is ViewModels.WorkingCopy { Repository: { } repo })
                 await this.ShowDialogAsync(new ViewModels.AssumeUnchangedManager(repo));
 
             e.Handled = true;
