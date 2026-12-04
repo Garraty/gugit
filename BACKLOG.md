@@ -39,14 +39,18 @@
 
 Исходники — [Dashboard](src/Views/Repository.axaml#L651), [панель WorkingCopy](src/Views/Repository.axaml#L858), [обновление рабочей копии](src/ViewModels/Repository.cs#L1464), [клавиатурный переход](src/Views/Launcher.axaml.cs#L262), [переход к конфликтам](src/Views/Repository.axaml.cs#L112).
 
-## 5. Фокус на первом unstaged-файле при переходе в Local Changes
+## 5. Фокус на первом файле при открытии Local Changes
 
-При каждом переключении на Local Changes переводить клавиатурный фокус на первый файл в списке Unstaged Changes, если в списке есть файлы.
+При каждом открытии окна Local Changes переводить клавиатурный фокус на первый файл в списке Unstaged. Если этот список пуст, фокусировать первый файл в Staged. Если оба списка пусты, сохранять текущее поведение фокуса.
 
-## 6. Stage All по Ctrl+Space
+## 6. Открытие Local Changes и Stage All по Ctrl+Space
 
-В Local Changes добавить сочетание `Ctrl+Space`, которое запускает Stage All и добавляет в индекс все unstaged-изменения.
+В Dashboard сочетание `Ctrl+Space` открывает окно Local Changes. Когда фокус находится в открытом окне Local Changes, `Ctrl+Space` запускает Stage All и добавляет в индекс все изменения из списка Unstaged.
 
 ## 7. Редактирование файлов в панели просмотра изменений
 
 На вкладке Local Changes дать возможность редактировать файл рабочей копии прямо в панели просмотра diff и сохранять правки в файл.
+
+## 8. Discard по R в Local Changes
+
+Когда фокус находится в списке Unstaged, клавиша `R` без модификаторов открывает диалог подтверждения Discard для выбранных файлов. В меню и подсказках для Discard указывать `R`.
