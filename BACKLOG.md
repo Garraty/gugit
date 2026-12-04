@@ -27,15 +27,17 @@
 
 Исходники — [RepositoryToolbar.axaml](src/Views/RepositoryToolbar.axaml#L92), [Launcher.axaml.cs](src/Views/Launcher.axaml.cs#L129), [App.axaml](src/App.axaml#L42), [ExternalTool.cs](src/Models/ExternalTool.cs#L124), [Hotkeys.axaml](src/Views/Hotkeys.axaml#L42).
 
-## 4. Дерево изменённых файлов в Dashboard → Changes
+## 4. Изменения рабочей копии в Dashboard и отдельное окно Local Changes
 
-**Средняя сложность.** Ориентир — 1–2 дня на дерево и просмотр diff.
+**Средняя сложность.**
 
-Добавить в Dashboard пункт «Незакоммиченные изменения». При его выборе показывать файлы рабочей копии деревом во вкладке Changes, чтобы их можно было просматривать прямо в Dashboard.
+Закрепить над графом Dashboard строку «Рабочая копия» с отдельными счётчиками Unstaged и Staged и кнопкой «Открыть изменения». Счётчики обновляются вместе с данными рабочей копии. Если часть правок файла добавлена в индекс, а часть ещё нет, файл учитывается в обоих счётчиках. Вкладка Changes показывает diff выбранного коммита или пары веток.
 
-Данные рабочей копии уже обновляются в фоне. Для отображения можно переиспользовать `ChangeCollectionView` из Local Changes. Основная работа — добавить отдельное состояние в панель истории и при выборе файла подставлять diff для нужного состояния (`staged` или `unstaged`).
+Перенести содержимое страницы Local Changes в отдельное окно с изменяемым размером. В окне слева находятся списки Unstaged и Staged, справа — diff, внизу — поле сообщения и кнопки коммита. Дерево веток и тегов остаётся в основном окне. При закрытии Local Changes сохраняются выбор в графе и позиция прокрутки Dashboard.
 
-Исходники — [Dashboard](src/Views/Repository.axaml#L651), [панель истории](src/Views/Histories.axaml), [обновление рабочей копии](src/ViewModels/Repository.cs#L1464), [дерево в Local Changes](src/Views/WorkingCopy.axaml#L158).
+Переиспользовать существующую панель `WorkingCopy` и её данные. Кнопка «Открыть изменения», текущее сочетание для Local Changes и кнопка разрешения конфликтов открывают это окно. Доработки Local Changes из пунктов 5–7 относятся к новому окну.
+
+Исходники — [Dashboard](src/Views/Repository.axaml#L651), [панель WorkingCopy](src/Views/Repository.axaml#L858), [обновление рабочей копии](src/ViewModels/Repository.cs#L1464), [клавиатурный переход](src/Views/Launcher.axaml.cs#L262), [переход к конфликтам](src/Views/Repository.axaml.cs#L112).
 
 ## 5. Фокус на первом unstaged-файле при переходе в Local Changes
 
