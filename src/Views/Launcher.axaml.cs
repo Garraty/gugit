@@ -42,6 +42,7 @@ namespace SourceGit.Views
                 CaptionHeight = new GridLength(38);
 
             InitializeComponent();
+            AddHandler(KeyDownEvent, OnOpenLocalChangesShortcut, RoutingStrategies.Tunnel);
             PositionChanged += OnPositionChanged;
 
             var layout = ViewModels.Preferences.Instance.Layout;
@@ -123,6 +124,17 @@ namespace SourceGit.Views
                 var layout = ViewModels.Preferences.Instance.Layout;
                 layout.LauncherWidth = Width;
                 layout.LauncherHeight = Height;
+            }
+        }
+
+        private async void OnOpenLocalChangesShortcut(object sender, KeyEventArgs e)
+        {
+            if (e is { Key: Key.Space, KeyModifiers: KeyModifiers.Control } &&
+                DataContext is ViewModels.Launcher { CommandPalette: null } launcher &&
+                launcher.ActivePage is { Popup: null, Data: ViewModels.Repository { IsBare: false, IsDashboardVisible: true } } page)
+            {
+                e.Handled = true;
+                await WorkingCopyWindow.ShowAsync(this, page);
             }
         }
 

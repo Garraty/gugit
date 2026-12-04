@@ -11,6 +11,7 @@ namespace SourceGit.Views
         public WorkingCopyWindow()
         {
             InitializeComponent();
+            AddHandler(KeyDownEvent, SuppressLocalChangesShortcut, RoutingStrategies.Tunnel);
             AddHandler(KeyDownEvent, OnEscape, RoutingStrategies.Bubble, handledEventsToo: true);
         }
 
@@ -37,6 +38,12 @@ namespace SourceGit.Views
                 if (previousFocus is { IsEffectivelyVisible: true } && TopLevel.GetTopLevel(previousFocus) == owner)
                     previousFocus.Focus();
             }
+        }
+
+        private static void SuppressLocalChangesShortcut(object sender, KeyEventArgs e)
+        {
+            if (e is { Key: Key.Space, KeyModifiers: KeyModifiers.Control })
+                e.Handled = true;
         }
 
         private void OnEscape(object sender, KeyEventArgs e)
