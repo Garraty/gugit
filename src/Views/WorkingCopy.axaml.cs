@@ -101,7 +101,8 @@ namespace SourceGit.Views
                     UnstagedChangesView.TakeFocus();
                     e.Handled = true;
                 }
-                else if (e.Key is Key.Delete or Key.Back)
+                else if (e.Key is Key.Delete or Key.Back ||
+                         (e.PhysicalKey == PhysicalKey.R && e.KeyModifiers == KeyModifiers.None))
                 {
                     var next = UnstagedChangesView.GetNextChangeWithoutSelection();
                     vm.Discard(changes, next);
@@ -426,7 +427,7 @@ namespace SourceGit.Views
                     var discard = new MenuItem();
                     discard.Header = App.Text("FileCM.Discard");
                     discard.Icon = this.CreateMenuIcon("Icons.Undo");
-                    discard.Tag = "Back/Delete";
+                    discard.Tag = "R/Back/Delete";
                     discard.Click += (_, e) =>
                     {
                         var next = UnstagedChangesView.GetNextChangeWithoutSelection();
@@ -833,7 +834,7 @@ namespace SourceGit.Views
                 var discard = new MenuItem();
                 discard.Header = App.Text("FileCM.DiscardMulti", changes.Count);
                 discard.Icon = this.CreateMenuIcon("Icons.Undo");
-                discard.Tag = "Back/Delete";
+                discard.Tag = "R/Back/Delete";
                 discard.Click += (_, e) =>
                 {
                     var next = UnstagedChangesView.GetNextChangeWithoutSelection();
