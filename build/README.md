@@ -1,15 +1,15 @@
-# build
+# Build gugit
 
-> [!WARNING]
-> The files under the `build` folder is used for `Github Action` only, **NOT** for end users.
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) and clone the repository. AvaloniaEdit is included in the checkout.
 
-## How to build this project manually
+On Windows x64, run `.\build-win-x64.ps1` from the repository root to produce `build/SourceGit/SourceGit.exe`.
 
-1. Make sure [.NET SDK 10](https://dotnet.microsoft.com/en-us/download) is installed on your machine.
-2. Clone this project
-3. Run the follow command under the project root dir
+To publish for a specific platform, run the following command from the repository root. Replace the runtime and output directory for your platform.
+
 ```sh
-dotnet publish -c Release -r $RUNTIME_IDENTIFIER -o $DESTINATION_FOLDER src/SourceGit.csproj
+dotnet publish src/SourceGit.csproj -c Release -r win-x64 -o publish
 ```
-> [!NOTE]
-> Please replace the `$RUNTIME_IDENTIFIER` with one of `win-x64`,`win-arm64`,`linux-x64`,`linux-arm64`,`osx-x64`,`osx-arm64`, and replace the `$DESTINATION_FOLDER` with the real path that will store the output executable files.
+
+The CI build supports `win-x64`, `win-arm64`, `linux-x64`, `linux-arm64`, `osx-x64`, and `osx-arm64`. The scripts under [scripts](scripts) package the published binaries in GitHub Actions.
+
+For localization changes, use the [Localization Check workflow](https://github.com/Garraty/gugit/actions/workflows/localization-check.yml) to generate the updated locale files and translation report. Download the `localization` artifact and include the generated changes in the pull request.

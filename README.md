@@ -1,10 +1,8 @@
-# SourceGit - Opensource Git GUI client.
+# gugit
 
-[![stars](https://img.shields.io/github/stars/sourcegit-org/sourcegit.svg)](https://github.com/sourcegit-org/sourcegit/stargazers)
-[![forks](https://img.shields.io/github/forks/sourcegit-org/sourcegit.svg)](https://github.com/sourcegit-org/sourcegit/forks)
-[![license](https://img.shields.io/github/license/sourcegit-org/sourcegit.svg)](LICENSE)
-[![latest](https://img.shields.io/github/v/release/sourcegit-org/sourcegit.svg)](https://github.com/sourcegit-org/sourcegit/releases/latest)
-[![downloads](https://img.shields.io/github/downloads/sourcegit-org/sourcegit/total)](https://github.com/sourcegit-org/sourcegit/releases)
+gugit is an independently maintained Git GUI client for Windows, macOS, and Linux. It is derived from SourceGit. See the [original project website](https://sourcegit-scm.github.io/) and the [original repository](https://github.com/sourcegit-org/sourcegit).
+
+SourceGit and gugit are distributed under the [MIT license](LICENSE).
 
 ## Screenshots
 
@@ -16,14 +14,11 @@
 
   ![Theme Light](./screenshots/theme_light.png)
 
-* Custom
-
-  You can find custom themes from [sourcegit-theme](https://github.com/sourcegit-org/sourcegit-theme.git). And welcome to share your own themes.
+You can also import a local theme file from Preferences.
 
 ## Highlights
 
 * Supports Windows/macOS/Linux
-* Opensource/Free
 * Fast
 * Deutsch/English/Español/Bahasa Indonesia/Français/Italiano/Português/Русский/Українська/简体中文/繁體中文/日本語/தமிழ் (Tamil)/한국어
 * Built-in light/dark themes
@@ -61,14 +56,9 @@
 * Using AI to generate commit message
 * Built-in conventional commit message helper.
 
-> [!WARNING]
-> **Linux** only tested on **Debian 12** on both **X11** & **Wayland**.
-
 ## How to Use
 
-**To use this tool, you need to install Git(>=2.25.1) first.**
-
-You can download the latest stable from [Releases](https://github.com/sourcegit-org/sourcegit/releases/latest) or download workflow artifacts from [GitHub Actions](https://github.com/sourcegit-org/sourcegit/actions) to try this app based on latest commits.
+Install Git 2.25.1 or later. Sign in to GitHub with an account that has access to gugit to download a package from [Releases](https://github.com/Garraty/gugit/releases) or an artifact from a successful [Actions run](https://github.com/Garraty/gugit/actions). To update, download a newer release and replace your current build.
 
 This software creates a folder, which is platform-dependent, to store user settings, downloaded avatars and crash logs.
 
@@ -82,74 +72,16 @@ This software creates a folder, which is platform-dependent, to store user setti
 > * You can open this data storage directory from the main menu `Open Data Storage Directory`.
 > * You can create a `data` folder next to the `SourceGit` executable to force this app to store data (user settings, downloaded avatars and crash logs) into it (Portable-Mode). Only works with Windows packages and Linux AppImages.
 
-For **Windows** users:
+On Windows, use [Git for Windows](https://git-scm.com/download/win). If your Git installation lacks `git-flow`, install [git-flow-next](https://github.com/gittower/git-flow-next/releases) and add it to your `PATH` as `git-flow`.
 
-* **MSYS Git is NOT supported**. Please use official [Git for Windows](https://git-scm.com/download/win) instead.
-* You can install the latest stable by `scoop` with follow commands:
-  ```shell
-  scoop bucket add extras
-  scoop install sourcegit
-  ```
-* Pre-built binaries can be found in [Releases](https://github.com/sourcegit-org/sourcegit/releases/latest)
-
-> [!NOTE]
-> `git-flow` is no longer shipped with **Git for Windows** since `2.51.1`. You can use it by following these steps:
->  * Download [git-flow-next](https://github.com/gittower/git-flow-next/releases)
->  * Unzip & Rename the `git-flow-next` to `git-flow`
->  * Copy to `$GIT_INSTALL_DIR/cmd` or just add its path to you `PATH` directly
-
-For **macOS** users:
-
-* Thanks [@ybeapps](https://github.com/ybeapps) for making `SourceGit` available on `Homebrew`:
-  ```shell
-  brew install --cask sourcegit
-  ```
-* If you want to install `SourceGit.app` from GitHub Release manually, you need run following command to make sure it works:
-  ```shell
-  sudo xattr -cr /Applications/SourceGit.app
-  ```
-> [!NOTE]
-> macOS packages in the `Release` page of this project are all unsigned. If you are worried about potential security issues with the above command, you can download the signed package from the [distribution repository](https://github.com/ybeapps/homebrew-sourcegit/releases) provided by [@ybeapps](https://github.com/ybeapps) (there is no need to execute the above command while installing `SourceGit`).
+On macOS, extract the release archive and move `SourceGit.app` to Applications.
 
 * Make sure [git-credential-manager](https://github.com/git-ecosystem/git-credential-manager/releases) is installed on your mac.
 * You can run `echo $PATH > ~/Library/Application\ Support/SourceGit/PATH` to generate a custom PATH env file to introduce `PATH` env to SourceGit.
 
-For **Linux** users:
+On Linux:
 
-* Thanks [@aikawayataro](https://github.com/aikawayataro) for providing `rpm` and `deb` repositories, hosted on [Codeberg](https://codeberg.org/yataro/-/packages).
-
-  `deb` how to:
-  ```shell
-  sudo mkdir -p /etc/apt/keyrings
-  curl https://codeberg.org/api/packages/yataro/debian/repository.key | sudo tee /etc/apt/keyrings/sourcegit.asc
-  echo "deb [signed-by=/etc/apt/keyrings/sourcegit.asc, arch=amd64,arm64] https://codeberg.org/api/packages/yataro/debian generic main" | sudo tee /etc/apt/sources.list.d/sourcegit.list
-  sudo apt update
-  sudo apt install sourcegit
-  ```
-
-  `rpm` how to:
-  ```shell
-  curl https://codeberg.org/api/packages/yataro/rpm.repo | sed -e 's/gpgcheck=1/gpgcheck=0/' > sourcegit.repo
-
-  # Fedora 41 and newer
-  sudo dnf config-manager addrepo --from-repofile=./sourcegit.repo
-  # Fedora 40 and earlier
-  sudo dnf config-manager --add-repo ./sourcegit.repo
-
-  sudo dnf install sourcegit
-  ```
-
-  If your distribution isn't using `dnf`, please refer to the documentation of your distribution on how to add an `rpm` repository.
-
-* `AOSC OS`: In addition to AMD64 and ARM64, support for LoongArch and RISC-V has been added.
-  ```shell
-  sudo oma install sourcegit
-  ```
-  
-> [!NOTE]
-> RISC-V support is untested.
-
-* `AppImage` files can be found on [AppImage hub](https://appimage.github.io/SourceGit/), `xdg-open` (`xdg-utils`) must be installed to support open native file manager.
+* Install `xdg-utils` to open folders in your file manager.
 * Make sure [git-credential-manager](https://github.com/git-ecosystem/git-credential-manager/releases) or [git-credential-libsecret](https://pkgs.org/search/?q=git-credential-libsecret) is installed on your Linux.
 * Maybe you need to set environment variable `AVALONIA_SCREEN_SCALE_FACTORS`. See https://github.com/AvaloniaUI/Avalonia/wiki/Configuring-X11-per-monitor-DPI.
 * If you can NOT type accented characters, such as `ê`, `ó`, try to set the environment variable `AVALONIA_IM_MODULE` to `none`.
@@ -258,29 +190,24 @@ You can define your own conventional commit types (per-repository) by following 
 ```
 2. Configure the `Conventional Commit Types` in repository configuration window.  
 
-## Contributing
+## Build and contribute
 
-Everyone is welcome to submit a PR. Please make sure your PR is based on the latest `develop` branch and the target branch of PR is `develop`.
+Clone this repository and install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). The required AvaloniaEdit source is included in the repository.
 
-This project has a submodule in `depends/AvaloniaEdit` which is a custom fork of [Official AvaloniaEdit](https://github.com/AvaloniaUI/AvaloniaEdit). 
-Please make sure it is initialized - enable `--recurse-submodules` option while cloning or run `git submodule update --init` after cloned.
+On Windows x64, run `.\build-win-x64.ps1` from the checkout. The script produces `build/SourceGit/SourceGit.exe`. See [build instructions](build/README.md) for other platforms.
 
-In short, here are the commands to get started once [.NET tools are installed](https://dotnet.microsoft.com/en-us/download):
+For development:
 
 ```sh
-dotnet nuget add source https://api.nuget.org/v3/index.json -n nuget.org
-dotnet restore
 dotnet build
 dotnet run --project src/SourceGit.csproj
 ```
 
-Thanks to all the people who contribute.
-
-[![Contributors](https://contrib.rocks/image?repo=sourcegit-org/sourcegit&columns=20)](https://github.com/sourcegit-org/sourcegit/graphs/contributors)
+Open pull requests against `master`.
 
 ## Translation Status
 
-You can find the current translation status in [TRANSLATION.md](https://github.com/sourcegit-org/sourcegit/blob/develop/TRANSLATION.md)
+You can find the current translation status in [TRANSLATION.md](TRANSLATION.md)
 
 ### Translate Utility Script
 

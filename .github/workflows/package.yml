@@ -3,7 +3,7 @@ on:
   workflow_call:
     inputs:
       version:
-        description: SourceGit package version
+        description: gugit package version
         required: true
         type: string
 jobs:
@@ -103,7 +103,6 @@ jobs:
           name: package.${{ matrix.runtime }}
           path: |
             build/sourcegit-*.AppImage
-            build/sourcegit-*.AppImage.zsync
             build/sourcegit_*.deb
             build/sourcegit-*.rpm
       - name: Delete temp artifacts

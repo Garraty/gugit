@@ -1,3 +1,0 @@
-[issuetracker "Github ISSUE"]
-	regex = "#(\\d+)"
-	url = https://github.com/sourcegit-org/sourcegit/issues/$1

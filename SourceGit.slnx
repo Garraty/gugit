@@ -68,7 +68,6 @@
 		<File Path=".editorconfig" />
 		<File Path=".gitattributes" />
 		<File Path=".gitignore" />
-		<File Path=".issuetracker" />
 		<File Path="BACKLOG.md" />
 		<File Path="global.json" />
 		<File Path="LICENSE" />

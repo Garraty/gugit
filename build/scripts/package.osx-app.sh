@@ -6,6 +6,7 @@ cd build
 
 mkdir -p SourceGit.app/Contents/Resources
 mv SourceGit SourceGit.app/Contents/MacOS
+cp LICENSE LICENSE.AvaloniaEdit THIRD-PARTY-LICENSES.md SourceGit.app/Contents/Resources/
 cp resources/app/App.icns SourceGit.app/Contents/Resources/App.icns
 sed "s/SOURCE_GIT_VERSION/$VERSION/g" resources/app/App.plist > SourceGit.app/Contents/Info.plist
 rm -rf SourceGit.app/Contents/MacOS/{SourceGit.dsym,*.pdb}

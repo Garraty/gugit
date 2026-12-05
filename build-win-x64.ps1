@@ -1,4 +1,4 @@
-# Run from a SourceGit checkout with the .NET SDK installed.
+# Run from a gugit checkout with the .NET SDK installed.
 # Produces one self-contained executable at build/SourceGit/SourceGit.exe.
 [CmdletBinding()]
 param()
@@ -8,15 +8,12 @@ $repoRoot = $PSScriptRoot
 $project = Join-Path $repoRoot 'src/SourceGit.csproj'
 
 if (-not (Test-Path -LiteralPath $project -PathType Leaf)) {
-    throw 'Place build-win-x64.ps1 in the root of your SourceGit checkout.'
+    throw 'Place build-win-x64.ps1 in the root of your gugit checkout.'
 }
 
 $dependency = Join-Path $repoRoot 'depends/AvaloniaEdit/src/AvaloniaEdit.TextMate/AvaloniaEdit.TextMate.csproj'
 if (-not (Test-Path -LiteralPath $dependency -PathType Leaf)) {
-    & git -C $repoRoot submodule update --init --recursive
-    if ($LASTEXITCODE -ne 0) {
-        throw "Git could not initialize the AvaloniaEdit submodule (exit code $LASTEXITCODE)."
-    }
+    throw 'The AvaloniaEdit sources are missing. Build from a complete gugit checkout.'
 }
 
 $releaseDirectory = Join-Path $repoRoot 'build/SourceGit'
@@ -35,7 +32,7 @@ try {
         -p:EnableCompressionInSingleFile=true `
         --artifacts-path $artifactsDirectory -o $publishDirectory
     if ($LASTEXITCODE -ne 0) {
-        throw "SourceGit publish failed (exit code $LASTEXITCODE)."
+        throw "gugit publish failed (exit code $LASTEXITCODE)."
     }
     $publishedFiles = @(Get-ChildItem -LiteralPath $publishDirectory -File -Force -Recurse)
     if ($publishedFiles.Count -ne 1 -or $publishedFiles[0].FullName -ne $stagedFile) {

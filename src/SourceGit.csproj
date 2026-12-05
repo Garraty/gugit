@@ -8,15 +8,16 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
     <InvariantGlobalization>false</InvariantGlobalization>
+    <DisableUpdateDetection Condition="'$(DisableUpdateDetection)' == ''">true</DisableUpdateDetection>
 
-    <Product>SourceGit</Product>
-    <Description>OpenSource GIT client</Description>
-    <Company>sourcegit-org</Company>
-    <Copyright>Copyright © $([System.DateTime]::Now.Year) sourcegit-org.</Copyright>
+    <Product>gugit</Product>
+    <Description>Git GUI client</Description>
+    <Company>Garraty</Company>
+    <Copyright>Copyright © 2026 sourcegit</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/sourcegit-org/sourcegit.git</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/sourcegit-org/sourcegit.git</RepositoryUrl>
-    <RepositoryType>Public</RepositoryType>
+    <PackageProjectUrl>https://github.com/Garraty/gugit</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Garraty/gugit.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Release' and '$(DisableAOT)' != 'true'">

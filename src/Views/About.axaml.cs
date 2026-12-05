@@ -51,15 +51,15 @@ namespace SourceGit.Views
             e.Handled = true;
         }
 
-        private void OnVisitWebsite(object _, RoutedEventArgs e)
+        private void OnVisitReleases(object _, RoutedEventArgs e)
         {
-            Native.OS.OpenBrowser("https://sourcegit-org.github.io/");
+            Native.OS.OpenBrowser("https://github.com/Garraty/gugit/releases");
             e.Handled = true;
         }
 
         private void OnVisitSourceCode(object _, RoutedEventArgs e)
         {
-            Native.OS.OpenBrowser("https://github.com/sourcegit-org/sourcegit");
+            Native.OS.OpenBrowser("https://github.com/Garraty/gugit");
             e.Handled = true;
         }
 

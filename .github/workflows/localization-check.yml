@@ -1,7 +1,11 @@
 name: Localization Check
 on:
   push:
-    branches: [develop]
+    branches: [master]
+    paths:
+      - 'src/Resources/Locales/**'
+  pull_request:
+    branches: [master]
     paths:
       - 'src/Resources/Locales/**'
   workflow_dispatch:
@@ -26,16 +30,10 @@ jobs:
       - name: Run localization check
         run: node build/scripts/localization-check.js
 
-      - name: Commit changes
-        run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          if [ -n "$(git status --porcelain)" ]; then
-            git add TRANSLATION.md src/Resources/Locales/*.axaml
-            git commit -m 'doc: Update translation status and sort locale files'
-            git push
-          else
-            echo "No changes to commit"
-          fi
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Upload generated translations
+        uses: actions/upload-artifact@v7
+        with:
+          name: localization
+          path: |
+            TRANSLATION.md
+            src/Resources/Locales/*.axaml
