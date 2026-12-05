@@ -22,11 +22,6 @@
 	</Folder>
 	<Folder Name="/build/resources/" />
 
-	<Folder Name="/build/resources/app/">
-		<File Path="build/resources/app/App.icns" />
-		<File Path="build/resources/app/App.plist" />
-	</Folder>
-
 	<Folder Name="/build/resources/appimage/">
 		<File Path="build/resources/appimage/sourcegit" />
 		<File Path="build/resources/appimage/sourcegit.appdata.xml" />
@@ -47,7 +42,6 @@
 	<Folder Name="/build/scripts/">
 		<File Path="build/scripts/localization-check.js" />
 		<File Path="build/scripts/package.linux.sh" />
-		<File Path="build/scripts/package.osx-app.sh" />
 		<File Path="build/scripts/package.win.ps1" />
 	</Folder>
 

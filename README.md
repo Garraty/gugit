@@ -58,7 +58,7 @@ You can also import a local theme file from Preferences.
 
 ## How to Use
 
-Install Git 2.25.1 or later. Sign in to GitHub with an account that has access to gugit to download a package from [Releases](https://github.com/Garraty/gugit/releases) or an artifact from a successful [Actions run](https://github.com/Garraty/gugit/actions). To update, download a newer release and replace your current build.
+Install Git 2.25.1 or later. GitHub Actions builds packages for Windows and Linux. Sign in to GitHub with an account that has access to gugit to download a package from [Releases](https://github.com/Garraty/gugit/releases) or an artifact from a successful [Actions run](https://github.com/Garraty/gugit/actions). To update, download a newer release and replace your current build.
 
 This software creates a folder, which is platform-dependent, to store user settings, downloaded avatars and crash logs.
 
@@ -74,10 +74,7 @@ This software creates a folder, which is platform-dependent, to store user setti
 
 On Windows, use [Git for Windows](https://git-scm.com/download/win). If your Git installation lacks `git-flow`, install [git-flow-next](https://github.com/gittower/git-flow-next/releases) and add it to your `PATH` as `git-flow`.
 
-On macOS, extract the release archive and move `SourceGit.app` to Applications.
-
-* Make sure [git-credential-manager](https://github.com/git-ecosystem/git-credential-manager/releases) is installed on your mac.
-* You can run `echo $PATH > ~/Library/Application\ Support/SourceGit/PATH` to generate a custom PATH env file to introduce `PATH` env to SourceGit.
+On macOS, make sure [git-credential-manager](https://github.com/git-ecosystem/git-credential-manager/releases) is installed. You can run `echo $PATH > ~/Library/Application\ Support/SourceGit/PATH` to make your shell's `PATH` available to SourceGit.
 
 On Linux:
 
