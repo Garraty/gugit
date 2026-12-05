@@ -319,7 +319,7 @@ namespace SourceGit.Views
             InitializeComponent();
         }
 
-        public void Select(Models.Branch branch)
+        public void Select(Models.Branch branch, bool focus = false)
         {
             if (branch == null)
                 return;
@@ -348,10 +348,16 @@ namespace SourceGit.Views
 
             var target = treePath[^1];
             BranchesPresenter.SelectedItem = target;
-            BranchesPresenter.ScrollIntoView(target);
 
             if (oldRowCount != rows.Count)
                 RaiseEvent(new RoutedEventArgs(RowsChangedEvent));
+
+            if (focus)
+                BranchesPresenter.UpdateLayout();
+
+            BranchesPresenter.ScrollIntoView(target);
+            if (focus && BranchesPresenter.ContainerFromItem(target)?.Focus() != true)
+                BranchesPresenter.Focus();
         }
 
         public void UnselectAll()
@@ -429,10 +435,11 @@ namespace SourceGit.Views
             }
         }
 
-        private void OnNodePointerPressed(object sender, PointerPressedEventArgs e)
+        private async void OnNodePointerPressed(object sender, PointerPressedEventArgs e)
         {
             var ctrl = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
-            if (e.KeyModifiers.HasFlag(ctrl) || e.KeyModifiers.HasFlag(KeyModifiers.Shift))
+            var compare = e.KeyModifiers == ctrl;
+            if (!compare && (e.KeyModifiers.HasFlag(ctrl) || e.KeyModifiers.HasFlag(KeyModifiers.Shift)))
                 return;
 
             var p = e.GetCurrentPoint(this);
@@ -448,7 +455,10 @@ namespace SourceGit.Views
             if (node.Backend is not Models.Branch branch)
                 return;
 
-            repo.NavigateToCommit(branch.Head);
+            if (!compare)
+                repo.SelectBranch(branch);
+            else if (!branch.IsDetachedHead)
+                await repo.CompareBranchAsync(branch);
         }
 
         private void OnNodesSelectionChanged(object _, SelectionChangedEventArgs e)
@@ -705,7 +715,7 @@ namespace SourceGit.Views
 
         private void FindTreePath(List<ViewModels.BranchTreeNode> outPath, List<ViewModels.BranchTreeNode> collection, string path, int start)
         {
-            if (start >= path.Length - 1)
+            if (start >= path.Length)
                 return;
 
             var sepIdx = path.IndexOf('/', start);
@@ -715,7 +725,9 @@ namespace SourceGit.Views
                 if (node.Name.Equals(name, StringComparison.Ordinal))
                 {
                     outPath.Add(node);
-                    FindTreePath(outPath, node.Children, path, sepIdx + 1);
+                    if (sepIdx >= 0)
+                        FindTreePath(outPath, node.Children, path, sepIdx + 1);
+                    break;
                 }
             }
         }

@@ -8,6 +8,14 @@
 
 Исходники — [ChromelessWindow.cs](src/Views/ChromelessWindow.cs#L106), [Preferences.axaml.cs](src/Views/Preferences.axaml.cs#L136), [Launcher.axaml.cs](src/Views/Launcher.axaml.cs#L297), [LauncherPage.cs](src/ViewModels/LauncherPage.cs#L108).
 
+## 2. Сравнение веток через Ctrl-клик
+
+**Выполнено.** Обычный клик по ветке задаёт базу. Клик по другой ветке с `Ctrl` (`⌘` на macOS) открывает вкладку Changes в Dashboard. В ней видны список изменённых файлов, diff и направление сравнения, например `main → origin/main`. Ветки можно выбирать из Local, Remote и Pinned, в том числе из разных групп.
+
+Обычный клик по ветке или коммиту возвращает детали выбранного коммита. `Esc` закрывает сравнение или отменяет его загрузку, снимает прежнее выделение и возвращает фокус на текущую ветку. Полное окно Compare со списками коммитов доступно из контекстного меню веток.
+
+Исходники — [выбор веток](src/Views/BranchTree.axaml.cs#L438), [загрузка сравнения](src/ViewModels/Histories.cs#L342), [выход по Esc](src/Views/Repository.axaml.cs#L95), [панель сравнения во вкладке Changes](src/Views/Histories.axaml#L357).
+
 ## 4. Изменения рабочей копии в Dashboard и модальное окно Local Changes
 
 **Выполнено.**

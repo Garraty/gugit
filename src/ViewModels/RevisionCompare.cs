@@ -30,13 +30,17 @@ namespace SourceGit.ViewModels
 
         public string LeftSideDesc
         {
-            get => GetDesc(StartPoint);
+            get => _startBranchName ?? GetDesc(StartPoint);
         }
 
         public string RightSideDesc
         {
-            get => GetDesc(EndPoint);
+            get => _endBranchName ?? GetDesc(EndPoint);
         }
+
+        public bool IsBranchComparison => _startBranchName != null;
+
+        public string BranchDirection => $"{_startBranchName} → {_endBranchName}";
 
         public bool CanResetToLeft
         {
@@ -96,17 +100,19 @@ namespace SourceGit.ViewModels
             private set => SetProperty(ref _diffContext, value);
         }
 
-        public RevisionCompare(Repository repo, Models.Commit startPoint, Models.Commit endPoint)
+        public RevisionCompare(Repository repo, Models.Commit startPoint, Models.Commit endPoint, string startBranchName = null, string endBranchName = null)
         {
             _repo = repo;
             _startPoint = (object)startPoint ?? Models.Null.Instance;
             _endPoint = (object)endPoint ?? Models.Null.Instance;
+            _startBranchName = startBranchName;
+            _endBranchName = endBranchName;
             Refresh();
         }
 
         public RevisionCompare Clone()
         {
-            return new RevisionCompare(_repo, _startPoint as Models.Commit, _endPoint as Models.Commit);
+            return new RevisionCompare(_repo, _startPoint as Models.Commit, _endPoint as Models.Commit, _startBranchName, _endBranchName);
         }
 
         public void SetTargets(Models.Commit l, Models.Commit r)
@@ -139,7 +145,12 @@ namespace SourceGit.ViewModels
 
         public void Swap()
         {
+            (_startBranchName, _endBranchName) = (_endBranchName, _startBranchName);
             (StartPoint, EndPoint) = (_endPoint, _startPoint);
+            OnPropertyChanged(nameof(LeftSideDesc));
+            OnPropertyChanged(nameof(RightSideDesc));
+            OnPropertyChanged(nameof(BranchDirection));
+            _changes = null;
             VisibleChanges = [];
             ChangeSelection = new(null);
             IsLoading = true;
@@ -324,7 +335,7 @@ namespace SourceGit.ViewModels
             if (_changes == null)
                 return;
 
-            if (string.IsNullOrEmpty(_searchFilter))
+            if (string.IsNullOrWhiteSpace(_searchFilter))
             {
                 VisibleChanges = _changes;
             }
@@ -343,27 +354,23 @@ namespace SourceGit.ViewModels
 
         private void Refresh()
         {
+            var request = ++_refreshRequest;
+            var start = GetSHA(_startPoint);
+            var end = GetSHA(_endPoint);
             Task.Run(async () =>
             {
-                _changes = await new Commands.CompareRevisions(_repo.FullPath, GetSHA(_startPoint), GetSHA(_endPoint))
+                var changes = await new Commands.CompareRevisions(_repo.FullPath, start, end)
                     .ReadAsync()
                     .ConfigureAwait(false);
 
-                var visible = _changes;
-                if (!string.IsNullOrWhiteSpace(_searchFilter))
-                {
-                    visible = [];
-                    foreach (var c in _changes)
-                    {
-                        if (c.Path.Contains(_searchFilter, StringComparison.OrdinalIgnoreCase))
-                            visible.Add(c);
-                    }
-                }
-
                 Dispatcher.UIThread.Post(() =>
                 {
-                    TotalChanges = _changes.Count;
-                    VisibleChanges = visible;
+                    if (request != _refreshRequest)
+                        return;
+
+                    _changes = changes;
+                    TotalChanges = changes.Count;
+                    RefreshVisible();
                     IsLoading = false;
 
                     if (VisibleChanges.Count > 0)
@@ -388,6 +395,9 @@ namespace SourceGit.ViewModels
         private bool _isLoading = true;
         private object _startPoint = null;
         private object _endPoint = null;
+        private string _startBranchName = null;
+        private string _endBranchName = null;
+        private int _refreshRequest = 0;
         private int _totalChanges = 0;
         private List<Models.Change> _changes = null;
         private List<Models.Change> _visibleChanges = null;

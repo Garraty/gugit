@@ -1040,6 +1040,40 @@ namespace SourceGit.ViewModels
             _lastFetchTime = DateTime.Now;
         }
 
+        public void SelectBranch(Models.Branch branch)
+        {
+            _comparisonBaseBranch = branch.IsDetachedHead ? null : branch.FullName;
+            NavigateToCommit(branch.Head);
+        }
+
+        public async Task CompareBranchAsync(Models.Branch target)
+        {
+            var source = _branches.Find(branch => branch.FullName == _comparisonBaseBranch);
+            if (source == null)
+            {
+                SelectBranch(target);
+                return;
+            }
+
+            if (source.FullName == target.FullName || _histories == null)
+                return;
+
+            SelectedViewIndex = 0;
+            await _histories.CompareBranchesAsync(source, target);
+        }
+
+        public bool TryExitBranchComparison()
+        {
+            if (!IsDashboardVisible || _histories?.TryExitBranchComparison() != true)
+                return false;
+
+            _comparisonBaseBranch = null;
+            if (CurrentBranch is { } current)
+                SelectBranch(current);
+
+            return true;
+        }
+
         public void NavigateToCommit(string sha, bool isDelayMode = false)
         {
             if (isDelayMode)
@@ -2108,6 +2142,7 @@ namespace SourceGit.ViewModels
 
         private Models.Watcher _watcher = null;
         private Histories _histories = null;
+        private string _comparisonBaseBranch = null;
         private WorkingCopy _workingCopy = null;
         private StashesPage _stashesPage = null;
         private int _selectedViewIndex = 0;

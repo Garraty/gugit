@@ -301,6 +301,7 @@ namespace SourceGit.ViewModels
 
         public void NavigateTo(string commitSHA)
         {
+            var request = ++_detailRequest;
             var commit = _commits.Find(x => x.SHA.StartsWith(commitSHA, StringComparison.Ordinal));
             if (commit != null)
             {
@@ -316,6 +317,9 @@ namespace SourceGit.ViewModels
 
                 Dispatcher.UIThread.Post(() =>
                 {
+                    if (request != _detailRequest)
+                        return;
+
                     _ignoreSelectionChange = true;
                     SelectedCommits = [];
 
@@ -333,6 +337,47 @@ namespace SourceGit.ViewModels
                     _ignoreSelectionChange = false;
                 });
             });
+        }
+
+        public async Task CompareBranchesAsync(Models.Branch source, Models.Branch target)
+        {
+            var request = ++_detailRequest;
+            _branchComparisonRequest = request;
+            _ignoreSelectionChange = true;
+            SelectedCommits = [];
+            _ignoreSelectionChange = false;
+            _searchCommitContext.Selected = null;
+            if (_repo.UIStates.GraphHighlighting >= Models.CommitGraphHighlighting.SelectedCommitsOnly)
+                GenerateGraph(_commits);
+
+            var startTask = ResolveBranchTipAsync(source.Head);
+            var endTask = source.Head == target.Head ? startTask : ResolveBranchTipAsync(target.Head);
+            var commits = await Task.WhenAll(startTask, endTask);
+            if (_branchComparisonRequest == request)
+                _branchComparisonRequest = null;
+
+            if (request != _detailRequest || !_repo.IsDashboardVisible || commits[0] == null || commits[1] == null)
+                return;
+
+            IsCollapseDetails = false;
+            DetailContext = new RevisionCompare(_repo, commits[0], commits[1], source.FriendlyName, target.FriendlyName);
+        }
+
+        public bool TryExitBranchComparison()
+        {
+            if (_branchComparisonRequest != _detailRequest && DetailContext is not RevisionCompare { IsBranchComparison: true })
+                return false;
+
+            ++_detailRequest;
+            _branchComparisonRequest = null;
+            DetailContext = Models.Null.Instance;
+            return true;
+        }
+
+        private Task<Models.Commit> ResolveBranchTipAsync(string sha)
+        {
+            var commit = _commits.Find(x => x.SHA == sha);
+            return commit == null ? GetCommitAsync(sha) : Task.FromResult(commit);
         }
 
         public async Task<Models.Commit> GetCommitAsync(string sha)
@@ -475,12 +520,13 @@ namespace SourceGit.ViewModels
 
         public async Task<Models.Commit> CompareWithHeadAsync(Models.Commit commit)
         {
+            var request = ++_detailRequest;
             var head = _commits.Find(x => x.IsCurrentHead);
             if (head == null)
             {
                 _searchCommitContext.Selected = null;
                 head = await new Commands.QuerySingleCommit(_repo.FullPath, "HEAD").GetResultAsync();
-                if (head != null)
+                if (head != null && request == _detailRequest)
                     DetailContext = new RevisionCompare(_repo, commit, head);
 
                 return null;
@@ -491,6 +537,7 @@ namespace SourceGit.ViewModels
 
         public void CompareWithWorktree(Models.Commit commit)
         {
+            ++_detailRequest;
             DetailContext = new RevisionCompare(_repo, commit, null);
         }
 
@@ -529,6 +576,8 @@ namespace SourceGit.ViewModels
             if (_ignoreSelectionChange)
                 return;
 
+            ++_detailRequest;
+
             if (_selectedCommits.Count == 0)
             {
                 _searchCommitContext.Selected = null;
@@ -552,7 +601,7 @@ namespace SourceGit.ViewModels
             {
                 _searchCommitContext.Selected = null;
 
-                if (_detailContext is RevisionCompare compare)
+                if (_detailContext is RevisionCompare { IsBranchComparison: false } compare)
                     compare.SetTargets(_selectedCommits[1], _selectedCommits[0]);
                 else
                     DetailContext = new RevisionCompare(_repo, _selectedCommits[1], _selectedCommits[0]);
@@ -593,6 +642,8 @@ namespace SourceGit.ViewModels
         private Models.Bisect _bisect = null;
         private object _detailContext = Models.Null.Instance;
         private bool _ignoreSelectionChange = false;
+        private int _detailRequest = 0;
+        private int? _branchComparisonRequest = null;
 
         private bool _isSearchingCommits = false;
         private SearchCommitContext _searchCommitContext = null;

@@ -92,6 +92,32 @@ namespace SourceGit.Views
             UpdateLeftSidebarLayout();
         }
 
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+
+            if (e.Handled || e.Key != Key.Escape || e.KeyModifiers != KeyModifiers.None ||
+                this.FindAncestorOfType<LauncherPage>()?.DataContext is ViewModels.LauncherPage { Popup: not null } ||
+                DataContext is not ViewModels.Repository repo || !repo.TryExitBranchComparison())
+                return;
+
+            PinnedBranchTree.UnselectAll();
+            LocalBranchTree.UnselectAll();
+            RemoteBranchTree.UnselectAll();
+            TagsList.UnselectAll();
+
+            if (repo.CurrentBranch is { } current)
+            {
+                if (repo.Histories.IsSearchingCommits)
+                    repo.Histories.IsSearchingCommits = false;
+
+                repo.IsLocalBranchGroupExpanded = true;
+                LocalBranchTree.Select(current, focus: true);
+            }
+
+            e.Handled = true;
+        }
+
         private async void OnOpenConfigure(object sender, RoutedEventArgs e)
         {
             if (DataContext is ViewModels.Repository repo)
