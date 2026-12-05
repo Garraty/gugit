@@ -22,7 +22,11 @@ namespace SourceGit.Models
         public System.Version CurrentVersion { get; }
 
         [JsonIgnore]
-        public string CurrentVersionStr => $"v{CurrentVersion.Major}.{CurrentVersion.Minor:D2}";
+        public string CurrentVersionStr => FormatTag(CurrentVersion);
+
+        public static string FormatTag(System.Version version) => version.Build > 0
+            ? $"v{version.Major}.{version.Minor:D2}.{version.Build:D2}"
+            : $"v{version.Major}.{version.Minor:D2}";
 
         [JsonIgnore]
         public bool IsNewVersion => CurrentVersion.CompareTo(new System.Version(TagName.Substring(1))) < 0;

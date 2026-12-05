@@ -560,8 +560,9 @@ namespace SourceGit
                     // Fetch latest release information.
                     using var client = new HttpClient();
                     client.Timeout = TimeSpan.FromSeconds(5);
+                    client.DefaultRequestHeaders.UserAgent.ParseAdd("gugit");
 
-                    var data = await client.GetStringAsync("https://sourcegit-org.github.io/data/version.json");
+                    var data = await client.GetStringAsync("https://api.github.com/repos/Garraty/gugit/releases/latest");
                     var ver = JsonSerializer.Deserialize(data, JsonCodeGen.Default.Version);
                     if (ver == null)
                         return;
