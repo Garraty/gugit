@@ -34,7 +34,7 @@ namespace SourceGit.ViewModels
 
             TargetPath = path;
             SafeDirectory = safeDirectory;
-            Command = App.Text("TrustRepository.CommandTip", safeDirectory);
+            Command = string.Format("Do you want to run `git config --global --add safe.directory {0}` command to trust this path?", safeDirectory);
             Reason = GetReason(reason);
         }
 

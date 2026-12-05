@@ -303,7 +303,7 @@ namespace SourceGit.Views
                 if (vm.ActivePage.Data is ViewModels.Repository repo)
                 {
                     var explore = new MenuItem();
-                    explore.Header = App.Text("Repository.Explore");
+                    explore.Header = "Open in File Browser";
                     explore.Icon = this.CreateMenuIcon("Icons.Explore");
                     explore.Tag = OperatingSystem.IsMacOS() ? "⌘+E" : "Ctrl+E";
                     explore.Click += (_, e) =>
@@ -314,7 +314,7 @@ namespace SourceGit.Views
                     menu.Items.Add(explore);
 
                     var refresh = new MenuItem();
-                    refresh.Header = App.Text("PageTabBar.Tab.Refresh");
+                    refresh.Header = "Refresh";
                     refresh.Icon = this.CreateMenuIcon("Icons.Loading");
                     refresh.Tag = "F5";
                     refresh.Click += (_, ev) =>
@@ -325,7 +325,7 @@ namespace SourceGit.Views
                     menu.Items.Add(refresh);
 
                     var copyPath = new MenuItem();
-                    copyPath.Header = App.Text("PageTabBar.Tab.CopyPath");
+                    copyPath.Header = "Copy Repository Path";
                     copyPath.Icon = this.CreateMenuIcon("Icons.Copy");
                     copyPath.Click += async (_, ev) =>
                     {
@@ -337,7 +337,7 @@ namespace SourceGit.Views
                     menu.Items.Add(new MenuItem() { Header = "-" });
 
                     var edit = new MenuItem();
-                    edit.Header = App.Text("PageTabBar.Tab.Edit");
+                    edit.Header = "Edit";
                     edit.Icon = this.CreateMenuIcon("Icons.Edit");
                     edit.Click += (_, ev) =>
                     {
@@ -350,7 +350,7 @@ namespace SourceGit.Views
                     if (workspaces.Count > 1)
                     {
                         var moveTo = new MenuItem();
-                        moveTo.Header = App.Text("PageTabBar.Tab.MoveToWorkspace");
+                        moveTo.Header = "Move to Workspace";
                         moveTo.Icon = this.CreateMenuIcon("Icons.MoveTo");
 
                         foreach (var ws in workspaces)
@@ -383,7 +383,7 @@ namespace SourceGit.Views
                 }
 
                 var close = new MenuItem();
-                close.Header = App.Text("PageTabBar.Tab.Close");
+                close.Header = "Close Tab";
                 close.Tag = OperatingSystem.IsMacOS() ? "⌘+W" : "Ctrl+W";
                 close.Click += (_, ev) =>
                 {
@@ -393,7 +393,7 @@ namespace SourceGit.Views
                 menu.Items.Add(close);
 
                 var closeOthers = new MenuItem();
-                closeOthers.Header = App.Text("PageTabBar.Tab.CloseOther");
+                closeOthers.Header = "Close Other Tabs";
                 closeOthers.Click += (_, ev) =>
                 {
                     vm.CloseOtherTabs();
@@ -402,7 +402,7 @@ namespace SourceGit.Views
                 menu.Items.Add(closeOthers);
 
                 var closeRight = new MenuItem();
-                closeRight.Header = App.Text("PageTabBar.Tab.CloseRight");
+                closeRight.Header = "Close Tabs to the Right";
                 closeRight.Click += (_, ev) =>
                 {
                     vm.CloseRightTabs();

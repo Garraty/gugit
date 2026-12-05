@@ -16,12 +16,12 @@
 
       <TextBlock FontSize="18"
                  Classes="bold"
-                 Text="{DynamicResource Text.EditRepositoryNode.TitleForGroup}"
+                 Text="Edit Selected Group"
                  IsVisible="{Binding !IsRepository}"/>
 
       <TextBlock FontSize="18"
                  Classes="bold"
-                 Text="{DynamicResource Text.EditRepositoryNode.TitleForRepository}"
+                 Text="Edit Selected Repository"
                  IsVisible="{Binding IsRepository}"/>
     </StackPanel>
 
@@ -29,7 +29,7 @@
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.EditRepositoryNode.Target}"/>
+                 Text="Target:"/>
       <StackPanel Grid.Row="0" Grid.Column="1"
                   Orientation="Horizontal">
         <Path Width="12" Height="12"
@@ -48,7 +48,7 @@
       <TextBlock Grid.Row="1" Grid.Column="0"
                  HorizontalAlignment="Right"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.EditRepositoryNode.Name}"/>
+                 Text="New Name:"/>
       <TextBox Grid.Row="1" Grid.Column="1"
                Height="28"
                CornerRadius="3"
@@ -57,7 +57,7 @@
       <TextBlock Grid.Row="2" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.EditRepositoryNode.Bookmark}"/>
+                 Text="Bookmark:"/>
       <v:BookmarkSelector Grid.Row="2" Grid.Column="1"
                           HorizontalAlignment="Left" VerticalAlignment="Center"
                           Bookmark="{Binding Bookmark, Mode=TwoWay}"/>

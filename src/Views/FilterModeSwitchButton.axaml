@@ -12,7 +12,7 @@
           Background="Transparent"
           VerticalContentAlignment="Center"
           Click="OnChangeFilterModeButtonClicked"
-          ToolTip.Tip="{DynamicResource Text.Repository.FilterCommits}">
+          ToolTip.Tip="Visibility in Graph">
     <Grid>
       <Path Width="12" Height="12"
             Data="{StaticResource Icons.Eye}"

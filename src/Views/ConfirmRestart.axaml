@@ -25,7 +25,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.ConfirmRestart.Title}"
+                 Text="Restart Required"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -36,13 +36,13 @@
 
     <StackPanel Grid.Row="1" Margin="0,16" Orientation="Vertical">
       <Border Margin="16,0">
-        <TextBlock Text="{DynamicResource Text.ConfirmRestart.Message}"/>
+        <TextBlock Text="You need to restart this app to apply changes."/>
       </Border>
 
       <Button Classes="flat primary"
               Width="80"
               Margin="0,16,0,0"
-              Content="{DynamicResource Text.Sure}"
+              Content="OK"
               Click="Restart"
               HorizontalAlignment="Center"
               HotKey="Enter"/>

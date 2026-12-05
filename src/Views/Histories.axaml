@@ -106,7 +106,7 @@
           <DataGridTemplateColumn Width="*" IsReadOnly="True">
             <DataGridTemplateColumn.Header>
               <Border Padding="48,0">
-                <TextBlock Classes="table_header" Text="{DynamicResource Text.Histories.Header.GraphAndSubject}" HorizontalAlignment="Center"/>
+                <TextBlock Classes="table_header" Text="GRAPH &amp; SUBJECT" HorizontalAlignment="Center"/>
               </Border>
             </DataGridTemplateColumn.Header>
 
@@ -157,7 +157,7 @@
 
           <DataGridTemplateColumn MinWidth="80" IsReadOnly="True" IsVisible="{Binding IsAuthorColumnVisible, Mode=OneWay}">
             <DataGridTemplateColumn.Header>
-              <TextBlock Classes="table_header" Text="{DynamicResource Text.Histories.Header.Author}" HorizontalAlignment="Center"/>
+              <TextBlock Classes="table_header" Text="AUTHOR" HorizontalAlignment="Center"/>
             </DataGridTemplateColumn.Header>
 
             <DataGridTemplateColumn.CellTemplate>
@@ -185,7 +185,7 @@
 
           <DataGridTemplateColumn MinWidth="100" IsReadOnly="True" IsVisible="{Binding IsSHAColumnVisible, Mode=OneWay}">
             <DataGridTemplateColumn.Header>
-              <TextBlock Classes="table_header" Text="{DynamicResource Text.Histories.Header.SHA}" HorizontalAlignment="Center"/>
+              <TextBlock Classes="table_header" Text="SHA" HorizontalAlignment="Center"/>
             </DataGridTemplateColumn.Header>
 
             <DataGridTemplateColumn.CellTemplate>
@@ -202,7 +202,7 @@
 
           <DataGridTemplateColumn MinWidth="160" IsReadOnly="True" IsVisible="{Binding IsAuthorTimeColumnVisible, Mode=OneWay}">
             <DataGridTemplateColumn.Header>
-              <TextBlock Classes="table_header" Text="{DynamicResource Text.Histories.Header.AuthorTime}" HorizontalAlignment="Center"/>
+              <TextBlock Classes="table_header" Text="AUTHOR TIME" HorizontalAlignment="Center"/>
             </DataGridTemplateColumn.Header>
 
             <DataGridTemplateColumn.CellTemplate>
@@ -222,7 +222,7 @@
 
           <DataGridTemplateColumn MinWidth="160" IsReadOnly="True" IsVisible="{Binding IsCommitTimeColumnVisible, Mode=OneWay}">
             <DataGridTemplateColumn.Header>
-              <TextBlock Classes="table_header" Text="{DynamicResource Text.Histories.Header.CommitTime}" HorizontalAlignment="Center"/>
+              <TextBlock Classes="table_header" Text="COMMIT TIME" HorizontalAlignment="Center"/>
             </DataGridTemplateColumn.Header>
 
             <DataGridTemplateColumn.CellTemplate>
@@ -256,7 +256,7 @@
           <ToggleButton Classes="line_path" Width="18" IsChecked="{Binding IsSearchingCommits, Mode=TwoWay}">
             <ToolTip.Tip>
               <TextBlock>
-                <Run Text="{DynamicResource Text.Repository.Search.ToolTip}" Foreground="{DynamicResource Brush.FG1}"/>
+                <Run Text="Search Commits" Foreground="{DynamicResource Brush.FG1}"/>
                 <Run Text=" "/>
                 <Run Text="{OnPlatform Ctrl+Shift+F, macOS=⌘+⇧+F}" FontSize="11" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
               </TextBlock>
@@ -268,7 +268,7 @@
                   Width="18" Height="18"
                   HorizontalAlignment="Left" VerticalAlignment="Center"
                   Click="OnOpenAdvancedOptions"
-                  ToolTip.Tip="{DynamicResource Text.Histories.AdvancedOptions}">
+                  ToolTip.Tip="Advanced Options">
             <Path Width="12" Height="12"
                   Data="{StaticResource Icons.Settings2}"/>
           </Button>
@@ -317,7 +317,7 @@
                 <TabItem>
                   <TabItem.Header>
                     <Border Background="Transparent" PointerPressed="OnTabHeaderPointerPressed">
-                      <TextBlock Classes="tab_header" Text="{DynamicResource Text.CommitDetail.Info}"/>
+                      <TextBlock Classes="tab_header" Text="INFORMATION"/>
                     </Border>
                   </TabItem.Header>
 
@@ -329,22 +329,22 @@
 
                     <StackPanel Margin="0,8" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom">
                       <Path Width="12" Height="12" VerticalAlignment="Center" Data="{StaticResource Icons.Info}" Fill="{DynamicResource Brush.FG2}"/>
-                      <TextBlock Margin="4,0" Text="{DynamicResource Text.Histories.Tips.Prefix}" FontWeight="Bold" Foreground="{DynamicResource Brush.FG2}"/>
-                      <TextBlock Text="{DynamicResource Text.Histories.Tips}" Foreground="{DynamicResource Brush.FG2}" IsVisible="{OnPlatform True, macOS=False}"/>
-                      <TextBlock Text="{DynamicResource Text.Histories.Tips.MacOS}" Foreground="{DynamicResource Brush.FG2}" IsVisible="{OnPlatform False, macOS=True}"/>
+                      <TextBlock Margin="4,0" Text="TIPS:" FontWeight="Bold" Foreground="{DynamicResource Brush.FG2}"/>
+                      <TextBlock Text="Hold 'Ctrl' or 'Shift' to select multiple commits." Foreground="{DynamicResource Brush.FG2}" IsVisible="{OnPlatform True, macOS=False}"/>
+                      <TextBlock Text="Hold ⌘ or ⇧ to select multiple commits." Foreground="{DynamicResource Brush.FG2}" IsVisible="{OnPlatform False, macOS=True}"/>
                     </StackPanel>
                   </Grid>
                 </TabItem>
 
                 <TabItem IsEnabled="False">
                   <TabItem.Header>
-                    <TextBlock Classes="tab_header" Text="{DynamicResource Text.CommitDetail.Changes}"/>
+                    <TextBlock Classes="tab_header" Text="CHANGES"/>
                   </TabItem.Header>
                 </TabItem>
 
                 <TabItem IsEnabled="False">
                   <TabItem.Header>
-                    <TextBlock Classes="tab_header" Text="{DynamicResource Text.CommitDetail.Files}"/>
+                    <TextBlock Classes="tab_header" Text="FILES"/>
                   </TabItem.Header>
                 </TabItem>
               </TabControl>
@@ -358,14 +358,14 @@
             <TabControl SelectedIndex="1" Padding="0">
               <TabItem IsEnabled="False">
                 <TabItem.Header>
-                  <TextBlock Classes="tab_header" Text="{DynamicResource Text.CommitDetail.Info}"/>
+                  <TextBlock Classes="tab_header" Text="INFORMATION"/>
                 </TabItem.Header>
               </TabItem>
 
               <TabItem>
                 <TabItem.Header>
                   <Border Background="Transparent" PointerPressed="OnTabHeaderPointerPressed">
-                    <TextBlock Classes="tab_header" Text="{DynamicResource Text.CommitDetail.Changes}"/>
+                    <TextBlock Classes="tab_header" Text="CHANGES"/>
                   </Border>
                 </TabItem.Header>
 
@@ -374,7 +374,7 @@
 
               <TabItem IsEnabled="False">
                 <TabItem.Header>
-                  <TextBlock Classes="tab_header" Text="{DynamicResource Text.CommitDetail.Files}"/>
+                  <TextBlock Classes="tab_header" Text="FILES"/>
                 </TabItem.Header>
               </TabItem>
             </TabControl>
@@ -385,7 +385,7 @@
               <TabItem>
                 <TabItem.Header>
                   <Border Background="Transparent" PointerPressed="OnTabHeaderPointerPressed">
-                    <TextBlock Classes="tab_header" Text="{DynamicResource Text.CommitDetail.Info}"/>
+                    <TextBlock Classes="tab_header" Text="INFORMATION"/>
                   </Border>
                 </TabItem.Header>
 
@@ -402,19 +402,19 @@
                              Margin="0,16"
                              FontSize="24" FontWeight="Bold"
                              Foreground="{DynamicResource Brush.FG2}"
-                             Text="{Binding Value, Converter={x:Static c:StringConverters.FormatByResourceKey}, ConverterParameter='Histories.Selected'}"/>
+                             Text="{Binding Value, StringFormat='SELECTED {0} COMMITS'}"/>
                 </StackPanel>
               </TabItem>
 
               <TabItem IsEnabled="False">
                 <TabItem.Header>
-                  <TextBlock Classes="tab_header" Text="{DynamicResource Text.CommitDetail.Changes}"/>
+                  <TextBlock Classes="tab_header" Text="CHANGES"/>
                 </TabItem.Header>
               </TabItem>
 
               <TabItem IsEnabled="False">
                 <TabItem.Header>
-                  <TextBlock Classes="tab_header" Text="{DynamicResource Text.CommitDetail.Files}"/>
+                  <TextBlock Classes="tab_header" Text="FILES"/>
                 </TabItem.Header>
               </TabItem>
             </TabControl>
@@ -433,7 +433,7 @@
                 HotKey="{OnPlatform Ctrl+N, macOS=⌘+N}">
           <ToolTip.Tip>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-              <TextBlock Text="{DynamicResource Text.HistoriesDetailsStandalone}" VerticalAlignment="Center"/>
+              <TextBlock Text="Open in separate window" VerticalAlignment="Center"/>
               <TextBlock Margin="16,0,0,0"
                          Text="{OnPlatform Ctrl+N, macOS=⌘+N}"
                          Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"
@@ -452,7 +452,7 @@
                       IsVisible="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseTwoColumnsLayoutInHistories, Mode=OneWay, Converter={x:Static BoolConverters.Not}}">
           <ToolTip.Tip>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-              <TextBlock Text="{DynamicResource Text.CommitDetail.CollapseToBottom}" VerticalAlignment="Center"/>
+              <TextBlock Text="Collapse details" VerticalAlignment="Center"/>
               <TextBlock Margin="16,0,0,0"
                          Text="{OnPlatform Ctrl+J, macOS=⌘+J}"
                          Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"

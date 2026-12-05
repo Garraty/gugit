@@ -16,14 +16,14 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.Push.Title}"/>
+                 Text="Push Changes To Remote"/>
     </StackPanel>
 
     <Grid Margin="0,16,0,0" RowDefinitions="32,32,32,Auto,Auto,Auto,32,32" ColumnDefinitions="130,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Push.Local}"/>
+                 Text="Local Branch:"/>
       <v:BranchSelector Grid.Row="0" Grid.Column="1"
                         Height="28"
                         VerticalAlignment="Center" HorizontalAlignment="Stretch"
@@ -34,7 +34,7 @@
       <TextBlock Grid.Row="1" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Push.Remote}"/>
+                 Text="Remote:"/>
       <ComboBox Grid.Row="1" Grid.Column="1"
                 Height="28" Padding="8,0"
                 VerticalAlignment="Center" HorizontalAlignment="Stretch"
@@ -53,7 +53,7 @@
       <TextBlock Grid.Row="2" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Push.To}"/>
+                 Text="Remote Branch:"/>
       <Grid Grid.Row="2" Grid.Column="1" ColumnDefinitions="*,Auto">
         <v:BranchSelector Grid.Column="0"
                           Height="28"
@@ -66,38 +66,38 @@
                 Classes="icon_button"
                 Width="26" Height="32"
                 Click="OnPushToNewBranch"
-                ToolTip.Tip="{DynamicResource Text.PushToNewBranch}">
+                ToolTip.Tip="Push to a NEW branch">
           <Path Width="14" Height="14" Data="{StaticResource Icons.Branch.Add}"/>
         </Button>
       </Grid>
 
       <CheckBox Grid.Row="3" Grid.Column="1"
                 Height="32"
-                Content="{DynamicResource Text.Push.Tracking}"
+                Content="Set as tracking branch"
                 IsChecked="{Binding Tracking, Mode=TwoWay}"
                 IsVisible="{Binding IsSetTrackOptionVisible}"
                 ToolTip.Tip="-u"/>
 
       <CheckBox Grid.Row="4" Grid.Column="1"
                 Height="32"
-                Content="{DynamicResource Text.Push.CheckSubmodules}"
+                Content="Make sure submodules have been pushed"
                 IsChecked="{Binding CheckSubmodules, Mode=TwoWay}"
                 IsVisible="{Binding IsCheckSubmodulesVisible}"
                 ToolTip.Tip="--recurse-submodules=check"/>
 
       <CheckBox Grid.Row="5" Grid.Column="1"
-                Content="{DynamicResource Text.Push.WithAllTags}"
+                Content="Push all tags"
                 IsChecked="{Binding PushAllTags, Mode=TwoWay}"
                 IsVisible="{Binding SelectedRemote?.URL, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                 ToolTip.Tip="--tags"/>
 
       <CheckBox Grid.Row="6" Grid.Column="1"
-                Content="{DynamicResource Text.Push.NoVerify}"
+                Content="Bypass the pre-push hook"
                 IsChecked="{Binding NoVerify, Mode=TwoWay}"
                 ToolTip.Tip="--no-verify"/>
 
       <CheckBox Grid.Row="7" Grid.Column="1"
-                Content="{DynamicResource Text.Push.Force}"
+                Content="Force push"
                 IsChecked="{Binding ForcePush, Mode=TwoWay}"
                 ToolTip.Tip="--force-with-lease"/>
     </Grid>

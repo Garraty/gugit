@@ -15,18 +15,18 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.Apply.Title}"/>
+                 Text="Apply Patch"/>
     </StackPanel>
 
     <Grid Margin="0,16,0,0" RowDefinitions="32,Auto,32,32,32,Auto" ColumnDefinitions="120,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Apply.Source}"/>
+                 Text="Source:"/>
       <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
-        <RadioButton Content="{DynamicResource Text.Apply.Source.File}"
+        <RadioButton Content="File"
                      IsChecked="{Binding !FromClipboard, Mode=TwoWay}"/>
-        <RadioButton Content="{DynamicResource Text.Apply.Source.Clipboard}"
+        <RadioButton Content="Clipboard"
                      IsChecked="{Binding FromClipboard, Mode=TwoWay}"
                      Margin="18,0,0,0"/>
       </StackPanel>
@@ -36,7 +36,7 @@
                Height="28"
                Margin="0,0,0,6"
                CornerRadius="3"
-               Watermark="{DynamicResource Text.Apply.File.Placeholder}"
+               Watermark="Select patch file to apply"
                IsEnabled="{Binding !FromClipboard, Mode=OneWay}"
                IsVisible="{Binding !FromClipboard, Mode=OneWay}"
                Text="{Binding PatchFile, Mode=TwoWay}"
@@ -58,7 +58,7 @@
       <TextBlock Grid.Row="2" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Apply.WS}"/>
+                 Text="Whitespace:"/>
       <ComboBox Grid.Row="2" Grid.Column="1"
                 Height="28" Padding="8,0"
                 VerticalAlignment="Center" HorizontalAlignment="Stretch"
@@ -93,20 +93,20 @@
       </ComboBox>
 
       <CheckBox Grid.Row="3" Grid.Column="1"
-                Content="{DynamicResource Text.Apply.IgnoreWS}"
+                Content="Ignore whitespace changes"
                 IsChecked="{Binding IgnoreWhiteSpace, Mode=TwoWay}"
                 ToolTip.Tip="--ignore-whitespace"/>
 
       <CheckBox Grid.Row="4" Grid.Column="1"
-                Content="{DynamicResource Text.Apply.3Way}"
+                Content="3-Way merge"
                 IsChecked="{Binding ThreeWayMerge, Mode=TwoWay}"
                 ToolTip.Tip="--3way"/>
 
       <CheckBox Grid.Row="5" Grid.Column="1"
                 Height="32"
-                Content="{DynamicResource Text.Apply.CommitChanges}"
+                Content="Commit changes"
                 IsChecked="{Binding CommitChanges, Mode=TwoWay}"
-                ToolTip.Tip="{DynamicResource Text.Apply.CommitChanges.Tip}">
+                ToolTip.Tip="Use `git am` instead of `git apply`">
         <CheckBox.IsVisible>
           <MultiBinding Converter="{x:Static BoolConverters.And}">
             <Binding Path="FromClipboard" Mode="OneWay" Converter="{x:Static BoolConverters.Not}"/>

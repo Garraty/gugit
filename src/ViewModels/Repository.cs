@@ -1723,7 +1723,7 @@ namespace SourceGit.ViewModels
                         builder.Append("- ").Append(s).Append('\n');
                     builder.Append("\n");
 
-                    var msg = App.Text("Checkout.WarnUpdatingSubmodules", builder.ToString());
+                    var msg = string.Format("The following submodules need to be updated:{0}Do you want to update them?", builder.ToString());
                     var shouldContinue = await App.AskConfirmAsync(msg, Models.ConfirmButtonType.YesNo);
                     if (!shouldContinue)
                         break;

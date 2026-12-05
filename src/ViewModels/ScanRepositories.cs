@@ -117,7 +117,7 @@ namespace SourceGit.ViewModels
             Welcome.Instance.Refresh();
 
             if (_untrusted > 0)
-                Models.Notification.Send(null, App.Text("TrustRepository.ScanSkipped", _untrusted));
+                Models.Notification.Send(null, string.Format("{0} repositories were skipped because git does not trust them. Please open them manually and confirm whether to trust them.", _untrusted));
 
             return true;
         }

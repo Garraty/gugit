@@ -6,7 +6,7 @@
                     x:DataType="vm:LauncherPage"
                     x:Name="ThisWindow"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.WorkingCopy}"
+                    Title="Local Changes"
                     Width="1100" Height="720" MinWidth="800" MinHeight="520"
                     WindowStartupLocation="CenterOwner">
   <Grid RowDefinitions="Auto,*">
@@ -17,7 +17,7 @@
               PointerPressed="BeginMoveWindow"/>
 
       <TextBlock Classes="bold" HorizontalAlignment="Center" VerticalAlignment="Center"
-                 Text="{DynamicResource Text.WorkingCopy}"/>
+                 Text="Local Changes"/>
       <v:CaptionButtons HorizontalAlignment="Right" IsVisible="{OnPlatform True, macOS=False}"/>
     </Grid>
 

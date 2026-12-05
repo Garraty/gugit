@@ -44,7 +44,7 @@ namespace SourceGit.Views
 
             var message = new StringBuilder();
             message
-                .AppendLine(App.Text("SSHKeyHelper.ConfirmDeletion"))
+                .AppendLine("Do you really want to delete the following keys?")
                 .AppendLine()
                 .Append("• ").Append(key.PrivateKeyPath).AppendLine()
                 .Append("• ").Append(key.PublicKeyPath);

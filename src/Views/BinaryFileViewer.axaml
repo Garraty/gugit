@@ -10,7 +10,7 @@
                     x:Name="ThisControl"
                     x:DataType="vm:BinaryFileViewer"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.File.HexViewer}"
+                    Title="HEX VIEWER"
                     Width="800" Height="600"
                     WindowStartupLocation="CenterOwner">
   <Grid RowDefinitions="Auto,32,*">
@@ -29,7 +29,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.File.HexViewer}"
+                 Text="HEX VIEWER"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -57,7 +57,7 @@
                                     CornerRadius="13"
                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                     ScrollViewer.VerticalScrollBarVisibility="Disabled"
-                                    Watermark="{DynamicResource Text.File.HexViewer.GotoAddress}"
+                                    Watermark="Go to address..."
                                     TextChanged="OnGotoAddressTextChanged">
           <TextBox.InnerLeftContent>
             <Path Width="14" Height="14"

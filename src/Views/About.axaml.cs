@@ -21,7 +21,7 @@ namespace SourceGit.Views
             {
                 if (attr.Key.Equals("BuildDate", StringComparison.OrdinalIgnoreCase) && DateTime.TryParse(attr.Value, out var date))
                 {
-                    TxtReleaseDate.Text = App.Text("About.ReleaseDate", Models.DateTimeFormat.Format(date, true));
+                    TxtReleaseDate.Text = string.Format("Release Date: {0}", Models.DateTimeFormat.Format(date, true));
                 }
                 else if (attr.Key.Equals("FriendlyVersion", StringComparison.OrdinalIgnoreCase) &&
                          REG_FRIENDLY_VERSION().IsMatch(attr.Value) &&

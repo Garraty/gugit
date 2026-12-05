@@ -22,7 +22,7 @@
 
     <Grid Margin="0,16,0,0" Height="32" ColumnDefinitions="150,*">
       <TextBlock Grid.Column="0"
-                 Text="{DynamicResource Text.ExecuteCustomAction.Target}"
+                 Text="Target:"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"/>
 
@@ -31,7 +31,7 @@
           <DataTemplate DataType="m:Null">
             <StackPanel Orientation="Horizontal">
               <Path Width="14" Height="14" Data="{StaticResource Icons.Repositories}"/>
-              <TextBlock VerticalAlignment="Center" Text="{DynamicResource Text.ExecuteCustomAction.Repository}" Margin="8,0,0,0" IsTabStop="False"/>
+              <TextBlock VerticalAlignment="Center" Text="This repository" Margin="8,0,0,0" IsTabStop="False"/>
             </StackPanel>
           </DataTemplate>
 

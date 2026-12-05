@@ -27,7 +27,7 @@
                BorderBrush="{DynamicResource Brush.Border0}"
                BorderThickness="1"
                Background="{DynamicResource Brush.Contents}"
-               Watermark="{DynamicResource Text.Welcome.Search}"
+               Watermark="Search Repositories..."
                VerticalContentAlignment="Center"
                Text="{Binding SearchFilter, Mode=TwoWay}">
         <TextBox.Styles>
@@ -102,7 +102,7 @@
 
         <ListBox.ContextMenu>
           <ContextMenu>
-            <MenuItem Header="{DynamicResource Text.Welcome.AddRootFolder}" Command="{Binding AddRootNode}">
+            <MenuItem Header="Create Group" Command="{Binding AddRootNode}">
               <MenuItem.Icon>
                 <Path Width="12" Height="12" Data="{DynamicResource Icons.Folder.Add}"/>
               </MenuItem.Icon>
@@ -211,7 +211,7 @@
             IsVisible="{OnPlatform True, Linux=False}">
       <TextBlock Classes="italic"
                  FontSize="12"
-                 Text="{DynamicResource Text.Welcome.DragDropTip}"
+                 Text="DRAG &amp; DROP FOLDER SUPPORTED. CUSTOM GROUPING SUPPORTED."
                  Opacity=".5"/>
     </Border>
   </Grid>

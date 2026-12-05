@@ -322,7 +322,7 @@ namespace SourceGit.ViewModels
         {
             var succ = await Commands.SaveChangesAsPatch.ProcessRevisionCompareChangesAsync(_repo.FullPath, changes ?? _changes, GetSHA(_startPoint), GetSHA(_endPoint), saveTo);
             if (succ)
-                _repo.SendNotification(App.Text("SaveAsPatchSuccess"));
+                _repo.SendNotification("Patch has been saved successfully!");
         }
 
         public void ClearSearchFilter()
@@ -388,7 +388,7 @@ namespace SourceGit.ViewModels
 
         private string GetDesc(object obj)
         {
-            return obj is Models.Commit commit ? commit.GetFriendlyName() : App.Text("Worktree");
+            return obj is Models.Commit commit ? commit.GetFriendlyName() : "WORKTREE";
         }
 
         private Repository _repo;

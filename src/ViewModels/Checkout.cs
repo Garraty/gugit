@@ -44,7 +44,7 @@ namespace SourceGit.ViewModels
                 var refs = await new Commands.QueryRefsContainsCommit(_repo.FullPath, _repo.CurrentBranch.Head).GetResultAsync();
                 if (refs.Count == 0)
                 {
-                    var msg = App.Text("Checkout.WarnLostCommits");
+                    var msg = "Your current HEAD contains commit(s) not connected to any branches/tags! Do you want to continue?";
                     var shouldContinue = await App.AskConfirmAsync(msg);
                     if (!shouldContinue)
                         return true;

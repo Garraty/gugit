@@ -421,7 +421,7 @@ namespace SourceGit.Views
                 return;
 
             var copy = new MenuItem();
-            copy.Header = App.Text("Copy");
+            copy.Header = "Copy";
             copy.Icon = this.CreateMenuIcon("Icons.Copy");
             copy.Click += async (_, ev) =>
             {

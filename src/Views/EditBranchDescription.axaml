@@ -15,11 +15,11 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.EditBranchDescription}"/>
+                 Text="Edit Branch's Description"/>
     </StackPanel>
 
     <StackPanel Margin="8,16,8,0" Orientation="Horizontal">
-      <TextBlock Text="{DynamicResource Text.EditBranchDescription.Target}"/>
+      <TextBlock Text="Target:"/>
       <Path Margin="8,0" Width="14" Height="14" Data="{StaticResource Icons.Branch}"/>
       <TextBlock Text="{Binding Target.FriendlyName}"/>
     </StackPanel>

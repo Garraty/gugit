@@ -11,7 +11,7 @@
                     x:DataType="vm:Blame"
                     x:Name="ThisControl"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.Blame}"
+                    Title="Blame"
                     MinWidth="1280" MinHeight="720">
   <Grid RowDefinitions="Auto,32,*,36">
     <!-- TitleBar -->
@@ -29,7 +29,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.Blame}"
+                 Text="Blame"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -53,7 +53,7 @@
                 Width="14" Height="14"
                 Margin="8,0"
                 Background="Transparent"
-                ToolTip.Tip="{DynamicResource Text.Blame.Tips}">
+                ToolTip.Tip="Holding Ctrl (on Windows/Linux) or ⌘ (on macOS) when clicking commit SHA will rebuild blame data based on that revision.">
           <Path Width="14" Height="14" Data="{StaticResource Icons.Info}"/>
         </Border>
       </Grid>
@@ -89,7 +89,7 @@
                   HorizontalAlignment="Center" VerticalAlignment="Center"
                   IsVisible="{Binding IsBinary}">
         <Path Width="64" Height="64" Fill="{DynamicResource Brush.FG2}" Data="{StaticResource Icons.Error}"/>
-        <TextBlock Margin="0,16,0,0" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{DynamicResource Brush.FG2}" Text="{DynamicResource Text.Blame.TypeNotSupported}"/>
+        <TextBlock Margin="0,16,0,0" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{DynamicResource Brush.FG2}" Text="BLAME ON THIS FILE IS NOT SUPPORTED!!!"/>
       </StackPanel>
 
       <!-- Loading -->
@@ -106,7 +106,7 @@
     <Grid Grid.Row="3" Height="32" ColumnDefinitions="*,Auto,Auto,520,Auto" VerticalAlignment="Top">
       <CheckBox Grid.Column="0"
                 Margin="8,0,0,0"
-                Content="{DynamicResource Text.Blame.IgnoreWhitespace}"
+                Content="Ignore whitespace changes"
                 IsChecked="{Binding IgnoreWhitespace, Mode=TwoWay}"
                 ToolTip.Tip="-w"/>
 
@@ -151,7 +151,7 @@
               IsEnabled="{Binding PrevRevision, Converter={x:Static ObjectConverters.IsNotNull}}"
               Width="28" Margin="4,0"
               Command="{Binding GotoPrevRevision}"
-              ToolTip.Tip="{DynamicResource Text.Blame.BlameOnPreviousRevision}">
+              ToolTip.Tip="Blame on Previous Revision">
         <Path Width="14" Height="14" Data="{StaticResource Icons.GotoParent}"/>
       </Button>
     </Grid>

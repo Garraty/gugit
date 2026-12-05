@@ -15,7 +15,7 @@
     <TabItem>
       <TabItem.Header>
         <Border Background="Transparent" PointerPressed="OnTabHeaderPointerPressed">
-          <TextBlock Classes="tab_header" Text="{DynamicResource Text.CommitDetail.Info}"/>
+          <TextBlock Classes="tab_header" Text="INFORMATION"/>
         </Border>
       </TabItem.Header>
 
@@ -78,7 +78,7 @@
 
           <!-- Only Top100 Tip -->
           <TextBlock Margin="108,0,12,16"
-                     Text="{DynamicResource Text.CommitDetail.Info.GotoChangesPage}"
+                     Text="Shows only the first 100 changes. See all changes on the CHANGES tab."
                      Foreground="{DynamicResource Brush.FG2}"
                      IsVisible="{Binding Changes, Converter={x:Static c:ListConverters.IsOnlyTop100Shows}}"/>
         </StackPanel>
@@ -88,7 +88,7 @@
     <TabItem>
       <TabItem.Header>
         <Border Background="Transparent" PointerPressed="OnTabHeaderPointerPressed">
-          <TextBlock Classes="tab_header" Text="{DynamicResource Text.CommitDetail.Changes}"/>
+          <TextBlock Classes="tab_header" Text="CHANGES"/>
         </Border>
       </TabItem.Header>
       <v:CommitChanges Margin="4,0"
@@ -98,7 +98,7 @@
     <TabItem>
       <TabItem.Header>
         <Border Background="Transparent" PointerPressed="OnTabHeaderPointerPressed">
-          <TextBlock Classes="tab_header" Text="{DynamicResource Text.CommitDetail.Files}"/>
+          <TextBlock Classes="tab_header" Text="FILES"/>
         </Border>
       </TabItem.Header>
       <v:RevisionFiles Margin="4,0"

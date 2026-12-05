@@ -32,7 +32,7 @@ namespace SourceGit.Views
             if (DataContext is not ViewModels.LFSLocks vm)
                 return;
 
-            var shouldContinue = await App.AskConfirmAsync(App.Text("GitLFS.Locks.UnlockAllMyLocks.Confirm"));
+            var shouldContinue = await App.AskConfirmAsync("Are you sure you want to unlock all your locked files?");
             if (!shouldContinue)
                 return;
 

@@ -506,7 +506,7 @@ namespace SourceGit.Views
                 {
                     menu.Items.Add(new MenuItem()
                     {
-                        Header = App.Text("WorkingCopy.NoCommitTemplates"),
+                        Header = "NO COMMIT TEMPLATES",
                         Icon = this.CreateMenuIcon("Icons.Code"),
                         IsEnabled = false
                     });
@@ -520,7 +520,7 @@ namespace SourceGit.Views
 
                         var template = repo.Settings.CommitTemplates[i];
                         var item = new MenuItem();
-                        item.Header = App.Text("WorkingCopy.UseCommitTemplate", template.Name);
+                        item.Header = string.Format("Template: ${0}$", template.Name);
                         item.Icon = icon;
                         item.Click += (_, ev) =>
                         {
@@ -548,7 +548,7 @@ namespace SourceGit.Views
                         icon.Fill = foreground;
 
                         var gitTemplateItem = new MenuItem();
-                        gitTemplateItem.Header = App.Text("WorkingCopy.UseCommitTemplate", friendlyName);
+                        gitTemplateItem.Header = string.Format("Template: ${0}$", friendlyName);
                         gitTemplateItem.Icon = icon;
                         gitTemplateItem.Click += (_, ev) =>
                         {
@@ -567,7 +567,7 @@ namespace SourceGit.Views
                 {
                     menu.Items.Add(new MenuItem()
                     {
-                        Header = App.Text("WorkingCopy.NoCommitHistories"),
+                        Header = "NO RECENT INPUT MESSAGES",
                         Icon = this.CreateMenuIcon("Icons.Histories"),
                         IsEnabled = false
                     });
@@ -605,7 +605,7 @@ namespace SourceGit.Views
                     clearIcon.Fill = foreground;
 
                     var clearHistoryItem = new MenuItem();
-                    clearHistoryItem.Header = App.Text("WorkingCopy.ClearCommitHistories");
+                    clearHistoryItem.Header = "Clear History";
                     clearHistoryItem.Icon = clearIcon;
                     clearHistoryItem.Click += async (_, ev) =>
                     {
@@ -731,7 +731,7 @@ namespace SourceGit.Views
                     var matched = message.Substring(elem.Start, elem.Length);
 
                     var open = new MenuItem();
-                    open.Header = App.Text("IssueLinkCM.OpenInBrowser");
+                    open.Header = "Open in Browser";
                     open.Icon = this.CreateMenuIcon("Icons.OpenWith");
                     open.Click += (_, ev) =>
                     {
@@ -740,7 +740,7 @@ namespace SourceGit.Views
                     };
 
                     var copy = new MenuItem();
-                    copy.Header = App.Text("IssueLinkCM.CopyLink");
+                    copy.Header = "Copy Link";
                     copy.Icon = this.CreateMenuIcon("Icons.Copy");
                     copy.Click += async (_, ev) =>
                     {
@@ -769,7 +769,7 @@ namespace SourceGit.Views
                 {
                     menu.Items.Add(new MenuItem()
                     {
-                        Header = App.Text("WorkingCopy.NoIssueLinksFound"),
+                        Header = "NO ISSUE LINKS FOUND IN COMMIT MESSAGE",
                         Icon = this.CreateMenuIcon("Icons.Issue"),
                         IsEnabled = false
                     });

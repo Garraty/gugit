@@ -15,11 +15,11 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.DeleteBranch}"/>
+                 Text="Delete Branch"/>
     </StackPanel>
 
     <Grid Margin="0,16,8,0" RowDefinitions="32,Auto,Auto,Auto,Auto" ColumnDefinitions="120,*">
-      <TextBlock Grid.Row="0" Grid.Column="0" HorizontalAlignment="Right" Text="{DynamicResource Text.DeleteBranch.Branch}"/>
+      <TextBlock Grid.Row="0" Grid.Column="0" HorizontalAlignment="Right" Text="Branch:"/>
       <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
         <Path Width="14" Height="14" Margin="8,0" Data="{StaticResource Icons.Branch}"/>
         <TextBlock Text="{Binding Target.FriendlyName}"/>
@@ -49,11 +49,11 @@
       <CheckBox Grid.Row="2" Grid.Column="1"
                 IsChecked="{Binding DeleteWorktree, Mode=TwoWay}"
                 IsVisible="{Binding AttachedWorktree, Mode=OneWay, Converter={x:Static ObjectConverters.IsNotNull}}"
-                Content="{DynamicResource Text.DeleteBranch.DeleteAttachedWorktree}"/>
+                Content="Delete worktree for this branch"/>
 
       <CheckBox Grid.Row="3" Grid.Column="1"
                 Height="32"
-                Content="{DynamicResource Text.DeleteBranch.Force}"
+                Content="Force delete even if it contains unmerged commit(s)"
                 IsChecked="{Binding Force, Mode=TwoWay}"
                 ToolTip.Tip="--force"
                 IsVisible="{Binding Target.IsLocal, Mode=OneWay}"/>
@@ -66,7 +66,7 @@
               Data="{StaticResource Icons.Error}"
               Fill="DarkOrange"/>
         <TextBlock Margin="4,0,0,0"
-                   Text="{DynamicResource Text.DeleteBranch.IsRemoteTip}"
+                   Text="You are about to delete a remote branch!!!"
                    Foreground="{DynamicResource Brush.FG2}"
                    FontStyle="Italic"/>
       </StackPanel>

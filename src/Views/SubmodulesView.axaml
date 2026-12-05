@@ -29,7 +29,7 @@
                 <TextBlock Grid.Row="0" Grid.Column="0"
                            Classes="info_label"
                            HorizontalAlignment="Left" VerticalAlignment="Center"
-                           Text="{DynamicResource Text.Submodule.Branch}"/>
+                           Text="BRANCH"/>
                 <StackPanel Grid.Row="0" Grid.Column="1"
                             Orientation="Horizontal"
                             Margin="8,0,0,0">
@@ -40,7 +40,7 @@
                 <TextBlock Grid.Row="1" Grid.Column="0"
                            Classes="info_label"
                            HorizontalAlignment="Left" VerticalAlignment="Center"
-                           Text="{DynamicResource Text.CommitDetail.Info.SHA}"/>
+                           Text="SHA"/>
                 <StackPanel Grid.Row="1" Grid.Column="1"
                             Orientation="Horizontal"
                             Margin="8,0,0,0">
@@ -65,19 +65,19 @@
                           IsVisible="{Binding Status, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter={x:Static m:SubmoduleStatus.Normal}}">
                     <Grid>
                       <TextBlock VerticalAlignment="Center"
-                                 Text="{DynamicResource Text.Submodule.Status.NotInited}"
+                                 Text="not initialized"
                                  Foreground="White"
                                  IsVisible="{Binding Status, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:SubmoduleStatus.NotInited}}"/>
                       <TextBlock VerticalAlignment="Center"
-                                 Text="{DynamicResource Text.Submodule.Status.Modified}"
+                                 Text="modified"
                                  Foreground="White"
                                  IsVisible="{Binding Status, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:SubmoduleStatus.Modified}}"/>
                       <TextBlock VerticalAlignment="Center"
-                                 Text="{DynamicResource Text.Submodule.Status.RevisionChanged}"
+                                 Text="revision changed"
                                  Foreground="White"
                                  IsVisible="{Binding Status, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:SubmoduleStatus.RevisionChanged}}"/>
                       <TextBlock VerticalAlignment="Center"
-                                 Text="{DynamicResource Text.Submodule.Status.Unmerged}"
+                                 Text="unmerged"
                                  Foreground="White"
                                  IsVisible="{Binding Status, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:SubmoduleStatus.Unmerged}}"/>
                     </Grid>
@@ -87,7 +87,7 @@
                 <TextBlock Grid.Row="2" Grid.Column="0"
                            Classes="info_label"
                            HorizontalAlignment="Left" VerticalAlignment="Center"
-                           Text="{DynamicResource Text.Submodule.URL}"/>
+                           Text="URL"/>
                 <TextBlock Grid.Row="2" Grid.Column="1"
                            Margin="8,0,0,0"
                            Text="{Binding URL}"
@@ -164,7 +164,7 @@
                     <TextBlock Grid.Row="0" Grid.Column="0"
                                Classes="info_label"
                                HorizontalAlignment="Left" VerticalAlignment="Center"
-                               Text="{DynamicResource Text.Submodule.Branch}"/>
+                               Text="BRANCH"/>
                     <StackPanel Grid.Row="0" Grid.Column="1"
                                 Orientation="Horizontal"
                                 Margin="8,0,0,0">
@@ -175,7 +175,7 @@
                     <TextBlock Grid.Row="1" Grid.Column="0"
                                Classes="info_label"
                                HorizontalAlignment="Left" VerticalAlignment="Center"
-                               Text="{DynamicResource Text.CommitDetail.Info.SHA}"/>
+                               Text="SHA"/>
                     <StackPanel Grid.Row="1" Grid.Column="1"
                                 Orientation="Horizontal"
                                 Margin="8,0,0,0">
@@ -200,19 +200,19 @@
                               IsVisible="{Binding Status, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter={x:Static m:SubmoduleStatus.Normal}}">
                         <Grid>
                           <TextBlock VerticalAlignment="Center"
-                                     Text="{DynamicResource Text.Submodule.Status.NotInited}"
+                                     Text="not initialized"
                                      Foreground="White"
                                      IsVisible="{Binding Status, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:SubmoduleStatus.NotInited}}"/>
                           <TextBlock VerticalAlignment="Center"
-                                     Text="{DynamicResource Text.Submodule.Status.Modified}"
+                                     Text="modified"
                                      Foreground="White"
                                      IsVisible="{Binding Status, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:SubmoduleStatus.Modified}}"/>
                           <TextBlock VerticalAlignment="Center"
-                                     Text="{DynamicResource Text.Submodule.Status.RevisionChanged}"
+                                     Text="revision changed"
                                      Foreground="White"
                                      IsVisible="{Binding Status, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:SubmoduleStatus.RevisionChanged}}"/>
                           <TextBlock VerticalAlignment="Center"
-                                     Text="{DynamicResource Text.Submodule.Status.Unmerged}"
+                                     Text="unmerged"
                                      Foreground="White"
                                      IsVisible="{Binding Status, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:SubmoduleStatus.Unmerged}}"/>
                         </Grid>
@@ -222,7 +222,7 @@
                     <TextBlock Grid.Row="2" Grid.Column="0"
                                Classes="info_label"
                                HorizontalAlignment="Left" VerticalAlignment="Center"
-                               Text="{DynamicResource Text.Submodule.URL}"/>
+                               Text="URL"/>
                     <TextBlock Grid.Row="2" Grid.Column="1"
                                Margin="8,0,0,0"
                                Text="{Binding URL}"

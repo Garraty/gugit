@@ -73,7 +73,7 @@ namespace SourceGit.Views
             if (sender is DateTimePresenter presenter)
             {
                 var copy = new MenuItem();
-                copy.Header = App.Text("Copy");
+                copy.Header = "Copy";
                 copy.Icon = this.CreateMenuIcon("Icons.Copy");
                 copy.Click += async (_, ev) =>
                 {
@@ -170,7 +170,7 @@ namespace SourceGit.Views
                 return;
 
             var copy = new MenuItem();
-            copy.Header = App.Text("Copy");
+            copy.Header = "Copy";
             copy.Icon = this.CreateMenuIcon("Icons.Copy");
             copy.Click += async (_, ev) =>
             {
@@ -190,7 +190,7 @@ namespace SourceGit.Views
                 return;
 
             var copyName = new MenuItem();
-            copyName.Header = App.Text("CommitDetail.Info.CopyName");
+            copyName.Header = "Copy Name";
             copyName.Icon = this.CreateMenuIcon("Icons.Copy");
             copyName.Click += async (_, ev) =>
             {
@@ -199,7 +199,7 @@ namespace SourceGit.Views
             };
 
             var copyEmail = new MenuItem();
-            copyEmail.Header = App.Text("CommitDetail.Info.CopyEmail");
+            copyEmail.Header = "Copy Email";
             copyEmail.Icon = this.CreateMenuIcon("Icons.Email");
             copyEmail.Click += async (_, ev) =>
             {
@@ -208,7 +208,7 @@ namespace SourceGit.Views
             };
 
             var copyUser = new MenuItem();
-            copyUser.Header = App.Text("CommitDetail.Info.CopyNameAndEmail");
+            copyUser.Header = "Copy Name & Email";
             copyUser.Icon = this.CreateMenuIcon("Icons.User");
             copyUser.Click += async (_, ev) =>
             {
@@ -244,7 +244,7 @@ namespace SourceGit.Views
                 {
                     var copy = new MenuItem();
                     copy.Icon = this.CreateMenuIcon("Icons.Copy");
-                    copy.Header = App.Text("Copy");
+                    copy.Header = "Copy";
                     copy.Click += async (_, ev) =>
                     {
                         await this.CopyTextAsync(decorator.Name);

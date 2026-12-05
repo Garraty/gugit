@@ -187,7 +187,7 @@ namespace SourceGit.Views
                 if (submodule != null)
                 {
                     var open = new MenuItem();
-                    open.Header = App.Text("Submodule.Open");
+                    open.Header = "Open Repository";
                     open.Icon = this.CreateMenuIcon("Icons.Folder.Open");
                     open.IsEnabled = submodule.Status != Models.SubmoduleStatus.NotInited;
                     open.Click += (_, ev) =>
@@ -197,7 +197,7 @@ namespace SourceGit.Views
                     };
 
                     var update = new MenuItem();
-                    update.Header = App.Text("Submodule.Update");
+                    update.Header = "Update";
                     update.Icon = this.CreateMenuIcon("Icons.Loading");
                     update.Click += (_, ev) =>
                     {
@@ -207,7 +207,7 @@ namespace SourceGit.Views
                     };
 
                     var move = new MenuItem();
-                    move.Header = App.Text("Submodule.Move");
+                    move.Header = "Move To";
                     move.Icon = this.CreateMenuIcon("Icons.MoveTo");
                     move.Click += (_, ev) =>
                     {
@@ -217,7 +217,7 @@ namespace SourceGit.Views
                     };
 
                     var setURL = new MenuItem();
-                    setURL.Header = App.Text("Submodule.SetURL");
+                    setURL.Header = "Change URL";
                     setURL.Icon = this.CreateMenuIcon("Icons.Edit");
                     setURL.Click += (_, ev) =>
                     {
@@ -227,7 +227,7 @@ namespace SourceGit.Views
                     };
 
                     var setBranch = new MenuItem();
-                    setBranch.Header = App.Text("Submodule.SetBranch");
+                    setBranch.Header = "Set Branch";
                     setBranch.Icon = this.CreateMenuIcon("Icons.Track");
                     setBranch.Click += (_, ev) =>
                     {
@@ -237,7 +237,7 @@ namespace SourceGit.Views
                     };
 
                     var deinit = new MenuItem();
-                    deinit.Header = App.Text("Submodule.Deinit");
+                    deinit.Header = "De-initialize";
                     deinit.Icon = this.CreateMenuIcon("Icons.Undo");
                     deinit.IsEnabled = submodule.Status != Models.SubmoduleStatus.NotInited;
                     deinit.Click += (_, ev) =>
@@ -248,7 +248,7 @@ namespace SourceGit.Views
                     };
 
                     var rm = new MenuItem();
-                    rm.Header = App.Text("Submodule.Remove");
+                    rm.Header = "Delete";
                     rm.Icon = this.CreateMenuIcon("Icons.Clear");
                     rm.Click += (_, ev) =>
                     {
@@ -258,7 +258,7 @@ namespace SourceGit.Views
                     };
 
                     var histories = new MenuItem();
-                    histories.Header = App.Text("Submodule.Histories");
+                    histories.Header = "History";
                     histories.Icon = this.CreateMenuIcon("Icons.Histories");
                     histories.Click += (_, ev) =>
                     {
@@ -267,7 +267,7 @@ namespace SourceGit.Views
                     };
 
                     var copySHA = new MenuItem();
-                    copySHA.Header = App.Text("CommitDetail.Info.SHA");
+                    copySHA.Header = "SHA";
                     copySHA.Icon = this.CreateMenuIcon("Icons.Hash");
                     copySHA.Click += async (_, ev) =>
                     {
@@ -276,7 +276,7 @@ namespace SourceGit.Views
                     };
 
                     var copyBranch = new MenuItem();
-                    copyBranch.Header = App.Text("Submodule.CopyBranch");
+                    copyBranch.Header = "Branch";
                     copyBranch.Icon = this.CreateMenuIcon("Icons.Branch");
                     copyBranch.Click += async (_, ev) =>
                     {
@@ -285,7 +285,7 @@ namespace SourceGit.Views
                     };
 
                     var copyRelativePath = new MenuItem();
-                    copyRelativePath.Header = App.Text("Submodule.CopyPath");
+                    copyRelativePath.Header = "Relative Path";
                     copyRelativePath.Icon = this.CreateMenuIcon("Icons.Folder");
                     copyRelativePath.Click += async (_, ev) =>
                     {
@@ -294,7 +294,7 @@ namespace SourceGit.Views
                     };
 
                     var copyURL = new MenuItem();
-                    copyURL.Header = App.Text("Submodule.URL");
+                    copyURL.Header = "URL";
                     copyURL.Icon = this.CreateMenuIcon("Icons.Link");
                     copyURL.Click += async (_, ev) =>
                     {
@@ -303,7 +303,7 @@ namespace SourceGit.Views
                     };
 
                     var copy = new MenuItem();
-                    copy.Header = App.Text("Copy");
+                    copy.Header = "Copy";
                     copy.Icon = this.CreateMenuIcon("Icons.Copy");
                     copy.Items.Add(copySHA);
                     copy.Items.Add(copyBranch);

@@ -14,7 +14,7 @@ namespace SourceGit.Views
 
         public async Task ShowAsync(Window owner, string message, bool isError)
         {
-            var title = isError ? App.Text("Launcher.Error") : App.Text("Launcher.Info");
+            var title = isError ? "ERROR" : "NOTICE";
             Title = title;
             TxtTitle.Text = title;
             Message.Text = message;

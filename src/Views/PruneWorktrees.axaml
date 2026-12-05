@@ -12,10 +12,10 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.PruneWorktrees}"/>
+                 Text="Prune Worktrees"/>
     </StackPanel>
 
-    <TextBlock Text="{DynamicResource Text.PruneWorktrees.Tip}"
+    <TextBlock Text="Prune worktree information in `$GIT_COMMON_DIR/worktrees`"
                Margin="0,16,0,0"
                HorizontalAlignment="Center"/>
   </StackPanel>

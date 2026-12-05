@@ -77,7 +77,7 @@ namespace SourceGit.Views
 
             var fullPath = Native.OS.GetAbsPath(repo.FullPath, folder);
             var explore = new MenuItem();
-            explore.Header = App.Text("RevealFile");
+            explore.Header = "Reveal in File Explorer";
             explore.Icon = this.CreateMenuIcon("Icons.Explore");
             explore.IsEnabled = Directory.Exists(fullPath);
             explore.Click += (_, ev) =>
@@ -87,7 +87,7 @@ namespace SourceGit.Views
             };
 
             var history = new MenuItem();
-            history.Header = App.Text("DirHistories");
+            history.Header = "Dir History";
             history.Icon = this.CreateMenuIcon("Icons.Histories");
             history.Click += (_, ev) =>
             {
@@ -96,7 +96,7 @@ namespace SourceGit.Views
             };
 
             var patch = new MenuItem();
-            patch.Header = App.Text("FileCM.SaveAsPatch");
+            patch.Header = "Save as Patch...";
             patch.Icon = this.CreateMenuIcon("Icons.Save");
             patch.Click += async (_, e) =>
             {
@@ -105,7 +105,7 @@ namespace SourceGit.Views
                     return;
 
                 var options = new FilePickerSaveOptions();
-                options.Title = App.Text("FileCM.SaveAsPatch");
+                options.Title = "Save as Patch...";
                 options.DefaultExtension = ".patch";
                 options.FileTypeChoices = [new FilePickerFileType("Patch File") { Patterns = ["*.patch"] }];
 
@@ -127,7 +127,7 @@ namespace SourceGit.Views
             };
 
             var copyPath = new MenuItem();
-            copyPath.Header = App.Text("CopyPath");
+            copyPath.Header = "Copy Path";
             copyPath.Icon = this.CreateMenuIcon("Icons.Copy");
             copyPath.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
             copyPath.Click += async (_, ev) =>
@@ -137,7 +137,7 @@ namespace SourceGit.Views
             };
 
             var copyFullPath = new MenuItem();
-            copyFullPath.Header = App.Text("CopyFullPath");
+            copyFullPath.Header = "Copy Full Path";
             copyFullPath.Icon = this.CreateMenuIcon("Icons.Copy");
             copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
             copyFullPath.Click += async (_, e) =>
@@ -164,7 +164,7 @@ namespace SourceGit.Views
                 return null;
 
             var patch = new MenuItem();
-            patch.Header = App.Text("FileCM.SaveAsPatch");
+            patch.Header = "Save as Patch...";
             patch.Icon = this.CreateMenuIcon("Icons.Save");
             patch.Click += async (_, e) =>
             {
@@ -173,7 +173,7 @@ namespace SourceGit.Views
                     return;
 
                 var options = new FilePickerSaveOptions();
-                options.Title = App.Text("FileCM.SaveAsPatch");
+                options.Title = "Save as Patch...";
                 options.DefaultExtension = ".patch";
                 options.FileTypeChoices = [new FilePickerFileType("Patch File") { Patterns = ["*.patch"] }];
 
@@ -195,7 +195,7 @@ namespace SourceGit.Views
             };
 
             var copyPath = new MenuItem();
-            copyPath.Header = App.Text("CopyPath");
+            copyPath.Header = "Copy Path";
             copyPath.Icon = this.CreateMenuIcon("Icons.Copy");
             copyPath.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
             copyPath.Click += async (_, ev) =>
@@ -205,7 +205,7 @@ namespace SourceGit.Views
             };
 
             var copyFullPath = new MenuItem();
-            copyFullPath.Header = App.Text("CopyFullPath");
+            copyFullPath.Header = "Copy Full Path";
             copyFullPath.Icon = this.CreateMenuIcon("Icons.Copy");
             copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
             copyFullPath.Click += async (_, e) =>
@@ -229,7 +229,7 @@ namespace SourceGit.Views
                 return null;
 
             var patch = new MenuItem();
-            patch.Header = App.Text("FileCM.SaveAsPatch");
+            patch.Header = "Save as Patch...";
             patch.Icon = this.CreateMenuIcon("Icons.Save");
             patch.Click += async (_, e) =>
             {
@@ -238,7 +238,7 @@ namespace SourceGit.Views
                     return;
 
                 var options = new FilePickerSaveOptions();
-                options.Title = App.Text("FileCM.SaveAsPatch");
+                options.Title = "Save as Patch...";
                 options.DefaultExtension = ".patch";
                 options.FileTypeChoices = [new FilePickerFileType("Patch File") { Patterns = ["*.patch"] }];
 
@@ -266,7 +266,7 @@ namespace SourceGit.Views
             if (!repo.IsBare)
             {
                 var resetToThisRevision = new MenuItem();
-                resetToThisRevision.Header = App.Text("ChangeCM.CheckoutThisRevision");
+                resetToThisRevision.Header = "Reset to This Revision";
                 resetToThisRevision.Icon = this.CreateMenuIcon("Icons.File.Checkout");
                 resetToThisRevision.Click += async (_, ev) =>
                 {
@@ -275,7 +275,7 @@ namespace SourceGit.Views
                 };
 
                 var resetToFirstParent = new MenuItem();
-                resetToFirstParent.Header = App.Text("ChangeCM.CheckoutFirstParentRevision");
+                resetToFirstParent.Header = "Reset to Parent Revision";
                 resetToFirstParent.Icon = this.CreateMenuIcon("Icons.File.Checkout");
                 resetToFirstParent.IsEnabled = commit.Parents.Count > 0;
                 resetToFirstParent.Click += async (_, ev) =>
@@ -290,7 +290,7 @@ namespace SourceGit.Views
             }
 
             var copyPath = new MenuItem();
-            copyPath.Header = App.Text("CopyPath");
+            copyPath.Header = "Copy Path";
             copyPath.Icon = this.CreateMenuIcon("Icons.Copy");
             copyPath.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
             copyPath.Click += async (_, ev) =>
@@ -304,7 +304,7 @@ namespace SourceGit.Views
             };
 
             var copyFullPath = new MenuItem();
-            copyFullPath.Header = App.Text("CopyFullPath");
+            copyFullPath.Header = "Copy Full Path";
             copyFullPath.Icon = this.CreateMenuIcon("Icons.Copy");
             copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
             copyFullPath.Click += async (_, e) =>

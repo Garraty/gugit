@@ -10,7 +10,7 @@
                     x:DataType="vm:SSHKeyHelper"
                     x:Name="ThisControl"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.SSHKeyHelper.Title}"
+                    Title="SSH Key Helper"
                     Width="640" Height="400"
                     CanResize="False"
                     WindowStartupLocation="CenterOwner">
@@ -28,7 +28,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.SSHKeyHelper.Title}"
+                 Text="SSH Key Helper"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -120,21 +120,21 @@
           <DataTemplate DataType="m:SSHKeyPair">
             <StackPanel Orientation="Vertical">
               <TextBlock Classes="group_header_label"
-                         Text="{DynamicResource Text.SSHKeyHelper.Path}"/>
+                         Text="Path"/>
               <SelectableTextBlock Margin="0,6,0,0"
                                    Text="{Binding PrivateKeyPath, Mode=OneWay}"
                                    TextWrapping="Wrap"/>
 
               <TextBlock Classes="group_header_label"
                          Margin="0,12,0,0"
-                         Text="{DynamicResource Text.SSHKeyHelper.Fingerprint}"/>
+                         Text="Fingerprint"/>
               <SelectableTextBlock Margin="0,6,0,0"
                                    Text="{Binding Fingerprint, Mode=OneWay}"
                                    TextWrapping="Wrap"/>
               
               <TextBlock Classes="group_header_label"
                          Margin="0,12,0,0"
-                         Text="{DynamicResource Text.SSHKeyHelper.PublicKey}"/>
+                         Text="Public Key"/>
               <TextBox Height="80"
                        Margin="0,6,0,0" Padding="2"
                        Text="{Binding RawPublicKey}"
@@ -168,13 +168,13 @@
                     <TextBlock FontSize="14"
                                Margin="8,0,0,0"
                                Classes="bold"
-                               Text="{DynamicResource Text.SSHKeyHelper.Generator}"/>
+                               Text="Generate SSH Key"/>
 
                     <Grid Margin="0,16,0,0" RowDefinitions="32,32,32,Auto,Auto,32" ColumnDefinitions="160,*">
                       <TextBlock Grid.Row="0" Grid.Column="0"
                                  HorizontalAlignment="Right" VerticalAlignment="Center"
                                  Margin="0,0,8,0"
-                                 Text="{DynamicResource Text.SSHKeyHelper.Generator.Type}"/>
+                                 Text="Type:"/>
                       <ComboBox Grid.Row="0" Grid.Column="1"
                                 Height="28" Padding="8,0"
                                 VerticalAlignment="Center" HorizontalAlignment="Stretch"
@@ -203,29 +203,29 @@
                       <TextBlock Grid.Row="1" Grid.Column="0"
                                  HorizontalAlignment="Right" VerticalAlignment="Center"
                                  Margin="0,0,8,0"
-                                 Text="{DynamicResource Text.SSHKeyHelper.Generator.Name}"/>
+                                 Text="Key Name:"/>
                       <TextBox Grid.Row="1" Grid.Column="1"
                                Height="28"
                                CornerRadius="3"
                                VerticalAlignment="Center"
-                               Watermark="{DynamicResource Text.SSHKeyHelper.Generator.Name.Placeholder}"
+                               Watermark="Required. For example: id_github"
                                Text="{Binding Name, Mode=TwoWay}"/>
 
                       <TextBlock Grid.Row="2" Grid.Column="0"
                                  HorizontalAlignment="Right" VerticalAlignment="Center"
                                  Margin="0,0,8,0"
-                                 Text="{DynamicResource Text.SSHKeyHelper.Generator.Email}"/>
+                                 Text="Email:"/>
                       <TextBox Grid.Row="2" Grid.Column="1"
                                Height="28"
                                CornerRadius="3"
                                VerticalAlignment="Center"
-                               Watermark="{DynamicResource Text.SSHKeyHelper.Generator.Email.Placeholder}"
+                               Watermark="Required."
                                Text="{Binding Email, Mode=TwoWay}"/>
 
                       <TextBlock Grid.Row="3" Grid.Column="0"
                                  HorizontalAlignment="Right" VerticalAlignment="Center"
                                  Margin="0,0,8,0"
-                                 Text="{DynamicResource Text.SSHKeyHelper.Generator.Passphrase}"
+                                 Text="Passphrase:"
                                  IsVisible="{Binding UsePassphrase, Mode=OneWay}"/>
                       <TextBox Grid.Row="3" Grid.Column="1"
                                Height="28" Margin="0,2"
@@ -237,7 +237,7 @@
                       <TextBlock Grid.Row="4" Grid.Column="0"
                                  HorizontalAlignment="Right" VerticalAlignment="Center"
                                  Margin="0,0,8,0"
-                                 Text="{DynamicResource Text.SSHKeyHelper.Generator.ConfirmPassphrase}"
+                                 Text="Confirm Passphrase:"
                                  IsVisible="{Binding UsePassphrase, Mode=OneWay}"/>
                       <TextBox Grid.Row="4" Grid.Column="1"
                                Height="28" Margin="0,2"
@@ -247,7 +247,7 @@
                                IsVisible="{Binding UsePassphrase, Mode=OneWay}"/>
 
                       <CheckBox Grid.Row="5" Grid.Column="1"
-                                Content="{DynamicResource Text.SSHKeyHelper.Generator.UsePassphrase}"
+                                Content="Use passphrase for private key"
                                 IsChecked="{Binding UsePassphrase, Mode=TwoWay}"/>
                     </Grid>
 
@@ -261,7 +261,7 @@
                               Padding="0"
                               HorizontalContentAlignment="Center"
                               VerticalContentAlignment="Center"
-                              Content="{DynamicResource Text.SSHKeyHelper.Generator.Start}"
+                              Content="GENERATE"
                               Click="OnGenerateKey"/>
                       <Button Classes="flat"
                               Width="100" Height="28"
@@ -269,7 +269,7 @@
                               Padding="0"
                               HorizontalContentAlignment="Center"
                               VerticalContentAlignment="Center"
-                              Content="{DynamicResource Text.Cancel}"
+                              Content="CANCEL"
                               Click="OnCancelGenerateKey"/>
                     </StackPanel>
 

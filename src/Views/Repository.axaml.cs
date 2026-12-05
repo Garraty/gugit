@@ -194,7 +194,7 @@ namespace SourceGit.Views
                 var menu = new ContextMenu();
 
                 var switchTo = new MenuItem();
-                switchTo.Header = App.Text("Worktree.Open");
+                switchTo.Header = "Open";
                 switchTo.Icon = this.CreateMenuIcon("Icons.Folder.Open");
                 switchTo.Click += (_, ev) =>
                 {
@@ -207,7 +207,7 @@ namespace SourceGit.Views
                 if (worktree.IsLocked)
                 {
                     var unlock = new MenuItem();
-                    unlock.Header = App.Text("Worktree.Unlock");
+                    unlock.Header = "Unlock";
                     unlock.Icon = this.CreateMenuIcon("Icons.Unlock");
                     unlock.Click += async (_, ev) =>
                     {
@@ -219,7 +219,7 @@ namespace SourceGit.Views
                 else
                 {
                     var loc = new MenuItem();
-                    loc.Header = App.Text("Worktree.Lock");
+                    loc.Header = "Lock";
                     loc.Icon = this.CreateMenuIcon("Icons.Lock");
                     loc.IsEnabled = !worktree.IsMain;
                     loc.Click += async (_, ev) =>
@@ -231,7 +231,7 @@ namespace SourceGit.Views
                 }
 
                 var remove = new MenuItem();
-                remove.Header = App.Text("Worktree.Remove");
+                remove.Header = "Remove";
                 remove.Icon = this.CreateMenuIcon("Icons.Clear");
                 remove.IsEnabled = !worktree.IsCurrent && !worktree.IsMain;
                 remove.Click += (_, ev) =>
@@ -243,7 +243,7 @@ namespace SourceGit.Views
                 menu.Items.Add(remove);
 
                 var copy = new MenuItem();
-                copy.Header = App.Text("Worktree.CopyPath");
+                copy.Header = "Copy Path";
                 copy.Icon = this.CreateMenuIcon("Icons.Copy");
                 copy.Click += async (_, ev) =>
                 {
@@ -435,7 +435,7 @@ namespace SourceGit.Views
             {
                 var isSortByName = repo.IsSortingLocalBranchByName;
                 var byNameAsc = new MenuItem();
-                byNameAsc.Header = App.Text("Repository.BranchSort.ByName");
+                byNameAsc.Header = "By Name";
                 if (isSortByName)
                     byNameAsc.Icon = this.CreateMenuIcon("Icons.Check");
                 byNameAsc.Click += (_, ev) =>
@@ -446,7 +446,7 @@ namespace SourceGit.Views
                 };
 
                 var byCommitterDate = new MenuItem();
-                byCommitterDate.Header = App.Text("Repository.BranchSort.ByCommitterDate");
+                byCommitterDate.Header = "By Committer Date";
                 if (!isSortByName)
                     byCommitterDate.Icon = this.CreateMenuIcon("Icons.Check");
                 byCommitterDate.Click += (_, ev) =>
@@ -472,7 +472,7 @@ namespace SourceGit.Views
             {
                 var isSortByName = repo.IsSortingRemoteBranchByName;
                 var byNameAsc = new MenuItem();
-                byNameAsc.Header = App.Text("Repository.BranchSort.ByName");
+                byNameAsc.Header = "By Name";
                 if (isSortByName)
                     byNameAsc.Icon = this.CreateMenuIcon("Icons.Check");
                 byNameAsc.Click += (_, ev) =>
@@ -483,7 +483,7 @@ namespace SourceGit.Views
                 };
 
                 var byCommitterDate = new MenuItem();
-                byCommitterDate.Header = App.Text("Repository.BranchSort.ByCommitterDate");
+                byCommitterDate.Header = "By Committer Date";
                 if (!isSortByName)
                     byCommitterDate.Icon = this.CreateMenuIcon("Icons.Check");
                 byCommitterDate.Click += (_, ev) =>
@@ -509,7 +509,7 @@ namespace SourceGit.Views
             {
                 var isSortByName = repo.IsSortingTagsByName;
                 var byCreatorDate = new MenuItem();
-                byCreatorDate.Header = App.Text("Repository.Tags.OrderByCreatorDate");
+                byCreatorDate.Header = "By Creator Date";
                 if (!isSortByName)
                     byCreatorDate.Icon = this.CreateMenuIcon("Icons.Check");
                 byCreatorDate.Click += (_, ev) =>
@@ -520,7 +520,7 @@ namespace SourceGit.Views
                 };
 
                 var byName = new MenuItem();
-                byName.Header = App.Text("Repository.Tags.OrderByName");
+                byName.Header = "By Name";
                 if (isSortByName)
                     byName.Icon = this.CreateMenuIcon("Icons.Check");
                 byName.Click += (_, ev) =>

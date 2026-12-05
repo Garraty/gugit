@@ -45,7 +45,7 @@
             Margin="0,0,0,16"
             HorizontalAlignment="Center"
             HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-            Content="{DynamicResource Text.Sure}"
+            Content="OK"
             Click="OnOk"/>
   </Grid>
 </v:ChromelessWindow>

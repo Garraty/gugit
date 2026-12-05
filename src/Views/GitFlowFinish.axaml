@@ -15,15 +15,15 @@
 
       <TextBlock FontSize="18"
                  Classes="bold"
-                 Text="{DynamicResource Text.GitFlow.FinishFeature}"
+                 Text="Finish Feature"
                  IsVisible="{Binding Type, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:GitFlowBranchType.Feature}}"/>
       <TextBlock FontSize="18"
                  Classes="bold"
-                 Text="{DynamicResource Text.GitFlow.FinishRelease}"
+                 Text="Finish Release"
                  IsVisible="{Binding Type, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:GitFlowBranchType.Release}}"/>
       <TextBlock FontSize="18"
                  Classes="bold"
-                 Text="{DynamicResource Text.GitFlow.FinishHotfix}"
+                 Text="Finish Hotfix"
                  IsVisible="{Binding Type, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:GitFlowBranchType.Hotfix}}"/>
     </StackPanel>
 
@@ -31,24 +31,24 @@
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.GitFlow.FinishTarget}"/>
+                 Text="Target:"/>
       <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
         <Path Width="14" Height="14" Data="{StaticResource Icons.Branch}"/>
         <TextBlock Text="{Binding Branch.Name}" Margin="8,0,0,0"/>
       </StackPanel>
 
       <CheckBox Grid.Row="1" Grid.Column="1"
-                Content="{DynamicResource Text.GitFlow.FinishWithRebase}"
+                Content="Rebase before merging"
                 IsChecked="{Binding RebaseBeforeMerging, Mode=TwoWay}"
                 ToolTip.Tip="--rebase"/>
 
       <CheckBox Grid.Row="2" Grid.Column="1"
-                Content="{DynamicResource Text.GitFlow.FinishWithSquash}"
+                Content="Squash during merge"
                 IsChecked="{Binding Squash, Mode=TwoWay}"
                 ToolTip.Tip="--squash"/>
 
       <CheckBox Grid.Row="3" Grid.Column="1"
-                Content="{DynamicResource Text.GitFlow.KeepBranchAfterFinish}"
+                Content="Keep branch"
                 IsChecked="{Binding KeepBranch, Mode=TwoWay}"
                 ToolTip.Tip="--keep"/>
     </Grid>

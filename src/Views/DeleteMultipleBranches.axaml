@@ -15,11 +15,11 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.DeleteMultiBranch}"/>
+                 Text="Delete Multiple Branches"/>
     </StackPanel>
 
     <TextBlock Margin="4,16,0,0"
-               Text="{DynamicResource Text.DeleteMultiBranch.Tip}"
+               Text="You are trying to delete multiple branches at one time. Be sure to double-check before taking action!"
                TextWrapping="Wrap"
                Foreground="{DynamicResource Brush.FG2}"
                FontStyle="Italic" />
@@ -83,7 +83,7 @@
     </Border>
 
     <CheckBox Margin="4,0,0,0"
-              Content="{DynamicResource Text.DeleteBranch.Force}"
+              Content="Force delete even if it contains unmerged commit(s)"
               IsChecked="{Binding Force, Mode=TwoWay}"
               ToolTip.Tip="--force"/>
   </StackPanel>

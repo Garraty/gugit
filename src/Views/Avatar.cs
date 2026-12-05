@@ -198,7 +198,7 @@ namespace SourceGit.Views
 
             var refetch = new MenuItem();
             refetch.Icon = this.CreateMenuIcon("Icons.Loading");
-            refetch.Header = App.Text("Avatar.Refetch");
+            refetch.Header = "Refresh";
             refetch.Click += (_, ev) =>
             {
                 if (_user != null)
@@ -209,7 +209,7 @@ namespace SourceGit.Views
 
             var load = new MenuItem();
             load.Icon = this.CreateMenuIcon("Icons.Folder.Open");
-            load.Header = App.Text("Avatar.Load");
+            load.Header = "Load Image...";
             load.Click += async (_, ev) =>
             {
                 var options = new FilePickerOpenOptions()
@@ -230,11 +230,11 @@ namespace SourceGit.Views
 
             var saveAs = new MenuItem();
             saveAs.Icon = this.CreateMenuIcon("Icons.Save");
-            saveAs.Header = App.Text("SaveAs");
+            saveAs.Header = "Save As...";
             saveAs.Click += async (_, ev) =>
             {
                 var options = new FilePickerSaveOptions();
-                options.Title = App.Text("SaveAs");
+                options.Title = "Save As...";
                 options.DefaultExtension = ".png";
                 options.FileTypeChoices = [new FilePickerFileType("PNG") { Patterns = ["*.png"] }];
 

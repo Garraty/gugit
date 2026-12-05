@@ -554,19 +554,19 @@
     <Setter Property="ContextFlyout">
       <Setter.Value>
         <MenuFlyout>
-          <MenuItem Header="{DynamicResource Text.Cut}" Command="{Binding $parent[TextBox].Cut}" IsEnabled="{Binding $parent[TextBox].CanCut}" InputGesture="{x:Static TextBox.CutGesture}">
+          <MenuItem Header="Cut" Command="{Binding $parent[TextBox].Cut}" IsEnabled="{Binding $parent[TextBox].CanCut}" InputGesture="{x:Static TextBox.CutGesture}">
             <MenuItem.Icon>
               <Path Width="11" Height="11" Data="{StaticResource Icons.Cut}" VerticalAlignment="Center"/>
             </MenuItem.Icon>
           </MenuItem>
 
-          <MenuItem Header="{DynamicResource Text.Copy}" Command="{Binding $parent[TextBox].Copy}" IsEnabled="{Binding $parent[TextBox].CanCopy}" InputGesture="{x:Static TextBox.CopyGesture}">
+          <MenuItem Header="Copy" Command="{Binding $parent[TextBox].Copy}" IsEnabled="{Binding $parent[TextBox].CanCopy}" InputGesture="{x:Static TextBox.CopyGesture}">
             <MenuItem.Icon>
               <Path Width="11" Height="11" Data="{StaticResource Icons.Copy}" VerticalAlignment="Center"/>
             </MenuItem.Icon>
           </MenuItem>
 
-          <MenuItem Header="{DynamicResource Text.Paste}" Command="{Binding $parent[TextBox].Paste}" IsEnabled="{Binding $parent[TextBox].CanPaste}" InputGesture="{x:Static TextBox.PasteGesture}">
+          <MenuItem Header="Paste" Command="{Binding $parent[TextBox].Paste}" IsEnabled="{Binding $parent[TextBox].CanPaste}" InputGesture="{x:Static TextBox.PasteGesture}">
             <MenuItem.Icon>
               <Path Width="11" Height="11" Data="{StaticResource Icons.Paste}" VerticalAlignment="Center"/>
             </MenuItem.Icon>
@@ -1224,7 +1224,7 @@
     <Setter Property="Background" Value="Transparent"/>
     <Setter Property="HorizontalAlignment" Value="Stretch"/>
     <Setter Property="VerticalAlignment" Value="Stretch"/>
-    <Setter Property="ToolTip.Tip" Value="{DynamicResource Text.Repository.FilterCommits.Collapse}"/>
+    <Setter Property="ToolTip.Tip" Value="Collapse Filters"/>
     <Setter Property="Template">
       <ControlTemplate>
         <Grid ColumnDefinitions="Auto,*" Background="Transparent">
@@ -1243,7 +1243,7 @@
     <Setter Property="RenderTransform" Value="scale(1)"/>
   </Style>
   <Style Selector="ToggleButton.filter_expander:checked">
-    <Setter Property="ToolTip.Tip" Value="{DynamicResource Text.Repository.FilterCommits.Expand}"/>
+    <Setter Property="ToolTip.Tip" Value="Expand Filters"/>
   </Style>
   <Style Selector="ToggleButton.filter_expander:checked /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="Transparent"/>
@@ -1366,7 +1366,7 @@
 
   <Style Selector="ToggleButton.sidebar_expander">
     <Setter Property="Background" Value="Transparent"/>
-    <Setter Property="ToolTip.Tip" Value="{DynamicResource Text.WorkingCopy.CollapseSidebar}"/>
+    <Setter Property="ToolTip.Tip" Value="Hide Sidebar"/>
     <Setter Property="Template">
       <ControlTemplate>
         <Border Background="Transparent"
@@ -1385,7 +1385,7 @@
     </Setter>
 
     <Style Selector="^:checked">
-      <Setter Property="ToolTip.Tip" Value="{DynamicResource Text.WorkingCopy.ExpandSidebar}"/>
+      <Setter Property="ToolTip.Tip" Value="Show Sidebar"/>
     </Style>
     <Style Selector="^:checked /template/ Path#ChevronPath">
       <Setter Property="Data" Value="{StaticResource Icons.Sidebar.Collapsed}" />

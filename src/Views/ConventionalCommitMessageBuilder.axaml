@@ -10,7 +10,7 @@
                     x:DataType="vm:ConventionalCommitMessageBuilder"
                     x:Name="ThisControl"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.ConventionalCommit}"
+                    Title="Conventional Commit Helper"
                     Width="600"
                     SizeToContent="Height"
                     CanResize="False"
@@ -29,7 +29,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.ConventionalCommit}"
+                 Text="Conventional Commit Helper"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -43,7 +43,7 @@
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Top"
                  Margin="0,6,8,0"
-                 Text="{DynamicResource Text.ConventionalCommit.Type}"/>
+                 Text="Type of Change:"/>
       <ComboBox Grid.Row="0" Grid.Column="1"
                 Height="28" Padding="8,0"
                 VerticalAlignment="Center" HorizontalAlignment="Stretch"
@@ -83,18 +83,18 @@
       <TextBlock Grid.Row="1" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Top"
                  Margin="0,6,8,0"
-                 Text="{DynamicResource Text.ConventionalCommit.Scope}"/>
+                 Text="Scope:"/>
       <TextBox Grid.Row="1" Grid.Column="1"
                Height="26"
                VerticalAlignment="Center"
                CornerRadius="3"
-               Watermark="{DynamicResource Text.Optional}"
+               Watermark="Optional."
                Text="{Binding Scope, Mode=TwoWay}"/>
 
       <TextBlock Grid.Row="2" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Top"
                  Margin="0,6,8,0"
-                 Text="{DynamicResource Text.ConventionalCommit.ShortDescription}"/>
+                 Text="Short Description:"/>
       <TextBox Grid.Row="2" Grid.Column="1"
                Height="26"
                VerticalAlignment="Center"
@@ -104,7 +104,7 @@
       <TextBlock Grid.Row="3" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Top"
                  Margin="0,6,8,0"
-                 Text="{DynamicResource Text.ConventionalCommit.Detail}"/>
+                 Text="Detail Changes:"/>
       <TextBox Grid.Row="3" Grid.Column="1"
                Height="96"
                AcceptsReturn="True"
@@ -115,13 +115,13 @@
                VerticalAlignment="Center"
                VerticalContentAlignment="Top"
                CornerRadius="3"
-               Watermark="{DynamicResource Text.Optional}"
+               Watermark="Optional."
                Text="{Binding Detail, Mode=TwoWay}"/>
 
       <TextBlock Grid.Row="4" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Top"
                  Margin="0,6,8,0"
-                 Text="{DynamicResource Text.ConventionalCommit.BreakingChanges}"/>
+                 Text="Breaking Change:"/>
       <TextBox Grid.Row="4" Grid.Column="1"
                Height="96"
                AcceptsReturn="True"
@@ -132,18 +132,18 @@
                VerticalAlignment="Center"
                VerticalContentAlignment="Top"
                CornerRadius="3"
-               Watermark="{DynamicResource Text.Optional}"
+               Watermark="Optional."
                Text="{Binding BreakingChanges, Mode=TwoWay}"/>
 
       <TextBlock Grid.Row="5" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Top"
                  Margin="0,6,8,0"
-                 Text="{DynamicResource Text.ConventionalCommit.ClosedIssue}"/>
+                 Text="Closed Issue:"/>
       <TextBox Grid.Row="5" Grid.Column="1"
                Height="26"
                VerticalAlignment="Center"
                CornerRadius="3"
-               Watermark="{DynamicResource Text.Optional}"
+               Watermark="Optional."
                Text="{Binding ClosedIssue, Mode=TwoWay}"/>
     </Grid>
 
@@ -153,7 +153,7 @@
             Height="32" Width="80"
             Margin="0,0,0,8"
             HorizontalAlignment="Center"
-            Content="{DynamicResource Text.Sure}"
+            Content="OK"
             Click="OnApplyClicked"
             HotKey="{OnPlatform Ctrl+Enter, macOS=⌘+Enter}"
             ToolTip.Tip="{OnPlatform Ctrl+Enter, macOS=⌘+Enter}"

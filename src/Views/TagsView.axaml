@@ -118,7 +118,7 @@
                 IsVisible="{Binding !IsAnnotated}"/>
           <TextBlock FontWeight="Bold" Margin="6,0,0,0" Text="{Binding Name}"/>
           <Border Background="Green" Margin="4,0,0,0" CornerRadius="4" IsVisible="{Binding IsAnnotated}">
-            <TextBlock Text="{DynamicResource Text.CreateTag.Type.Annotated}" Margin="4,0" Foreground="White"/>
+            <TextBlock Text="annotated" Margin="4,0" Foreground="White"/>
           </Border>
         </StackPanel>
 
@@ -126,7 +126,7 @@
           <TextBlock Grid.Row="0" Grid.Column="0"
                      Classes="info_label"
                      HorizontalAlignment="Left" VerticalAlignment="Center"
-                     Text="{DynamicResource Text.Tag.Tagger}"/>
+                     Text="TAGGER"/>
           <ContentControl Grid.Row="0" Grid.Column="1" Margin="8,0,0,0" Content="{Binding Creator}">
             <ContentControl.DataTemplates>
               <DataTemplate DataType="m:User">
@@ -144,7 +144,7 @@
           <TextBlock Grid.Row="1" Grid.Column="0"
                      Classes="info_label"
                      HorizontalAlignment="Left" VerticalAlignment="Center"
-                     Text="{DynamicResource Text.Tag.Time}"/>
+                     Text="TIME"/>
           <v:DateTimePresenter Grid.Row="1" Grid.Column="1"
                                Margin="8,0,0,0"
                                Timestamp="{Binding CreatorDate}"/>

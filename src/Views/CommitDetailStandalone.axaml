@@ -9,7 +9,7 @@
                     x:DataType="vm:CommitDetail"
                     x:Name="ThisControl"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.HistoriesDetailsStandalone.CommitDetail}"
+                    Title="Commit Detail"
                     MinWidth="1280" MinHeight="720">
   <Grid RowDefinitions="Auto,*">
     <!-- TitleBar -->
@@ -29,7 +29,7 @@
       <TextBlock Classes="bold"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"
-                 Text="{DynamicResource Text.HistoriesDetailsStandalone.CommitDetail}"/>
+                 Text="Commit Detail"/>
 
       <!-- Caption Buttons (Windows/Linux) -->
       <v:CaptionButtons HorizontalAlignment="Right" IsVisible="{OnPlatform True, macOS=False}"/>

@@ -11,18 +11,18 @@ namespace SourceGit.ViewModels
         public bool CloseBeforeExec { get; set; }
         public Action Action { get; set; }
 
-        public RepositoryCommandPaletteCmd(string labelKey, string keyword, string icon, Action action)
+        public RepositoryCommandPaletteCmd(string label, string keyword, string icon, Action action)
         {
-            Label = $"{App.Text(labelKey)}...";
+            Label = $"{label}...";
             Keyword = keyword;
             Icon = icon;
             CloseBeforeExec = true;
             Action = action;
         }
 
-        public RepositoryCommandPaletteCmd(string labelKey, string keyword, string icon, ICommandPalette child)
+        public RepositoryCommandPaletteCmd(string label, string keyword, string icon, ICommandPalette child)
         {
-            Label = $"{App.Text(labelKey)}...";
+            Label = $"{label}...";
             Keyword = keyword;
             Icon = icon;
             CloseBeforeExec = false;
@@ -58,22 +58,22 @@ namespace SourceGit.ViewModels
         {
             // Sub-CommandPalettes
             _cmds.Add(new("Blame", "blame", "Blame", new BlameCommandPalette(repo.FullPath)));
-            _cmds.Add(new("Checkout", "checkout", "Check", new CheckoutCommandPalette(repo)));
+            _cmds.Add(new("Checkout Branch", "checkout", "Check", new CheckoutCommandPalette(repo)));
             _cmds.Add(new("Compare", "compare", "Compare", new CompareCommandPalette(repo, null)));
-            _cmds.Add(new("FileHistory", "history", "Histories", new FileHistoryCommandPalette(repo.FullPath)));
-            _cmds.Add(new("Merge", "merge", "Merge", new MergeCommandPalette(repo)));
-            _cmds.Add(new("OpenFile", "open", "OpenWith", new OpenFileCommandPalette(repo.FullPath)));
-            _cmds.Add(new("Repository.CustomActions", "custom actions", "Action", new ExecuteCustomActionCommandPalette(repo)));
+            _cmds.Add(new("File History", "history", "Histories", new FileHistoryCommandPalette(repo.FullPath)));
+            _cmds.Add(new("Merge Branch", "merge", "Merge", new MergeCommandPalette(repo)));
+            _cmds.Add(new("Open File", "open", "OpenWith", new OpenFileCommandPalette(repo.FullPath)));
+            _cmds.Add(new("Custom Actions", "custom actions", "Action", new ExecuteCustomActionCommandPalette(repo)));
 
             // Raw-Actions
-            _cmds.Add(new("Repository.NewBranch", "create branch", "Branch.Add", () => repo.CreateNewBranch()));
-            _cmds.Add(new("CreateTag.Title", "create tag", "Tag.Add", () => repo.CreateNewTag()));
+            _cmds.Add(new("Create Branch", "create branch", "Branch.Add", () => repo.CreateNewBranch()));
+            _cmds.Add(new("Create Tag", "create tag", "Tag.Add", () => repo.CreateNewTag()));
             _cmds.Add(new("Fetch", "fetch", "Fetch", async () => await repo.FetchAsync(false)));
-            _cmds.Add(new("Pull.Title", "pull", "Pull", async () => await repo.PullAsync(false)));
+            _cmds.Add(new("Pull (Fetch & Merge)", "pull", "Pull", async () => await repo.PullAsync(false)));
             _cmds.Add(new("Push", "push", "Push", async () => await repo.PushAsync(false)));
-            _cmds.Add(new("Stash.Title", "stash", "Stashes.Add", async () => await repo.StashAllAsync(false)));
-            _cmds.Add(new("Apply.Title", "apply", "ApplyPatch", () => repo.ApplyPatch()));
-            _cmds.Add(new("Repository.DiscardAll", "discard", "Undo", () => repo.WorkingCopy.DiscardAllChanges()));
+            _cmds.Add(new("Stash Local Changes", "stash", "Stashes.Add", async () => await repo.StashAllAsync(false)));
+            _cmds.Add(new("Apply Patch", "apply", "ApplyPatch", () => repo.ApplyPatch()));
+            _cmds.Add(new("Discard all changes", "discard", "Undo", () => repo.WorkingCopy.DiscardAllChanges()));
 
             _cmds.Sort((l, r) => l.Label.CompareTo(r.Label));
             _visibleCmds = _cmds;

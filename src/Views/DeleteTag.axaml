@@ -14,14 +14,14 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.DeleteTag}"/>
+                 Text="Delete Tag"/>
     </StackPanel>
 
     <Grid Margin="0,16,0,0" RowDefinitions="32,32" ColumnDefinitions="150,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.DeleteTag.Tag}"/>
+                 Text="Tag:"/>
 
       <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
         <Path Width="14" Height="14" Data="{StaticResource Icons.Tag}"/>
@@ -29,7 +29,7 @@
       </StackPanel>
 
       <CheckBox Grid.Row="1" Grid.Column="1"
-                Content="{DynamicResource Text.DeleteTag.WithRemote}"
+                Content="Delete from remote repositories"
                 IsChecked="{Binding PushToRemotes, Mode=TwoWay}"/>
     </Grid>
   </StackPanel>

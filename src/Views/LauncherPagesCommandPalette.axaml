@@ -43,7 +43,7 @@
 
     <TextBlock Grid.Row="1"
                Margin="6,8,0,4"
-               Text="{DynamicResource Text.Launcher.Pages}"
+               Text="Tabs"
                FontWeight="Bold"
                Foreground="{DynamicResource Brush.FG2}"
                IsVisible="{Binding VisiblePages, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"/>
@@ -103,7 +103,7 @@
                        IsHitTestVisible="False"/>
             <TextBlock Grid.Column="2"
                        VerticalAlignment="Center"
-                       Text="{DynamicResource Text.PageTabBar.Welcome.Title}"
+                       Text="Repositories"
                        IsVisible="{Binding !Node.IsRepository}"
                        IsHitTestVisible="False"/>
             <Border Grid.Column="3"
@@ -146,7 +146,7 @@
 
     <TextBlock Grid.Row="3"
                Margin="6,8,0,4"
-               Text="{DynamicResource Text.Launcher.OpenRepository}"
+               Text="Open Repositories"
                FontWeight="Bold"
                Foreground="{DynamicResource Brush.FG2}"
                IsVisible="{Binding VisibleRepos, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"/>

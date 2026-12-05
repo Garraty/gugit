@@ -14,14 +14,14 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.StashDropConfirm}"/>
+                 Text="Drop Stash"/>
     </StackPanel>
 
     <Grid Margin="0,16,8,0" Height="28" ColumnDefinitions="120,*">
       <TextBlock Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.StashDropConfirm.Label}"/>
+                 Text="Drop:"/>
       <Grid Grid.Column="1" ColumnDefinitions="Auto,Auto,*">
         <Path Grid.Column="0"
               Width="12" Height="12"

@@ -10,7 +10,7 @@
                     x:DataType="vm:RepositoryConfigure"
                     x:Name="ThisControl"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.Configure}"
+                    Title="Repository Configure"
                     Width="600" SizeToContent="Height"
                     CanResize="False"
                     WindowStartupLocation="CenterOwner">
@@ -28,7 +28,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.Configure}"
+                 Text="Repository Configure"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -41,34 +41,34 @@
     <TabControl Grid.Row="1">
       <TabItem>
         <TabItem.Header>
-          <TextBlock Classes="tab_header" Text="{DynamicResource Text.Configure.Git}"/>
+          <TextBlock Classes="tab_header" Text="GIT"/>
         </TabItem.Header>
 
         <Grid Margin="16,4,16,8" RowDefinitions="32,32,32,32,32,32,32,32,32,32,32,32" ColumnDefinitions="Auto,*">
           <TextBlock Grid.Row="0" Grid.Column="0"
                      HorizontalAlignment="Right" VerticalAlignment="Center"
                      Margin="0,0,8,0"
-                     Text="{DynamicResource Text.Configure.User}"/>
+                     Text="User Name"/>
           <TextBox Grid.Row="0" Grid.Column="1"
                    Height="28"
                    CornerRadius="3"
-                   Watermark="{DynamicResource Text.Configure.User.Placeholder}"
+                   Watermark="User name for this repository"
                    Text="{Binding UserName, Mode=TwoWay}"/>
 
           <TextBlock Grid.Row="1" Grid.Column="0"
                      HorizontalAlignment="Right" VerticalAlignment="Center"
                      Margin="0,0,8,0"
-                     Text="{DynamicResource Text.Configure.Email}"/>
+                     Text="Email Address"/>
           <TextBox Grid.Row="1" Grid.Column="1"
                    Height="28"
                    CornerRadius="3"
-                   Watermark="{DynamicResource Text.Configure.Email.Placeholder}"
+                   Watermark="Email address"
                    Text="{Binding UserEmail, Mode=TwoWay}"/>
 
           <TextBlock Grid.Row="2" Grid.Column="0"
                      HorizontalAlignment="Right" VerticalAlignment="Center"
                      Margin="0,0,8,0"
-                     Text="{DynamicResource Text.Configure.Git.DefaultRemote}"/>
+                     Text="Default Remote"/>
           <ComboBox Grid.Row="2" Grid.Column="1"
                     Height="28" Padding="8,0"
                     VerticalAlignment="Center" HorizontalAlignment="Stretch"
@@ -87,7 +87,7 @@
           <TextBlock Grid.Row="3" Grid.Column="0"
                      HorizontalAlignment="Right" VerticalAlignment="Center"
                      Margin="0,0,8,0"
-                     Text="{DynamicResource Text.Configure.Git.PreferredMergeMode}"/>
+                     Text="Preferred Merge Mode"/>
           <ComboBox Grid.Row="3" Grid.Column="1"
                     Height="28" Padding="8,0"
                     VerticalAlignment="Center" HorizontalAlignment="Stretch"
@@ -123,11 +123,11 @@
           <TextBlock Grid.Row="4" Grid.Column="0"
                      HorizontalAlignment="Right" VerticalAlignment="Center"
                      Margin="0,0,8,0"
-                     Text="{DynamicResource Text.Configure.Proxy}"/>
+                     Text="HTTP Proxy"/>
           <TextBox Grid.Row="4" Grid.Column="1"
                    Height="28"
                    CornerRadius="3"
-                   Watermark="{DynamicResource Text.Configure.Proxy.Placeholder}"
+                   Watermark="HTTP proxy used by this repository"
                    Text="{Binding HttpProxy, Mode=TwoWay}">
             <TextBox.InnerRightContent>
               <Button Classes="icon_button"
@@ -142,15 +142,15 @@
           <TextBlock Grid.Row="5" Grid.Column="0"
                      HorizontalAlignment="Right" VerticalAlignment="Center"
                      Margin="0,0,8,0"
-                     Text="{DynamicResource Text.Preferences.GPG.UserKey}"/>
+                     Text="User Signing Key"/>
           <TextBox Grid.Row="5" Grid.Column="1"
                    Height="28"
                    CornerRadius="3"
-                   Watermark="{DynamicResource Text.Preferences.GPG.UserKey.Placeholder}"
+                   Watermark="User's gpg signing key"
                    Text="{Binding GPGUserSigningKey, Mode=TwoWay}"/>
 
           <TextBlock Grid.Row="6" Grid.Column="0"
-                     Text="{DynamicResource Text.Configure.Git.ConventionalTypesOverride}"
+                     Text="Conventional Commit Types"
                      HorizontalAlignment="Right"
                      Margin="0,0,8,0"/>
           <TextBox Grid.Row="6" Grid.Column="1"
@@ -165,33 +165,33 @@
           </TextBox>
 
           <CheckBox Grid.Row="7" Grid.Column="1"
-                    Content="{DynamicResource Text.Preferences.GPG.CommitEnabled}"
+                    Content="Commit GPG signing"
                     IsChecked="{Binding GPGCommitSigningEnabled, Mode=TwoWay}"
                     ToolTip.Tip="commit.gpgsign=true"/>
 
           <CheckBox Grid.Row="8" Grid.Column="1"
-                    Content="{DynamicResource Text.Preferences.GPG.TagEnabled}"
+                    Content="Tag GPG signing"
                     IsChecked="{Binding GPGTagSigningEnabled, Mode=TwoWay}"
                     ToolTip.Tip="tag.gpgsign=true"/>
 
           <CheckBox Grid.Row="9" Grid.Column="1"
-                    Content="{DynamicResource Text.Preferences.Git.EnablePruneOnFetch}"
+                    Content="Prune dead branches after fetching"
                     IsChecked="{Binding EnablePruneOnFetch, Mode=TwoWay}"
                     ToolTip.Tip="fetch.prune=true"/>
 
           <CheckBox Grid.Row="10" Grid.Column="1"
-                    Content="{DynamicResource Text.Configure.Git.EnableRecursiveWhenAutoUpdatingSubmodules}"
+                    Content="Enable `--recursive` when auto-updating submodules"
                     IsChecked="{Binding EnableRecursiveWhenAutoUpdatingSubmodules, Mode=TwoWay}"/>
 
           <CheckBox Grid.Row="11" Grid.Column="1"
-                    Content="{DynamicResource Text.Configure.Git.AskBeforeAutoUpdatingSubmodules}"
+                    Content="Ask before auto-updating submodules"
                     IsChecked="{Binding AskBeforeAutoUpdatingSubmodules, Mode=TwoWay}"/>
         </Grid>
       </TabItem>
 
       <TabItem>
         <TabItem.Header>
-          <TextBlock Classes="tab_header" Text="{DynamicResource Text.Configure.CommitMessageTemplate}"/>
+          <TextBlock Classes="tab_header" Text="COMMIT TEMPLATE"/>
         </TabItem.Header>
 
         <Grid ColumnDefinitions="200,*" Height="300" Margin="0,8,0,16">
@@ -258,12 +258,12 @@
             <ContentControl.DataTemplates>
               <DataTemplate DataType="m:CommitTemplate">
                 <StackPanel Orientation="Vertical">
-                  <TextBlock Text="{DynamicResource Text.Configure.CommitMessageTemplate.Name}"/>
+                  <TextBlock Text="Template Name:"/>
                   <TextBox Margin="0,4,0,0" CornerRadius="3" Height="28" Text="{Binding Name, Mode=TwoWay}"/>
 
                   <Grid ColumnDefinitions="*,Auto" Margin="0,12,0,0">
-                    <TextBlock Grid.Column="0" Text="{DynamicResource Text.Configure.CommitMessageTemplate.Content}"/>
-                    <Border Grid.Column="1" Width="14" Height="14" Background="Transparent" ToolTip.Tip="{DynamicResource Text.Configure.CommitMessageTemplate.BuiltinVars}">
+                    <TextBlock Grid.Column="0" Text="Template Content:"/>
+                    <Border Grid.Column="1" Width="14" Height="14" Background="Transparent" ToolTip.Tip="Built-in parameters:&#10;&#10;  ${branch_name} Current local branch name.&#10;  ${files_num} Number of changed files&#10;  ${files} Paths of changed files&#10;  ${files:N} Max N number of paths of changed files&#10;  ${pure_files} Likes ${files}, but only pure file names&#10;  ${pure_files:N} Likes ${files:N}, but without folders">
                       <Path Data="{StaticResource Icons.Info}"/>
                     </Border>
                   </Grid>
@@ -278,7 +278,7 @@
 
       <TabItem>
         <TabItem.Header>
-          <TextBlock Classes="tab_header" Text="{DynamicResource Text.Configure.IssueTracker}"/>
+          <TextBlock Classes="tab_header" Text="ISSUE TRACKER"/>
         </TabItem.Header>
 
         <Grid ColumnDefinitions="200,*" Height="250" Margin="0,8,0,16">
@@ -321,16 +321,16 @@
                 <Button Classes="icon_button">
                   <Button.Flyout>
                     <MenuFlyout Placement="BottomEdgeAlignedLeft">
-                      <MenuItem Header="{DynamicResource Text.Configure.IssueTracker.NewRule}" Click="OnNewCustomIssueTracker"/>
+                      <MenuItem Header="New Rule" Click="OnNewCustomIssueTracker"/>
                       <MenuItem Header="-"/>
-                      <MenuItem Header="{DynamicResource Text.Configure.IssueTracker.AddSampleGitHub}" Click="OnAddGitHubIssueTracker"/>
-                      <MenuItem Header="{DynamicResource Text.Configure.IssueTracker.AddSampleJira}" Click="OnAddJiraIssueTracker"/>
-                      <MenuItem Header="{DynamicResource Text.Configure.IssueTracker.AddSampleAzure}" Click="OnAddAzureWorkItemTracker"/>
-                      <MenuItem Header="{DynamicResource Text.Configure.IssueTracker.AddSampleGitLabIssue}" Click="OnAddGitLabIssueTracker"/>
-                      <MenuItem Header="{DynamicResource Text.Configure.IssueTracker.AddSampleGitLabMergeRequest}" Click="OnAddGitLabMergeRequestTracker"/>
-                      <MenuItem Header="{DynamicResource Text.Configure.IssueTracker.AddSampleGiteeIssue}" Click="OnAddGiteeIssueTracker"/>
-                      <MenuItem Header="{DynamicResource Text.Configure.IssueTracker.AddSampleGiteePullRequest}" Click="OnAddGiteePullRequestTracker"/>
-                      <MenuItem Header="{DynamicResource Text.Configure.IssueTracker.AddSampleGerritChangeIdCommit}" Click="OnAddGerritChangeIdTracker"/>
+                      <MenuItem Header="Add GitHub Rule" Click="OnAddGitHubIssueTracker"/>
+                      <MenuItem Header="Add Jira Rule" Click="OnAddJiraIssueTracker"/>
+                      <MenuItem Header="Add Azure DevOps Rule" Click="OnAddAzureWorkItemTracker"/>
+                      <MenuItem Header="Add GitLab Issue Rule" Click="OnAddGitLabIssueTracker"/>
+                      <MenuItem Header="Add GitLab Merge Request Rule" Click="OnAddGitLabMergeRequestTracker"/>
+                      <MenuItem Header="Add Gitee Issue Rule" Click="OnAddGiteeIssueTracker"/>
+                      <MenuItem Header="Add Gitee Pull Request Rule" Click="OnAddGiteePullRequestTracker"/>
+                      <MenuItem Header="Add Gerrit Change-Id Commit Rule" Click="OnAddGerritChangeIdTracker"/>
                     </MenuFlyout>
                   </Button.Flyout>
                   <Path Width="14" Height="14" Data="{StaticResource Icons.Plus}"/>
@@ -360,21 +360,21 @@
             <ContentControl.DataTemplates>
               <DataTemplate DataType="m:IssueTracker">
                 <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,32">
-                  <TextBlock Grid.Row="0" Text="{DynamicResource Text.Configure.IssueTracker.RuleName}"/>
+                  <TextBlock Grid.Row="0" Text="Rule Name:"/>
                   <TextBox Grid.Row="1" Margin="0,4,0,0" CornerRadius="3" Height="28" Text="{Binding Name, Mode=TwoWay}"/>
 
-                  <TextBlock Grid.Row="2" Margin="0,12,0,0" Text="{DynamicResource Text.Configure.IssueTracker.Regex}"/>
+                  <TextBlock Grid.Row="2" Margin="0,12,0,0" Text="Issue Regex Expression:"/>
                   <TextBox Grid.Row="3" Margin="0,4,0,0" CornerRadius="3" Height="28" Text="{Binding RegexString, Mode=TwoWay}">
                     <TextBox.InnerRightContent>
                       <Path Margin="4,0" Width="12" Height="12" Data="{StaticResource Icons.Error}" Fill="OrangeRed" IsVisible="{Binding !IsRegexValid}"/>
                     </TextBox.InnerRightContent>
                   </TextBox>
 
-                  <TextBlock Grid.Row="4" Margin="0,12,0,0" Text="{DynamicResource Text.Configure.IssueTracker.URLTemplate}"/>
+                  <TextBlock Grid.Row="4" Margin="0,12,0,0" Text="Result URL:"/>
                   <TextBox Grid.Row="5" Margin="0,4,0,0" CornerRadius="3" Height="28" Text="{Binding URLTemplate, Mode=TwoWay}"/>
-                  <TextBlock Grid.Row="6" Margin="0,2,0,0" Text="{DynamicResource Text.Configure.IssueTracker.URLTemplate.Tip}" Foreground="{DynamicResource Brush.FG2}"/>
+                  <TextBlock Grid.Row="6" Margin="0,2,0,0" Text="Please use $1, $2 to access regex groups values." Foreground="{DynamicResource Brush.FG2}"/>
 
-                  <CheckBox Grid.Row="7" Margin="0,4,0,0" Content="{DynamicResource Text.Configure.IssueTracker.Share}" IsChecked="{Binding IsShared, Mode=TwoWay}"/>
+                  <CheckBox Grid.Row="7" Margin="0,4,0,0" Content="Share this rule in .issuetracker file" IsChecked="{Binding IsShared, Mode=TwoWay}"/>
                 </Grid>
               </DataTemplate>
             </ContentControl.DataTemplates>
@@ -384,7 +384,7 @@
 
       <TabItem>
         <TabItem.Header>
-          <TextBlock Classes="tab_header" Text="{DynamicResource Text.Configure.CustomAction}"/>
+          <TextBlock Classes="tab_header" Text="CUSTOM ACTION"/>
         </TabItem.Header>
 
         <Grid ColumnDefinitions="200,*" MinHeight="360" Margin="0,8,0,16">
@@ -470,31 +470,31 @@
             <ContentControl.DataTemplates>
               <DataTemplate DataType="m:CustomAction">
                 <StackPanel Orientation="Vertical">
-                  <TextBlock Text="{DynamicResource Text.Configure.CustomAction.Name}"/>
+                  <TextBlock Text="Name:"/>
                   <TextBox Margin="0,4,0,0" CornerRadius="3" Height="28" Text="{Binding Name, Mode=TwoWay}"/>
 
-                  <TextBlock Margin="0,12,0,0" Text="{DynamicResource Text.Configure.CustomAction.Scope}"/>
+                  <TextBlock Margin="0,12,0,0" Text="Scope:"/>
                   <ComboBox Margin="0,4,0,0" Height="28" HorizontalAlignment="Stretch" SelectedIndex="{Binding Scope, Mode=TwoWay}">
-                    <ComboBoxItem Content="{DynamicResource Text.Configure.CustomAction.Scope.Repository}"/>
-                    <ComboBoxItem Content="{DynamicResource Text.Configure.CustomAction.Scope.Commit}"/>
-                    <ComboBoxItem Content="{DynamicResource Text.Configure.CustomAction.Scope.Branch}"/>
-                    <ComboBoxItem Content="{DynamicResource Text.Configure.CustomAction.Scope.Tag}"/>
-                    <ComboBoxItem Content="{DynamicResource Text.Configure.CustomAction.Scope.Remote}"/>
-                    <ComboBoxItem Content="{DynamicResource Text.Configure.CustomAction.Scope.File}"/>
+                    <ComboBoxItem Content="Repository"/>
+                    <ComboBoxItem Content="Commit"/>
+                    <ComboBoxItem Content="Branch"/>
+                    <ComboBoxItem Content="Tag"/>
+                    <ComboBoxItem Content="Remote"/>
+                    <ComboBoxItem Content="File"/>
                   </ComboBox>
 
-                  <TextBlock Margin="0,12,0,0" Text="{DynamicResource Text.Configure.CustomAction.InputControls}"/>
+                  <TextBlock Margin="0,12,0,0" Text="Input Controls:"/>
                   <Button Margin="0,4,0,0" Classes="flat" Height="28" Click="EditCustomActionControls">
                     <StackPanel Orientation="Horizontal">
                       <Path Width="14" Height="14" Data="{StaticResource Icons.Edit}" Fill="{DynamicResource Brush.FG1}"/>
-                      <TextBlock Margin="4,0" Text="{DynamicResource Text.Configure.CustomAction.InputControls.Edit}"/>
+                      <TextBlock Margin="4,0" Text="Edit"/>
                       <Border Height="16" Background="{DynamicResource Brush.Badge}" CornerRadius="8" VerticalAlignment="Center">
                         <TextBlock Text="{Binding Controls.Count}" Margin="8,0" FontSize="10" Foreground="{DynamicResource Brush.BadgeFG}"/>
                       </Border>
                     </StackPanel>
                   </Button>
 
-                  <TextBlock Margin="0,12,0,0" Text="{DynamicResource Text.Configure.CustomAction.Executable}"/>
+                  <TextBlock Margin="0,12,0,0" Text="Executable File:"/>
                   <TextBox Margin="0,4,0,0" Height="28" CornerRadius="3" Text="{Binding Executable, Mode=TwoWay}">
                     <TextBox.InnerRightContent>
                       <Button Classes="icon_button" Width="30" Height="30" Click="SelectExecutableForCustomAction">
@@ -503,16 +503,16 @@
                     </TextBox.InnerRightContent>
                   </TextBox>
 
-                  <TextBlock Margin="0,12,0,0" Text="{DynamicResource Text.Configure.CustomAction.Arguments}"/>
+                  <TextBlock Margin="0,12,0,0" Text="Arguments:"/>
                   <TextBox Margin="0,4,0,0" Height="28" CornerRadius="3" Text="{Binding Arguments, Mode=TwoWay}">
                     <TextBox.InnerRightContent>
-                      <Border Width="28" Height="28" Background="Transparent" VerticalAlignment="Center" ToolTip.Tip="{DynamicResource Text.Configure.CustomAction.Arguments.Tip}">
+                      <Border Width="28" Height="28" Background="Transparent" VerticalAlignment="Center" ToolTip.Tip="Built-in parameters:&#10;&#10;  ${REPO} Repository's path&#10;  ${REMOTE} Selected remote or selected branch's remote&#10;  ${BRANCH} Selected branch, without ${REMOTE} part for remote branches&#10;  ${BRANCH_FRIENDLY_NAME} Friendly name of selected branch, contains ${REMOTE} part for remote branches&#10;  ${SHA} Selected commit's hash&#10;  ${TAG} Selected tag&#10;  ${FILE} Selected file, relative to repository root&#10;  $1, $2 ... Input control values">
                         <Path Width="14" Height="14" Data="{StaticResource Icons.Info}" Fill="{DynamicResource Brush.FG1}"/>
                       </Border>
                     </TextBox.InnerRightContent>
                   </TextBox>
 
-                  <CheckBox Margin="0,8,0,0" Content="{DynamicResource Text.Configure.CustomAction.WaitForExit}" IsChecked="{Binding WaitForExit, Mode=TwoWay}"/>
+                  <CheckBox Margin="0,8,0,0" Content="Wait for action exit" IsChecked="{Binding WaitForExit, Mode=TwoWay}"/>
                 </StackPanel>
               </DataTemplate>
             </ContentControl.DataTemplates>
@@ -522,14 +522,14 @@
 
       <TabItem>
         <TabItem.Header>
-          <TextBlock Classes="tab_header" Text="{DynamicResource Text.Configure.OpenAI}"/>
+          <TextBlock Classes="tab_header" Text="AI"/>
         </TabItem.Header>
 
         <Grid Margin="16,4,16,8" RowDefinitions="32,Auto" ColumnDefinitions="Auto,*">
           <TextBlock Grid.Row="0" Grid.Column="0"
                      HorizontalAlignment="Right" VerticalAlignment="Center"
                      Margin="0,0,8,0"
-                     Text="{DynamicResource Text.Configure.OpenAI.Preferred}"/>
+                     Text="Preferred Service:"/>
           <ComboBox Grid.Row="0" Grid.Column="1"
                     Height="28" Padding="8,0"
                     VerticalAlignment="Center" HorizontalAlignment="Stretch"
@@ -547,7 +547,7 @@
 
           <TextBlock Grid.Row="1" Grid.Column="1"
                      Margin="0,6,0,0"
-                     Text="{DynamicResource Text.Configure.OpenAI.Preferred.Tip}"
+                     Text="If the 'Preferred Service' is set, SourceGit will only use it in this repository. Otherwise, if there is more than one service available, a context menu to choose one of them will be shown."
                      TextWrapping="Wrap"
                      Foreground="{DynamicResource Brush.FG2}"/>
         </Grid>

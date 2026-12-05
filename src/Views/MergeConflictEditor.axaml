@@ -11,7 +11,7 @@
                     x:DataType="vm:MergeConflictEditor"
                     x:Name="ThisControl"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.MergeConflictEditor.Title}"
+                    Title="Merge Conflicts"
                     MinWidth="1024" MinHeight="600">
   <Grid RowDefinitions="Auto,32,*,32">
     <!-- TitleBar -->
@@ -28,7 +28,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.MergeConflictEditor.Title}"
+                 Text="Merge Conflicts"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -49,7 +49,7 @@
         <Button Grid.Column="2"
                 Classes="icon_button"
                 Width="32"
-                ToolTip.Tip="{DynamicResource Text.MergeConflictEditor.PrevConflict}"
+                ToolTip.Tip="Previous Conflict"
                 Click="OnGotoPrevConflict"
                 HotKey="{OnPlatform Ctrl+Up, macOS=⌘+Up}"
                 IsEnabled="{Binding UnsolvedCount, Converter={x:Static c:IntConverters.IsGreaterThanZero}, Mode=OneWay}">
@@ -59,7 +59,7 @@
         <Button Grid.Column="3"
                 Classes="icon_button"
                 Width="32"
-                ToolTip.Tip="{DynamicResource Text.MergeConflictEditor.NextConflict}"
+                ToolTip.Tip="Next Conflict"
                 Click="OnGotoNextConflict"
                 HotKey="{OnPlatform Ctrl+Down, macOS=⌘+Down}"
                 IsEnabled="{Binding UnsolvedCount, Converter={x:Static c:IntConverters.IsGreaterThanZero}, Mode=OneWay}">
@@ -69,7 +69,7 @@
         <Button Grid.Column="4"
                 Classes="icon_button"
                 Width="32"
-                ToolTip.Tip="{DynamicResource Text.GotoLine}"
+                ToolTip.Tip="Go to Line"
                 Click="OnGotoLine"
                 HotKey="{OnPlatform Ctrl+G, macOS=⌘+G}">
           <TextBlock Text="Ln" FontSize="10" FontFamily="{DynamicResource Fonts.Monospace}" Margin="0,2,0,0"/>
@@ -92,7 +92,7 @@
             <Border Grid.Row="0" Padding="8,0" Background="{DynamicResource Brush.Popup}" BorderThickness="1,1,1,0" BorderBrush="{DynamicResource Brush.Border2}">
               <Grid ColumnDefinitions="Auto,*">
                 <TextBlock Grid.Column="0"
-                           Text="{DynamicResource Text.MergeConflictEditor.Mine}"
+                           Text="MINE"
                            FontWeight="Bold"
                            VerticalAlignment="Center"/>
                 <ContentControl Grid.Column="1" Margin="8,0,0,0" Content="{Binding Mine, Mode=OneWay}">
@@ -145,7 +145,7 @@
                       Padding="4,2"
                       BoxShadow="0 2 8 0 #40000000">
                 <Button Classes="flat primary"
-                        Content="{DynamicResource Text.MergeConflictEditor.UseMine}"
+                        Content="USE MINE"
                         Command="{Binding Resolve}"
                         CommandParameter="{x:Static m:ConflictResolution.UseOurs}"/>
               </Border>
@@ -159,7 +159,7 @@
             <Border Grid.Row="0" Padding="8,0" Background="{DynamicResource Brush.Popup}" BorderThickness="1,1,1,0" BorderBrush="{DynamicResource Brush.Border2}">
               <Grid ColumnDefinitions="Auto,*">
                 <TextBlock Grid.Column="0"
-                           Text="{DynamicResource Text.MergeConflictEditor.Theirs}"
+                           Text="THEIRS"
                            FontWeight="Bold"
                            VerticalAlignment="Center"/>
                 <ContentControl Grid.Column="1" Margin="8,0,0,0" Content="{Binding Theirs, Mode=OneWay}">
@@ -212,7 +212,7 @@
                       Padding="4,2"
                       BoxShadow="0 2 8 0 #40000000">
                 <Button Classes="flat primary"
-                        Content="{DynamicResource Text.MergeConflictEditor.UseTheirs}"
+                        Content="USE THEIRS"
                         Command="{Binding Resolve}"
                         CommandParameter="{x:Static m:ConflictResolution.UseTheirs}"/>
               </Border>
@@ -225,7 +225,7 @@
       <Border Grid.Row="1" Grid.Column="0" Margin="4,2,4,4">
         <Grid RowDefinitions="26,*">
           <Border Grid.Row="0" Padding="8,0" Background="{DynamicResource Brush.Popup}" BorderThickness="1,1,1,0" BorderBrush="{DynamicResource Brush.Border2}">
-            <TextBlock Text="{DynamicResource Text.MergeConflictEditor.Result}" FontWeight="Bold" VerticalAlignment="Center"/>
+            <TextBlock Text="RESULT" FontWeight="Bold" VerticalAlignment="Center"/>
           </Border>
           <Grid Grid.Row="1" Background="{DynamicResource Brush.Contents}">
             <v:MergeConflictTextPresenter x:Name="ResultPresenter"
@@ -251,28 +251,28 @@
                     BoxShadow="0 2 8 0 #40000000">
               <StackPanel Orientation="Horizontal" Spacing="4">
                 <Button Classes="flat primary"
-                        Content="{DynamicResource Text.MergeConflictEditor.UseMine}"
+                        Content="USE MINE"
                         Command="{Binding Resolve}"
                         CommandParameter="{x:Static m:ConflictResolution.UseOurs}"/>
                 <Button Classes="flat primary"
-                        Content="{DynamicResource Text.MergeConflictEditor.UseTheirs}"
+                        Content="USE THEIRS"
                         Command="{Binding Resolve}"
                         CommandParameter="{x:Static m:ConflictResolution.UseTheirs}"/>
                 <Button Classes="flat primary">
                   <StackPanel Orientation="Horizontal" Spacing="4">
-                    <TextBlock Text="{DynamicResource Text.MergeConflictEditor.UseBoth}" Foreground="White"/>
+                    <TextBlock Text="USE BOTH" Foreground="White"/>
                     <Path Width="12" Height="12" Margin="4,4,0,0" Data="{StaticResource Icons.Down}" Fill="White"/>
                   </StackPanel>
                   <Button.Flyout>
                     <MenuFlyout Placement="BottomEdgeAlignedLeft">
                       <MenuItem Command="{Binding Resolve}" CommandParameter="{x:Static m:ConflictResolution.UseBothMineFirst}">
                         <MenuItem.Header>
-                          <TextBlock Text="{DynamicResource Text.MergeConflictEditor.AcceptBoth.MineFirst}"/>
+                          <TextBlock Text="First Mine, then Theirs"/>
                         </MenuItem.Header>
                       </MenuItem>
                       <MenuItem Command="{Binding Resolve}" CommandParameter="{x:Static m:ConflictResolution.UseBothTheirsFirst}">
                         <MenuItem.Header>
-                          <TextBlock Text="{DynamicResource Text.MergeConflictEditor.AcceptBoth.TheirsFirst}"/>
+                          <TextBlock Text="First Theirs, then Mine"/>
                         </MenuItem.Header>
                       </MenuItem>
                     </MenuFlyout>
@@ -291,7 +291,7 @@
                     Padding="4,2"
                     BoxShadow="0 2 8 0 #40000000">
               <Button Classes="flat"
-                      Content="{DynamicResource Text.MergeConflictEditor.Undo}"
+                      Content="UNDO"
                       Command="{Binding Resolve}"
                       CommandParameter="{x:Static m:ConflictResolution.None}"/>
             </Border>
@@ -335,7 +335,7 @@
                 MinWidth="80"
                 Margin="0"
                 HorizontalAlignment="Center"
-                Content="{DynamicResource Text.Sure}"
+                Content="OK"
                 Command="{Binding ClearErrorMessage}"
                 HotKey="Escape"/>
       </StackPanel>
@@ -348,12 +348,12 @@
               HotKey="{OnPlatform Ctrl+S, macOS=⌘+S}"
               Click="OnSaveAndStage"
               IsEnabled="{Binding UnsolvedCount, Converter={x:Static c:IntConverters.IsZero}}">
-        <TextBlock Text="{DynamicResource Text.MergeConflictEditor.SaveAndStage}"/>
+        <TextBlock Text="SAVE &amp; STAGE"/>
       </Button>
 
       <Button Classes="flat"
               Width="80"
-              Content="{DynamicResource Text.Cancel}"
+              Content="CANCEL"
               Click="CloseWindow"
               HorizontalAlignment="Center"/>
     </StackPanel>

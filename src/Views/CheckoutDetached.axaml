@@ -17,7 +17,7 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.CheckoutDetached}"/>
+                 Text="Checkout Commit or Tag"/>
     </StackPanel>
 
     <Grid Margin="0,16,0,0" RowDefinitions="32,Auto,Auto">
@@ -29,7 +29,7 @@
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.CheckoutDetached.Target}" />
+                 Text="Target:" />
       <ContentControl Grid.Row="0" Grid.Column="1" Content="{Binding Target, Mode=OneWay}">
         <ContentControl.DataTemplates>
           <DataTemplate DataType="m:Commit">
@@ -62,7 +62,7 @@
               IsVisible="{Binding HasLocalChanges, Mode=OneWay}">
         <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"
                    Margin="0,0,8,0"
-                   Text="{DynamicResource Text.Checkout.LocalChanges}"/>
+                   Text="Local Changes:"/>
       </Border>
       <v:DealWithLocalChangesMethod Grid.Row="1" Grid.Column="1"
                                     Method="{Binding DealWithLocalChanges, Mode=TwoWay}"
@@ -74,7 +74,7 @@
               Data="{StaticResource Icons.Error}"
               Fill="DarkOrange"/>
         <TextBlock Grid.Column="1" Margin="8,0,0,0"
-                   Text="{DynamicResource Text.CheckoutDetached.Warning}"
+                   Text="Warning: After doing this, HEAD will be detached"
                    TextWrapping="Wrap"
                    Foreground="DarkOrange"/>
       </Grid>

@@ -10,7 +10,7 @@
                     x:DataType="vm:ConfigureCustomActionControls"
                     x:Name="ThisControl"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.ConfigureCustomActionControls}"
+                    Title="Edit Custom Action Controls"
                     Width="560" SizeToContent="Height"
                     CanResize="False"
                     WindowStartupLocation="CenterOwner">
@@ -28,7 +28,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.ConfigureCustomActionControls}"
+                 Text="Edit Custom Action Controls"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -122,11 +122,11 @@
           <DataTemplate DataType="m:CustomActionControl">
             <StackPanel Orientation="Vertical">
               <!-- Label -->
-              <TextBlock Text="{DynamicResource Text.ConfigureCustomActionControls.Label}"/>
+              <TextBlock Text="Label:"/>
               <TextBox Margin="0,4,0,0" CornerRadius="3" Height="28" Text="{Binding Label, Mode=TwoWay}"/>
 
               <!-- Type -->
-              <TextBlock Margin="0,12,0,0" Text="{DynamicResource Text.ConfigureCustomActionControls.Type}"/>
+              <TextBlock Margin="0,12,0,0" Text="Type:"/>
               <ComboBox Margin="0,4,0,0" Height="28" HorizontalAlignment="Stretch" SelectedIndex="{Binding Type, Mode=TwoWay}">
                 <ComboBoxItem Content="TextBox"/>
                 <ComboBoxItem Content="Path Selector"/>
@@ -137,7 +137,7 @@
               </ComboBox>
 
               <!-- Description -->
-              <TextBlock Margin="0,12,0,0" Text="{DynamicResource Text.ConfigureCustomActionControls.Description}"/>
+              <TextBlock Margin="0,12,0,0" Text="Description:"/>
               <TextBox Margin="0,4,0,0"
                        CornerRadius="3"
                        Height="28"
@@ -145,13 +145,13 @@
 
               <!-- StringValue -->
               <TextBlock Margin="0,12,0,0"
-                         Text="{DynamicResource Text.ConfigureCustomActionControls.CheckedValue}"
+                         Text="Checked Value:"
                          IsVisible="{Binding Type, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:CustomActionControlType.CheckBox}}"/>
               <TextBlock Margin="0,12,0,0"
-                         Text="{DynamicResource Text.ConfigureCustomActionControls.Options}"
+                         Text="Options:"
                          IsVisible="{Binding Type, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:CustomActionControlType.ComboBox}}"/>
               <TextBlock Margin="0,12,0,0"
-                         Text="{DynamicResource Text.ConfigureCustomActionControls.DefaultValue}">
+                         Text="Default:">
                 <TextBlock.IsVisible>
                   <MultiBinding Converter="{x:Static BoolConverters.Or}">
                     <Binding Path="Type" Converter="{x:Static ObjectConverters.Equal}" ConverterParameter="{x:Static m:CustomActionControlType.TextBox}"/>
@@ -173,20 +173,20 @@
               <TextBlock Margin="0,2,0,0"
                          Classes="small"
                          TextWrapping="Wrap"
-                         Text="{DynamicResource Text.ConfigureCustomActionControls.CheckedValue.Tip}"
+                         Text="When checked, this value will be used in command-line arguments"
                          IsVisible="{Binding Type, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:CustomActionControlType.CheckBox}}"
                          Foreground="{DynamicResource Brush.FG2}"/>
               <TextBlock Margin="0,2,0,0"
                          Classes="small"
                          TextWrapping="Wrap"
-                         Text="{DynamicResource Text.ConfigureCustomActionControls.Options.Tip}"
+                         Text="Use '|' as delimiter for options"
                          Foreground="{DynamicResource Brush.FG2}"
                          IsVisible="{Binding Type, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:CustomActionControlType.ComboBox}}">
               </TextBlock>
               <TextBlock Margin="0,2,0,0"
                          Classes="small"
                          TextWrapping="Wrap"
-                         Text="{DynamicResource Text.ConfigureCustomActionControls.StringValue.Tip}"
+                         Text="The built-in variables ${REPO}, ${REMOTE}, ${BRANCH}, ${BRANCH_FRIENDLY_NAME}, ${SHA}, ${FILE}, and ${TAG} remain available here"
                          Foreground="{DynamicResource Brush.FG2}">
                 <TextBlock.IsVisible>
                   <MultiBinding Converter="{x:Static BoolConverters.Or}">
@@ -198,7 +198,7 @@
 
               <!-- String Formatter -->
               <TextBlock Margin="0,12,0,0"
-                         Text="{DynamicResource Text.ConfigureCustomActionControls.StringFormatter}"
+                         Text="String Formatter:"
                          IsVisible="{Binding Type, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:CustomActionControlType.TextBox}}"/>
               <TextBox Margin="0,4,0,0"
                        CornerRadius="3"
@@ -208,7 +208,7 @@
               <TextBlock Margin="0,2,0,0"
                          Classes="small"
                          TextWrapping="Wrap"
-                         Text="{DynamicResource Text.ConfigureCustomActionControls.StringFormatter.Tip}"
+                         Text="Optional. Used to format output string. Ignored when input is empty. Please use `${VALUE}` to represent the input string."
                          Foreground="{DynamicResource Brush.FG2}"
                          IsVisible="{Binding Type, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:CustomActionControlType.TextBox}}"/>
 
@@ -222,13 +222,13 @@
                   </MultiBinding>
                 </Grid.IsVisible>
                 <TextBlock Grid.Column="0"
-                           Text="{DynamicResource Text.ConfigureCustomActionControls.DefaultValue}"
+                           Text="Default:"
                            IsVisible="{Binding Type, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:CustomActionControlType.CheckBox}}"/>
                 <TextBlock Grid.Column="0"
-                           Text="{DynamicResource Text.ConfigureCustomActionControls.IsFolder}"
+                           Text="Is Folder:"
                            IsVisible="{Binding Type, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:CustomActionControlType.PathSelector}}"/>
                 <TextBlock Grid.Column="0"
-                           Text="{DynamicResource Text.ConfigureCustomActionControls.UseFriendlyName}"
+                           Text="Use Friendly Name:"
                            IsVisible="{Binding Type, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:CustomActionControlType.RemoteBranchSelector}}"/>
                 <CheckBox Grid.Column="1"
                           Margin="8,0,0,0"

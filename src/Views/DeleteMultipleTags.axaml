@@ -15,7 +15,7 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.DeleteMultiTags}"/>
+                 Text="Delete Multiple Tags"/>
     </StackPanel>
 
     <Border Margin="4,16,0,0"
@@ -59,11 +59,11 @@
 
     <CheckBox Margin="4,6,0,0"
               Height="32"
-              Content="{DynamicResource Text.DeleteMultiTags.DeleteFromRemotes}"
+              Content="Delete them from remotes"
               IsChecked="{Binding DeleteFromRemote, Mode=TwoWay}"/>
 
     <TextBlock Margin="4,6,0,0"
-               Text="{DynamicResource Text.DeleteMultiTags.Tip}"
+               Text="You are trying to delete multiple tags at one time. Be sure to double-check before taking action!"
                TextWrapping="Wrap"
                Foreground="{DynamicResource Brush.FG2}"
                FontStyle="Italic" />

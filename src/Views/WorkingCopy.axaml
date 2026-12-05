@@ -35,7 +35,7 @@
                    CornerRadius="12"
                    Text="{Binding Filter, Mode=TwoWay}"
                    BorderBrush="{DynamicResource Brush.Border2}"
-                   Watermark="{DynamicResource Text.WorkingCopy.FilterChanges}"
+                   Watermark="Filter Changes..."
                    VerticalContentAlignment="Center">
             <TextBox.InnerLeftContent>
               <Path Width="14" Height="14"
@@ -64,7 +64,7 @@
                   Classes="icon_button"
                   VerticalAlignment="Center"
                   Command="{Binding DiscardAllChanges}"
-                  ToolTip.Tip="{DynamicResource Text.WorkingCopy.DiscardAll}">
+                  ToolTip.Tip="DISCARD ALL">
             <Path Width="14" Height="14" Data="{StaticResource Icons.Undo}"/>
           </Button>
           
@@ -82,7 +82,7 @@
           <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto,Auto,Auto,Auto">
             <Path Grid.Column="0" Margin="8,0,0,0" Width="14" Height="14" Fill="{DynamicResource Brush.FG2}" Data="{StaticResource Icons.Changes}"/>
             <TextBlock Grid.Column="1" Foreground="{DynamicResource Brush.FG2}" FontWeight="Bold" Margin="4,0,0,0">
-              <Run Text="{DynamicResource Text.WorkingCopy.Unstaged}"/>
+              <Run Text="UNSTAGED"/>
               <Run Text="{Binding UnstagedCountInfo, Mode=OneWay}"/>
             </TextBlock>
             <v:LoadingIcon Grid.Column="2" Width="14" Height="14" Margin="8,0,0,0" IsVisible="{Binding IsStaging}"/>
@@ -91,21 +91,21 @@
                     Classes="icon_button"
                     Width="26" Height="14"
                     Padding="0"
-                    ToolTip.Tip="{DynamicResource Text.WorkingCopy.Unstaged.ViewAssumeUnchanged}"
+                    ToolTip.Tip="VIEW ASSUME UNCHANGED"
                     Click="OnOpenAssumeUnchanged">
               <Path Width="14" Height="14" Data="{StaticResource Icons.File.Ignore}"/>
             </Button>
             <ToggleButton Grid.Column="5"
                           Classes="toggle_untracked"
                           Width="26" Height="14"
-                          ToolTip.Tip="{DynamicResource Text.WorkingCopy.IncludeUntracked}"
+                          ToolTip.Tip="INCLUDE UNTRACKED FILES"
                           IsChecked="{Binding IncludeUntracked, Mode=TwoWay}"/>
             <Button Grid.Column="6"
                     Classes="icon_button"
                     Width="26" Height="14"
                     Padding="0"
                     IsVisible="{Binding HasUnsolvedConflicts}"
-                    ToolTip.Tip="{DynamicResource Text.WorkingCopy.Conflicts.OpenExternalMergeToolAllConflicts}"
+                    ToolTip.Tip="OPEN ALL CONFLICTS IN EXTERNAL MERGETOOL"
                     Click="OnOpenExternalMergeToolAllConflicts">
               <Path Width="14" Height="14" Data="{StaticResource Icons.Conflict}"/>
             </Button>
@@ -116,7 +116,7 @@
                     Click="OnStageSelectedButtonClicked">
               <ToolTip.Tip>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                  <TextBlock Text="{DynamicResource Text.WorkingCopy.Unstaged.Stage}" VerticalAlignment="Center"/>
+                  <TextBlock Text="STAGE" VerticalAlignment="Center"/>
                   <TextBlock Margin="16,0,0,0"
                              Text="{OnPlatform Space/Enter, macOS=␣/Enter}"
                              Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"
@@ -134,7 +134,7 @@
                     Click="OnStageAllButtonClicked">
               <ToolTip.Tip>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                  <TextBlock Text="{DynamicResource Text.WorkingCopy.Unstaged.StageAll}" VerticalAlignment="Center"/>
+                  <TextBlock Text="STAGE ALL" VerticalAlignment="Center"/>
                   <TextBlock Margin="16,0,0,0"
                              Text="{OnPlatform Ctrl+Shift+S, macOS=⌘+⇧+S}"
                              Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"
@@ -175,14 +175,14 @@
           <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto">
             <Path Grid.Column="0" Margin="8,0,0,0" Width="14" Height="14" Fill="{DynamicResource Brush.FG2}" Data="{StaticResource Icons.Changes}"/>
             <TextBlock Grid.Column="1" Foreground="{DynamicResource Brush.FG2}" FontWeight="Bold" Margin="4,0,0,0">
-              <Run Text="{DynamicResource Text.WorkingCopy.Staged}"/>
+              <Run Text="STAGED"/>
               <Run Text="{Binding StagedCountInfo, Mode=OneWay}"/>
             </TextBlock>
             <v:LoadingIcon Grid.Column="2" Width="14" Height="14" Margin="8,0,0,0" IsVisible="{Binding IsUnstaging}"/>
             <Button Grid.Column="4" Classes="icon_button" Width="26" Height="14" Padding="0" Click="OnUnstageSelectedButtonClicked">
               <ToolTip.Tip>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                  <TextBlock Text="{DynamicResource Text.WorkingCopy.Staged.Unstage}" VerticalAlignment="Center"/>
+                  <TextBlock Text="UNSTAGE" VerticalAlignment="Center"/>
                   <TextBlock Margin="16,0,0,0"
                              Text="{OnPlatform Space/Enter, macOS=␣/Enter}"
                              FontSize="11"
@@ -195,7 +195,7 @@
             <Button Grid.Column="5" Classes="icon_button" Width="26" Height="14" Padding="0" HotKey="{OnPlatform Ctrl+Shift+U, macOS=⌘+Shift+U}" Click="OnUnstageAllButtonClicked">
               <ToolTip.Tip>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                  <TextBlock Text="{DynamicResource Text.WorkingCopy.Staged.UnstageAll}" VerticalAlignment="Center"/>
+                  <TextBlock Text="UNSTAGE ALL" VerticalAlignment="Center"/>
                   <TextBlock Margin="16,0,0,0"
                              Text="{OnPlatform Ctrl+Shift+U, macOS=⌘+⇧+U}"
                              FontSize="11"
@@ -245,7 +245,7 @@
         <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
           <Path Width="64" Height="64" Data="{StaticResource Icons.Diff}" Fill="{DynamicResource Brush.FG2}"/>
           <TextBlock Margin="0,16,0,0"
-                     Text="{DynamicResource Text.Diff.Welcome}"
+                     Text="SELECT FILE TO VIEW CHANGES"
                      FontSize="18" FontWeight="Bold"
                      Foreground="{DynamicResource Brush.FG2}"
                      HorizontalAlignment="Center"/>
@@ -282,7 +282,7 @@
                   Margin="1,0,0,0"
                   HorizontalAlignment="Left"
                   IsChecked="{Binding EnableSignOff, Mode=TwoWay}"
-                  Content="{DynamicResource Text.WorkingCopy.SignOff}"
+                  Content="SignOff"
                   ToolTip.Tip="--signoff"
                   ToolTip.Placement="Top"
                   ToolTip.VerticalOffset="0"/>
@@ -292,7 +292,7 @@
                   Margin="12,0,0,0"
                   HorizontalAlignment="Left"
                   IsChecked="{Binding NoVerifyOnCommit, Mode=TwoWay}"
-                  Content="{DynamicResource Text.WorkingCopy.NoVerify}"
+                  Content="No-Verify"
                   ToolTip.Tip="--no-verify"
                   ToolTip.Placement="Top"
                   ToolTip.VerticalOffset="0"/>
@@ -302,7 +302,7 @@
                   Margin="12,0,0,0"
                   HorizontalAlignment="Left"
                   IsChecked="{Binding UseAmend, Mode=TwoWay}"
-                  Content="{DynamicResource Text.WorkingCopy.Amend}"
+                  Content="Amend"
                   ToolTip.Tip="--amend"
                   ToolTip.Placement="Top"
                   ToolTip.VerticalOffset="0"/>
@@ -313,7 +313,7 @@
                   HorizontalAlignment="Left"
                   IsChecked="{Binding ResetAuthor, Mode=TwoWay}"
                   IsVisible="{Binding UseAmend}"
-                  Content="{DynamicResource Text.WorkingCopy.ResetAuthor}"
+                  Content="Reset Author"
                   ToolTip.Tip="--reset-author"
                   ToolTip.Placement="Top"
                   ToolTip.VerticalOffset="0"/>
@@ -324,7 +324,7 @@
                        IsVisible="{Binding IsCommitting}"/>
 
         <SplitButton Grid.Column="5"
-                     Content="{DynamicResource Text.Repository.Continue}"
+                     Content="CONTINUE"
                      Height="28"
                      Margin="8,0,0,0"
                      Padding="8,0"
@@ -394,7 +394,7 @@
           </SplitButton.IsEnabled>
           <SplitButton.Flyout>
             <MenuFlyout>
-              <MenuItem Header="{DynamicResource Text.WorkingCopy.CommitToEdit}"
+              <MenuItem Header="Commit (Edit)"
                         Click="OnCommit"
                         IsEnabled="{Binding CommitMessage, Converter={x:Static c:StringConverters.IsNotNullOrWhitespace}}"/>
             </MenuFlyout>
@@ -403,7 +403,7 @@
 
         <Button Grid.Column="5"
                 Classes="flat primary"
-                Content="{DynamicResource Text.WorkingCopy.Commit}"
+                Content="COMMIT"
                 Height="28"
                 Margin="8,0,0,0"
                 Padding="8,0"
@@ -416,11 +416,11 @@
             <StackPanel Orientation="Vertical">
               <TextBlock TextAlignment="Left" TextWrapping="Wrap">
                 <Run Text="{OnPlatform Ctrl+Enter, macOS=⌘+Enter}"/>
-                <Run Foreground="{DynamicResource Brush.FG2}" Text="{DynamicResource Text.WorkingCopy.CommitTip}"/>
+                <Run Foreground="{DynamicResource Brush.FG2}" Text="Trigger click event"/>
               </TextBlock>
               <TextBlock TextAlignment="Left" TextWrapping="Wrap" Margin="0,4,0,0">
                 <Run Text="{OnPlatform Ctrl+Shift+Enter, macOS=⌘+⇧+Enter}"/>
-                <Run Foreground="{DynamicResource Brush.FG2}" Text="{DynamicResource Text.WorkingCopy.CommitWithAutoStage}"/>
+                <Run Foreground="{DynamicResource Brush.FG2}" Text="Stage all changes and commit"/>
               </TextBlock>
             </StackPanel>
           </ToolTip.Tip>
@@ -449,7 +449,7 @@
 
         <Button Grid.Column="7"
                 Classes="flat"
-                Content="{DynamicResource Text.WorkingCopy.CommitAndPush}"
+                Content="COMMIT &amp; PUSH"
                 Height="28"
                 Margin="8,0,0,0"
                 Padding="8,0"

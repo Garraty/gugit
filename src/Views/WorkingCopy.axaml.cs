@@ -309,7 +309,7 @@ namespace SourceGit.Views
                     TryAddOpenFileToContextMenu(menu, path);
 
                     var diffWithMerger = new MenuItem();
-                    diffWithMerger.Header = App.Text("OpenInExternalMergeTool");
+                    diffWithMerger.Header = "Open in External Merge Tool";
                     diffWithMerger.Icon = this.CreateMenuIcon("Icons.OpenWith");
                     diffWithMerger.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+D" : "Ctrl+Shift+D";
                     diffWithMerger.Click += (_, ev) =>
@@ -325,7 +325,7 @@ namespace SourceGit.Views
                 {
                     var absPath = selection.IsSingleFolder ? Native.OS.GetAbsPath(repo.FullPath, selection.SingleFolderPath) : path;
                     var explore = new MenuItem();
-                    explore.Header = App.Text("RevealFile");
+                    explore.Header = "Reveal in File Explorer";
                     explore.Icon = this.CreateMenuIcon("Icons.Explore");
                     explore.IsEnabled = Path.Exists(absPath);
                     explore.Click += (_, e) =>
@@ -360,24 +360,24 @@ namespace SourceGit.Views
                     switch (vm.InProgressContext)
                     {
                         case ViewModels.CherryPickInProgress cherryPick:
-                            useTheirs.Header = App.Text("FileCM.ResolveUsing", cherryPick.HeadName);
-                            useMine.Header = App.Text("FileCM.ResolveUsing", repo.CurrentBranch.Name);
+                            useTheirs.Header = string.Format("Resolve Using ${0}$", cherryPick.HeadName);
+                            useMine.Header = string.Format("Resolve Using ${0}$", repo.CurrentBranch.Name);
                             break;
                         case ViewModels.RebaseInProgress rebase:
-                            useTheirs.Header = App.Text("FileCM.ResolveUsing", rebase.HeadName);
-                            useMine.Header = App.Text("FileCM.ResolveUsing", rebase.BaseName);
+                            useTheirs.Header = string.Format("Resolve Using ${0}$", rebase.HeadName);
+                            useMine.Header = string.Format("Resolve Using ${0}$", rebase.BaseName);
                             break;
                         case ViewModels.RevertInProgress revert:
-                            useTheirs.Header = App.Text("FileCM.ResolveUsing", $"{revert.Head.SHA.AsSpan(0, 10)} (revert)");
-                            useMine.Header = App.Text("FileCM.ResolveUsing", repo.CurrentBranch.Name);
+                            useTheirs.Header = string.Format("Resolve Using ${0}$", $"{revert.Head.SHA.AsSpan(0, 10)} (revert)");
+                            useMine.Header = string.Format("Resolve Using ${0}$", repo.CurrentBranch.Name);
                             break;
                         case ViewModels.MergeInProgress merge:
-                            useTheirs.Header = App.Text("FileCM.ResolveUsing", merge.SourceName);
-                            useMine.Header = App.Text("FileCM.ResolveUsing", repo.CurrentBranch.Name);
+                            useTheirs.Header = string.Format("Resolve Using ${0}$", merge.SourceName);
+                            useMine.Header = string.Format("Resolve Using ${0}$", repo.CurrentBranch.Name);
                             break;
                         default:
-                            useTheirs.Header = App.Text("FileCM.UseTheirs");
-                            useMine.Header = App.Text("FileCM.UseMine");
+                            useTheirs.Header = "Use Theirs (checkout --theirs)";
+                            useMine.Header = "Use Mine (checkout --ours)";
                             break;
                     }
 
@@ -387,7 +387,7 @@ namespace SourceGit.Views
                     if (change.ConflictReason is Models.ConflictReason.BothAdded or Models.ConflictReason.BothModified && !Directory.Exists(path))
                     {
                         var mergeBuiltin = new MenuItem();
-                        mergeBuiltin.Header = App.Text("ChangeCM.Merge");
+                        mergeBuiltin.Header = "Merge (Built-in)";
                         mergeBuiltin.Icon = this.CreateMenuIcon("Icons.Conflict");
                         mergeBuiltin.Click += async (_, e) =>
                         {
@@ -397,7 +397,7 @@ namespace SourceGit.Views
                         };
 
                         var mergeExternal = new MenuItem();
-                        mergeExternal.Header = App.Text("ChangeCM.MergeExternal");
+                        mergeExternal.Header = "Merge (External)";
                         mergeExternal.Icon = this.CreateMenuIcon("Icons.OpenWith");
                         mergeExternal.Click += async (_, e) =>
                         {
@@ -414,7 +414,7 @@ namespace SourceGit.Views
                 else
                 {
                     var stage = new MenuItem();
-                    stage.Header = App.Text("FileCM.Stage");
+                    stage.Header = "Stage";
                     stage.Icon = this.CreateMenuIcon("Icons.File.Add");
                     stage.Tag = "Enter/Space";
                     stage.Click += async (_, e) =>
@@ -425,7 +425,7 @@ namespace SourceGit.Views
                     };
 
                     var discard = new MenuItem();
-                    discard.Header = App.Text("FileCM.Discard");
+                    discard.Header = "Discard...";
                     discard.Icon = this.CreateMenuIcon("Icons.Undo");
                     discard.Tag = "R/Back/Delete";
                     discard.Click += (_, e) =>
@@ -436,7 +436,7 @@ namespace SourceGit.Views
                     };
 
                     var stash = new MenuItem();
-                    stash.Header = App.Text("FileCM.Stash");
+                    stash.Header = "Stash...";
                     stash.Icon = this.CreateMenuIcon("Icons.Stashes.Add");
                     stash.Click += (_, e) =>
                     {
@@ -447,7 +447,7 @@ namespace SourceGit.Views
                     };
 
                     var patch = new MenuItem();
-                    patch.Header = App.Text("FileCM.SaveAsPatch");
+                    patch.Header = "Save as Patch...";
                     patch.Icon = this.CreateMenuIcon("Icons.Save");
                     patch.Click += async (_, e) =>
                     {
@@ -456,7 +456,7 @@ namespace SourceGit.Views
                             return;
 
                         var options = new FilePickerSaveOptions();
-                        options.Title = App.Text("FileCM.SaveAsPatch");
+                        options.Title = "Save as Patch...";
                         options.DefaultExtension = ".patch";
                         options.FileTypeChoices = [new FilePickerFileType("Patch File") { Patterns = ["*.patch"] }];
 
@@ -475,7 +475,7 @@ namespace SourceGit.Views
                     };
 
                     var assumeUnchanged = new MenuItem();
-                    assumeUnchanged.Header = App.Text("FileCM.AssumeUnchanged");
+                    assumeUnchanged.Header = "Assume unchanged";
                     assumeUnchanged.Icon = this.CreateMenuIcon("Icons.File.Ignore");
                     assumeUnchanged.IsVisible = change.WorkTree != Models.ChangeState.Untracked;
                     assumeUnchanged.Click += async (_, e) =>
@@ -498,11 +498,11 @@ namespace SourceGit.Views
                     if (selection.IsSingleFolder)
                     {
                         var addToIgnore = new MenuItem();
-                        addToIgnore.Header = App.Text("WorkingCopy.AddToGitIgnore");
+                        addToIgnore.Header = "Git Ignore";
                         addToIgnore.Icon = this.CreateMenuIcon("Icons.GitIgnore");
 
                         var ignoreFolder = new MenuItem();
-                        ignoreFolder.Header = App.Text("WorkingCopy.AddToGitIgnore.InFolder");
+                        ignoreFolder.Header = "Ignore untracked files in this folder";
                         ignoreFolder.Click += (_, e) =>
                         {
                             if (repo.CanCreatePopup())
@@ -517,12 +517,12 @@ namespace SourceGit.Views
                     else if (!selection.HasFolder && change.WorkTree == Models.ChangeState.Untracked)
                     {
                         var addToIgnore = new MenuItem();
-                        addToIgnore.Header = App.Text("WorkingCopy.AddToGitIgnore");
+                        addToIgnore.Header = "Git Ignore";
                         addToIgnore.Icon = this.CreateMenuIcon("Icons.GitIgnore");
 
                         var isRooted = change.Path!.IndexOf('/') <= 0;
                         var singleFile = new MenuItem();
-                        singleFile.Header = App.Text("WorkingCopy.AddToGitIgnore.SingleFile");
+                        singleFile.Header = "Ignore this file only";
                         singleFile.Click += (_, e) =>
                         {
                             if (repo.CanCreatePopup())
@@ -534,7 +534,7 @@ namespace SourceGit.Views
                         if (!string.IsNullOrEmpty(extension))
                         {
                             var byExtension = new MenuItem();
-                            byExtension.Header = App.Text("WorkingCopy.AddToGitIgnore.Extension", extension);
+                            byExtension.Header = string.Format("Ignore all *{0} files", extension);
                             byExtension.Click += (_, e) =>
                             {
                                 if (repo.CanCreatePopup())
@@ -544,7 +544,7 @@ namespace SourceGit.Views
                             addToIgnore.Items.Add(byExtension);
 
                             var byExtensionInSameFolder = new MenuItem();
-                            byExtensionInSameFolder.Header = App.Text("WorkingCopy.AddToGitIgnore.ExtensionInSameFolder", extension);
+                            byExtensionInSameFolder.Header = string.Format("Ignore *{0} files in the same folder", extension);
                             byExtensionInSameFolder.IsVisible = !isRooted;
                             byExtensionInSameFolder.Click += (_, e) =>
                             {
@@ -559,7 +559,7 @@ namespace SourceGit.Views
                         if (!isRooted)
                         {
                             var untrackedInSameFolder = new MenuItem();
-                            untrackedInSameFolder.Header = App.Text("WorkingCopy.AddToGitIgnore.UntrackedInSameFolder");
+                            untrackedInSameFolder.Header = "Ignore all untracked files in the same folder";
                             untrackedInSameFolder.Click += (_, e) =>
                             {
                                 var dir = Path.GetDirectoryName(change.Path)!.Replace('\\', '/').TrimEnd('/');
@@ -577,7 +577,7 @@ namespace SourceGit.Views
                     if (!selection.HasFolder && File.Exists(path) && repo.IsLFSEnabled())
                     {
                         var lfs = new MenuItem();
-                        lfs.Header = App.Text("GitLFS");
+                        lfs.Header = "Git LFS";
                         lfs.Icon = this.CreateMenuIcon("Icons.LFS");
 
                         var isLFSFiltered = new Commands.IsLFSFiltered(repo.FullPath, change.Path).GetResult();
@@ -585,7 +585,7 @@ namespace SourceGit.Views
                         {
                             var filename = Path.GetFileName(change.Path);
                             var lfsTrackThisFile = new MenuItem();
-                            lfsTrackThisFile.Header = App.Text("GitLFS.Track", filename);
+                            lfsTrackThisFile.Header = string.Format("Track files named '{0}'", filename);
                             lfsTrackThisFile.Click += async (_, e) =>
                             {
                                 await repo.TrackLFSFileAsync(filename, true);
@@ -596,7 +596,7 @@ namespace SourceGit.Views
                             if (!string.IsNullOrEmpty(extension))
                             {
                                 var lfsTrackByExtension = new MenuItem();
-                                lfsTrackByExtension.Header = App.Text("GitLFS.TrackByExtension", extension);
+                                lfsTrackByExtension.Header = string.Format("Track all *{0} files", extension);
                                 lfsTrackByExtension.Click += async (_, e) =>
                                 {
                                     await repo.TrackLFSFileAsync($"*{extension}", false);
@@ -609,7 +609,7 @@ namespace SourceGit.Views
                         }
 
                         var lfsLock = new MenuItem();
-                        lfsLock.Header = App.Text("GitLFS.Locks.Lock");
+                        lfsLock.Header = "Lock";
                         lfsLock.Icon = this.CreateMenuIcon("Icons.Lock");
                         lfsLock.IsEnabled = repo.Remotes.Count > 0;
                         if (repo.Remotes.Count == 1)
@@ -638,7 +638,7 @@ namespace SourceGit.Views
                         lfs.Items.Add(lfsLock);
 
                         var lfsUnlock = new MenuItem();
-                        lfsUnlock.Header = App.Text("GitLFS.Locks.Unlock");
+                        lfsUnlock.Header = "Unlock";
                         lfsUnlock.Icon = this.CreateMenuIcon("Icons.Unlock");
                         lfsUnlock.IsEnabled = repo.Remotes.Count > 0;
                         if (repo.Remotes.Count == 1)
@@ -677,7 +677,7 @@ namespace SourceGit.Views
                 if (selection.IsSingleFolder)
                 {
                     var history = new MenuItem();
-                    history.Header = App.Text("DirHistories");
+                    history.Header = "Dir History";
                     history.Icon = this.CreateMenuIcon("Icons.Histories");
                     history.Click += (_, e) =>
                     {
@@ -691,7 +691,7 @@ namespace SourceGit.Views
                 else if (change.WorkTree is not (Models.ChangeState.Untracked or Models.ChangeState.Added))
                 {
                     var history = new MenuItem();
-                    history.Header = App.Text("FileHistory");
+                    history.Header = "File History";
                     history.Icon = this.CreateMenuIcon("Icons.Histories");
                     history.Click += (_, e) =>
                     {
@@ -700,7 +700,7 @@ namespace SourceGit.Views
                     };
 
                     var blame = new MenuItem();
-                    blame.Header = App.Text("Blame") + " (HEAD-only)";
+                    blame.Header = "Blame" + " (HEAD-only)";
                     blame.Icon = this.CreateMenuIcon("Icons.Blame");
                     blame.Click += async (_, ev) =>
                     {
@@ -717,7 +717,7 @@ namespace SourceGit.Views
                 TryToAddCustomActionsToContextMenu(repo, menu, change.Path);
 
                 var copy = new MenuItem();
-                copy.Header = App.Text("CopyPath");
+                copy.Header = "Copy Path";
                 copy.Icon = this.CreateMenuIcon("Icons.Copy");
                 copy.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
                 copy.Click += async (_, e) =>
@@ -727,7 +727,7 @@ namespace SourceGit.Views
                 };
 
                 var copyFullPath = new MenuItem();
-                copyFullPath.Header = App.Text("CopyFullPath");
+                copyFullPath.Header = "Copy Full Path";
                 copyFullPath.Icon = this.CreateMenuIcon("Icons.Copy");
                 copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
                 copyFullPath.Click += async (_, e) =>
@@ -778,24 +778,24 @@ namespace SourceGit.Views
                     switch (vm.InProgressContext)
                     {
                         case ViewModels.CherryPickInProgress cherryPick:
-                            useTheirs.Header = App.Text("FileCM.ResolveUsing", cherryPick.HeadName);
-                            useMine.Header = App.Text("FileCM.ResolveUsing", repo.CurrentBranch.Name);
+                            useTheirs.Header = string.Format("Resolve Using ${0}$", cherryPick.HeadName);
+                            useMine.Header = string.Format("Resolve Using ${0}$", repo.CurrentBranch.Name);
                             break;
                         case ViewModels.RebaseInProgress rebase:
-                            useTheirs.Header = App.Text("FileCM.ResolveUsing", rebase.HeadName);
-                            useMine.Header = App.Text("FileCM.ResolveUsing", rebase.BaseName);
+                            useTheirs.Header = string.Format("Resolve Using ${0}$", rebase.HeadName);
+                            useMine.Header = string.Format("Resolve Using ${0}$", rebase.BaseName);
                             break;
                         case ViewModels.RevertInProgress revert:
-                            useTheirs.Header = App.Text("FileCM.ResolveUsing", $"{revert.Head.SHA.AsSpan(0, 10)} (revert)");
-                            useMine.Header = App.Text("FileCM.ResolveUsing", repo.CurrentBranch.Name);
+                            useTheirs.Header = string.Format("Resolve Using ${0}$", $"{revert.Head.SHA.AsSpan(0, 10)} (revert)");
+                            useMine.Header = string.Format("Resolve Using ${0}$", repo.CurrentBranch.Name);
                             break;
                         case ViewModels.MergeInProgress merge:
-                            useTheirs.Header = App.Text("FileCM.ResolveUsing", merge.SourceName);
-                            useMine.Header = App.Text("FileCM.ResolveUsing", repo.CurrentBranch.Name);
+                            useTheirs.Header = string.Format("Resolve Using ${0}$", merge.SourceName);
+                            useMine.Header = string.Format("Resolve Using ${0}$", repo.CurrentBranch.Name);
                             break;
                         default:
-                            useTheirs.Header = App.Text("FileCM.UseTheirs");
-                            useMine.Header = App.Text("FileCM.UseMine");
+                            useTheirs.Header = "Use Theirs (checkout --theirs)";
+                            useMine.Header = "Use Mine (checkout --ours)";
                             break;
                     }
 
@@ -808,7 +808,7 @@ namespace SourceGit.Views
                 {
                     var dir = Path.Combine(repo.FullPath, selection.SingleFolderPath);
                     var explore = new MenuItem();
-                    explore.Header = App.Text("RevealFile");
+                    explore.Header = "Reveal in File Explorer";
                     explore.Icon = this.CreateMenuIcon("Icons.Explore");
                     explore.IsEnabled = Directory.Exists(dir);
                     explore.Click += (_, e) =>
@@ -821,7 +821,7 @@ namespace SourceGit.Views
                 }
 
                 var stage = new MenuItem();
-                stage.Header = App.Text("FileCM.StageMulti", changes.Count);
+                stage.Header = string.Format("Stage {0} files", changes.Count);
                 stage.Icon = this.CreateMenuIcon("Icons.File.Add");
                 stage.Tag = "Enter/Space";
                 stage.Click += async (_, e) =>
@@ -832,7 +832,7 @@ namespace SourceGit.Views
                 };
 
                 var discard = new MenuItem();
-                discard.Header = App.Text("FileCM.DiscardMulti", changes.Count);
+                discard.Header = string.Format("Discard {0} files...", changes.Count);
                 discard.Icon = this.CreateMenuIcon("Icons.Undo");
                 discard.Tag = "R/Back/Delete";
                 discard.Click += (_, e) =>
@@ -843,7 +843,7 @@ namespace SourceGit.Views
                 };
 
                 var stash = new MenuItem();
-                stash.Header = App.Text("FileCM.StashMulti", changes.Count);
+                stash.Header = string.Format("Stash {0} files...", changes.Count);
                 stash.Icon = this.CreateMenuIcon("Icons.Stashes.Add");
                 stash.Click += (_, e) =>
                 {
@@ -854,7 +854,7 @@ namespace SourceGit.Views
                 };
 
                 var patch = new MenuItem();
-                patch.Header = App.Text("FileCM.SaveAsPatch");
+                patch.Header = "Save as Patch...";
                 patch.Icon = this.CreateMenuIcon("Icons.Save");
                 patch.Click += async (_, e) =>
                 {
@@ -863,7 +863,7 @@ namespace SourceGit.Views
                         return;
 
                     var options = new FilePickerSaveOptions();
-                    options.Title = App.Text("FileCM.SaveAsPatch");
+                    options.Title = "Save as Patch...";
                     options.DefaultExtension = ".patch";
                     options.FileTypeChoices = [new FilePickerFileType("Patch File") { Patterns = ["*.patch"] }];
 
@@ -889,7 +889,7 @@ namespace SourceGit.Views
                 if (selection.IsSingleFolder)
                 {
                     var ignoreFolder = new MenuItem();
-                    ignoreFolder.Header = App.Text("WorkingCopy.AddToGitIgnore.InFolder");
+                    ignoreFolder.Header = "Ignore untracked files in this folder";
                     ignoreFolder.Click += (_, e) =>
                     {
                         if (repo.CanCreatePopup())
@@ -898,12 +898,12 @@ namespace SourceGit.Views
                     };
 
                     var addToIgnore = new MenuItem();
-                    addToIgnore.Header = App.Text("WorkingCopy.AddToGitIgnore");
+                    addToIgnore.Header = "Git Ignore";
                     addToIgnore.Icon = this.CreateMenuIcon("Icons.GitIgnore");
                     addToIgnore.Items.Add(ignoreFolder);
 
                     var history = new MenuItem();
-                    history.Header = App.Text("DirHistories");
+                    history.Header = "Dir History";
                     history.Icon = this.CreateMenuIcon("Icons.Histories");
                     history.Click += (_, e) =>
                     {
@@ -912,7 +912,7 @@ namespace SourceGit.Views
                     };
 
                     var copy = new MenuItem();
-                    copy.Header = App.Text("CopyPath");
+                    copy.Header = "Copy Path";
                     copy.Icon = this.CreateMenuIcon("Icons.Copy");
                     copy.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
                     copy.Click += async (_, e) =>
@@ -922,7 +922,7 @@ namespace SourceGit.Views
                     };
 
                     var copyFullPath = new MenuItem();
-                    copyFullPath.Header = App.Text("CopyFullPath");
+                    copyFullPath.Header = "Copy Full Path";
                     copyFullPath.Icon = this.CreateMenuIcon("Icons.Copy");
                     copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
                     copyFullPath.Click += async (_, e) =>
@@ -955,7 +955,7 @@ namespace SourceGit.Views
             {
                 ai = new MenuItem();
                 ai.Icon = this.CreateMenuIcon("Icons.AIAssist");
-                ai.Header = App.Text("ChangeCM.GenerateCommitMessage");
+                ai.Header = "Generate commit message";
 
                 if (services.Count == 1)
                 {
@@ -994,7 +994,7 @@ namespace SourceGit.Views
                     TryAddOpenFileToContextMenu(menu, path);
 
                     var openWithMerger = new MenuItem();
-                    openWithMerger.Header = App.Text("OpenInExternalMergeTool");
+                    openWithMerger.Header = "Open in External Merge Tool";
                     openWithMerger.Icon = this.CreateMenuIcon("Icons.OpenWith");
                     openWithMerger.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+D" : "Ctrl+Shift+D";
                     openWithMerger.Click += (_, ev) =>
@@ -1010,7 +1010,7 @@ namespace SourceGit.Views
                     var absPath = selection.IsSingleFolder ? Native.OS.GetAbsPath(repo.FullPath, selection.SingleFolderPath) : path;
                     var explore = new MenuItem();
                     explore.IsEnabled = File.Exists(path) || Directory.Exists(path);
-                    explore.Header = App.Text("RevealFile");
+                    explore.Header = "Reveal in File Explorer";
                     explore.Icon = this.CreateMenuIcon("Icons.Explore");
                     explore.IsEnabled = Path.Exists(absPath);
                     explore.Click += (_, e) =>
@@ -1025,7 +1025,7 @@ namespace SourceGit.Views
                     menu.Items.Add(new MenuItem() { Header = "-" });
 
                 var unstage = new MenuItem();
-                unstage.Header = App.Text("FileCM.Unstage");
+                unstage.Header = "Unstage";
                 unstage.Icon = this.CreateMenuIcon("Icons.File.Remove");
                 unstage.Tag = "Enter/Space";
                 unstage.Click += async (_, e) =>
@@ -1036,7 +1036,7 @@ namespace SourceGit.Views
                 };
 
                 var stash = new MenuItem();
-                stash.Header = App.Text("FileCM.Stash");
+                stash.Header = "Stash...";
                 stash.Icon = this.CreateMenuIcon("Icons.Stashes.Add");
                 stash.IsEnabled = !vm.UseAmend;
                 stash.Click += (_, e) =>
@@ -1048,7 +1048,7 @@ namespace SourceGit.Views
                 };
 
                 var patch = new MenuItem();
-                patch.Header = App.Text("FileCM.SaveAsPatch");
+                patch.Header = "Save as Patch...";
                 patch.Icon = this.CreateMenuIcon("Icons.Save");
                 patch.Click += async (_, e) =>
                 {
@@ -1057,7 +1057,7 @@ namespace SourceGit.Views
                         return;
 
                     var options = new FilePickerSaveOptions();
-                    options.Title = App.Text("FileCM.SaveAsPatch");
+                    options.Title = "Save as Patch...";
                     options.DefaultExtension = ".patch";
                     options.FileTypeChoices = [new FilePickerFileType("Patch File") { Patterns = ["*.patch"] }];
 
@@ -1083,11 +1083,11 @@ namespace SourceGit.Views
                 if (!selection.HasFolder && File.Exists(path) && repo.IsLFSEnabled())
                 {
                     var lfs = new MenuItem();
-                    lfs.Header = App.Text("GitLFS");
+                    lfs.Header = "Git LFS";
                     lfs.Icon = this.CreateMenuIcon("Icons.LFS");
 
                     var lfsLock = new MenuItem();
-                    lfsLock.Header = App.Text("GitLFS.Locks.Lock");
+                    lfsLock.Header = "Lock";
                     lfsLock.Icon = this.CreateMenuIcon("Icons.Lock");
                     lfsLock.IsEnabled = repo.Remotes.Count > 0;
                     if (repo.Remotes.Count == 1)
@@ -1116,7 +1116,7 @@ namespace SourceGit.Views
                     lfs.Items.Add(lfsLock);
 
                     var lfsUnlock = new MenuItem();
-                    lfsUnlock.Header = App.Text("GitLFS.Locks.Unlock");
+                    lfsUnlock.Header = "Unlock";
                     lfsUnlock.Icon = this.CreateMenuIcon("Icons.Unlock");
                     lfsUnlock.IsEnabled = repo.Remotes.Count > 0;
                     if (repo.Remotes.Count == 1)
@@ -1157,7 +1157,7 @@ namespace SourceGit.Views
                 if (selection.IsSingleFolder)
                 {
                     var history = new MenuItem();
-                    history.Header = App.Text("DirHistories");
+                    history.Header = "Dir History";
                     history.Icon = this.CreateMenuIcon("Icons.Histories");
                     history.Click += (_, e) =>
                     {
@@ -1171,7 +1171,7 @@ namespace SourceGit.Views
                 else if (change.Index is not (Models.ChangeState.Added or Models.ChangeState.Renamed))
                 {
                     var history = new MenuItem();
-                    history.Header = App.Text("FileHistory");
+                    history.Header = "File History";
                     history.Icon = this.CreateMenuIcon("Icons.Histories");
                     history.Click += (_, e) =>
                     {
@@ -1180,7 +1180,7 @@ namespace SourceGit.Views
                     };
 
                     var blame = new MenuItem();
-                    blame.Header = App.Text("Blame") + " (HEAD-only)";
+                    blame.Header = "Blame" + " (HEAD-only)";
                     blame.Icon = this.CreateMenuIcon("Icons.Blame");
                     blame.Click += async (_, e) =>
                     {
@@ -1197,7 +1197,7 @@ namespace SourceGit.Views
                 TryToAddCustomActionsToContextMenu(repo, menu, change.Path);
 
                 var copyPath = new MenuItem();
-                copyPath.Header = App.Text("CopyPath");
+                copyPath.Header = "Copy Path";
                 copyPath.Icon = this.CreateMenuIcon("Icons.Copy");
                 copyPath.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
                 copyPath.Click += async (_, e) =>
@@ -1207,7 +1207,7 @@ namespace SourceGit.Views
                 };
 
                 var copyFullPath = new MenuItem();
-                copyFullPath.Header = App.Text("CopyFullPath");
+                copyFullPath.Header = "Copy Full Path";
                 copyFullPath.Icon = this.CreateMenuIcon("Icons.Copy");
                 copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
                 copyFullPath.Click += async (_, e) =>
@@ -1227,7 +1227,7 @@ namespace SourceGit.Views
                     var dir = Native.OS.GetAbsPath(repo.FullPath, selection.SingleFolderPath);
                     var explore = new MenuItem();
                     explore.IsEnabled = Directory.Exists(dir);
-                    explore.Header = App.Text("RevealFile");
+                    explore.Header = "Reveal in File Explorer";
                     explore.Icon = this.CreateMenuIcon("Icons.Explore");
                     explore.Click += (_, e) =>
                     {
@@ -1240,7 +1240,7 @@ namespace SourceGit.Views
                 }
 
                 var unstage = new MenuItem();
-                unstage.Header = App.Text("FileCM.UnstageMulti", changes.Count);
+                unstage.Header = string.Format("Unstage {0} files", changes.Count);
                 unstage.Icon = this.CreateMenuIcon("Icons.File.Remove");
                 unstage.Tag = "Enter/Space";
                 unstage.Click += async (_, e) =>
@@ -1251,7 +1251,7 @@ namespace SourceGit.Views
                 };
 
                 var stash = new MenuItem();
-                stash.Header = App.Text("FileCM.StashMulti", changes.Count);
+                stash.Header = string.Format("Stash {0} files...", changes.Count);
                 stash.Icon = this.CreateMenuIcon("Icons.Stashes.Add");
                 stash.IsEnabled = !vm.UseAmend;
                 stash.Click += (_, e) =>
@@ -1263,7 +1263,7 @@ namespace SourceGit.Views
                 };
 
                 var patch = new MenuItem();
-                patch.Header = App.Text("FileCM.SaveAsPatch");
+                patch.Header = "Save as Patch...";
                 patch.Icon = this.CreateMenuIcon("Icons.Save");
                 patch.Click += async (_, e) =>
                 {
@@ -1272,7 +1272,7 @@ namespace SourceGit.Views
                         return;
 
                     var options = new FilePickerSaveOptions();
-                    options.Title = App.Text("FileCM.SaveAsPatch");
+                    options.Title = "Save as Patch...";
                     options.DefaultExtension = ".patch";
                     options.FileTypeChoices = [new FilePickerFileType("Patch File") { Patterns = ["*.patch"] }];
 
@@ -1303,7 +1303,7 @@ namespace SourceGit.Views
                 if (selection.IsSingleFolder)
                 {
                     var history = new MenuItem();
-                    history.Header = App.Text("DirHistories");
+                    history.Header = "Dir History";
                     history.Icon = this.CreateMenuIcon("Icons.Histories");
                     history.Click += (_, e) =>
                     {
@@ -1312,7 +1312,7 @@ namespace SourceGit.Views
                     };
 
                     var copyPath = new MenuItem();
-                    copyPath.Header = App.Text("CopyPath");
+                    copyPath.Header = "Copy Path";
                     copyPath.Icon = this.CreateMenuIcon("Icons.Copy");
                     copyPath.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
                     copyPath.Click += async (_, e) =>
@@ -1322,7 +1322,7 @@ namespace SourceGit.Views
                     };
 
                     var copyFullPath = new MenuItem();
-                    copyFullPath.Header = App.Text("CopyFullPath");
+                    copyFullPath.Header = "Copy Full Path";
                     copyFullPath.Icon = this.CreateMenuIcon("Icons.Copy");
                     copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
                     copyFullPath.Click += async (_, e) =>
@@ -1345,13 +1345,13 @@ namespace SourceGit.Views
         private void TryAddOpenFileToContextMenu(ContextMenu menu, string fullpath)
         {
             var openWith = new MenuItem();
-            openWith.Header = App.Text("Open");
+            openWith.Header = "Open";
             openWith.Icon = this.CreateMenuIcon("Icons.OpenWith");
             openWith.IsEnabled = File.Exists(fullpath);
             if (openWith.IsEnabled)
             {
                 var defaultEditor = new MenuItem();
-                defaultEditor.Header = App.Text("Open.SystemDefaultEditor");
+                defaultEditor.Header = "Default Editor (System)";
                 defaultEditor.Tag = OperatingSystem.IsMacOS() ? "⌘+O" : "Ctrl+O";
                 defaultEditor.Click += (_, ev) =>
                 {
@@ -1393,7 +1393,7 @@ namespace SourceGit.Views
 
             var target = new Models.CustomActionTargetFile(path, null);
             var custom = new MenuItem();
-            custom.Header = App.Text("FileCM.CustomAction");
+            custom.Header = "Custom Action";
             custom.Icon = this.CreateMenuIcon("Icons.Action");
 
             foreach (var action in actions)

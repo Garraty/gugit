@@ -9,7 +9,7 @@
                     x:Class="SourceGit.Views.SelfUpdate"
                     x:DataType="vm:SelfUpdate"
                     x:Name="ThisControl"
-                    Title="{DynamicResource Text.SelfUpdate.Title}"
+                    Title="Software Update"
                     Icon="/App.ico"
                     SizeToContent="WidthAndHeight"
                     CanResize="False"
@@ -28,7 +28,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.SelfUpdate.Title}"
+                 Text="Software Update"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -45,19 +45,19 @@
             <StackPanel Orientation="Vertical" Margin="16,8">
               <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8">
                 <Path Width="14" Height="14" Data="{StaticResource Icons.Info}" Fill="Green"/>
-                <TextBlock Margin="8,0,0,0" FontWeight="Bold" FontSize="14" Text="{DynamicResource Text.SelfUpdate.Available}"/>
+                <TextBlock Margin="8,0,0,0" FontWeight="Bold" FontSize="14" Text="New version of this software is available: "/>
                 <Border Margin="4,0,0,0" Height="20" CornerRadius="10" Background="{DynamicResource Brush.Accent}" Effect="drop-shadow(0 0 6 #40000000)">
                   <TextBlock Margin="8,0" Text="{Binding TagName}" FontSize="12" Foreground="White"/>
                 </Border>
               </StackPanel>
 
               <TextBlock Margin="0,8,0,0">
-                <Run Text="{DynamicResource Text.SelfUpdate.CurrentVersion}" FontWeight="Bold" Foreground="{DynamicResource Brush.FG2}"/>
+                <Run Text="Current Version: " FontWeight="Bold" Foreground="{DynamicResource Brush.FG2}"/>
                 <Run Text="{Binding CurrentVersionStr, Mode=OneWay}"/>
               </TextBlock>
 
               <TextBlock Margin="0,2,0,0">
-                <Run Text="{DynamicResource Text.SelfUpdate.ReleaseDate}" FontWeight="Bold" Foreground="{DynamicResource Brush.FG2}"/>
+                <Run Text="New Version Release Date: " FontWeight="Bold" Foreground="{DynamicResource Brush.FG2}"/>
                 <Run Text="{Binding ReleaseDateStr, Mode=OneWay}"/>
               </TextBlock>
 
@@ -77,7 +77,7 @@
                         VerticalContentAlignment="Center">
                   <StackPanel Orientation="Horizontal">
                     <Path Width="12" Height="12" Data="{StaticResource Icons.Pull}" Fill="{DynamicResource AccentButtonForeground}"/>
-                    <TextBlock Text="{DynamicResource Text.SelfUpdate.GotoDownload}" Margin="8,0,0,0" Foreground="{DynamicResource AccentButtonForeground}"/>
+                    <TextBlock Text="Download" Margin="8,0,0,0" Foreground="{DynamicResource AccentButtonForeground}"/>
                   </StackPanel>
                 </Button>
 
@@ -89,7 +89,7 @@
                         VerticalContentAlignment="Center">
                   <StackPanel Orientation="Horizontal">
                     <Path Width="12" Height="12" Data="{StaticResource Icons.File.Ignore}"/>
-                    <TextBlock Text="{DynamicResource Text.SelfUpdate.IgnoreThisVersion}" Margin="8,0,0,0"/>
+                    <TextBlock Text="Skip This Version" Margin="8,0,0,0"/>
                   </StackPanel>
                 </Button>
               </StackPanel>
@@ -100,14 +100,14 @@
             <StackPanel Orientation="Vertical" Margin="16,8">
               <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8">
                 <Path Width="14" Height="14" Data="{StaticResource Icons.Info}" Fill="Green"/>
-                <TextBlock Margin="8,0,0,0" Text="{DynamicResource Text.SelfUpdate.UpToDate}"/>
+                <TextBlock Margin="8,0,0,0" Text="There are currently no updates available."/>
               </StackPanel>
 
               <Button Classes="flat primary"
                       Height="30"
                       Margin="4,0"
                       Click="CloseWindow"
-                      Content="{DynamicResource Text.Close}"
+                      Content="CLOSE"
                       HorizontalAlignment="Center"
                       HorizontalContentAlignment="Center"
                       VerticalContentAlignment="Center"/>
@@ -118,7 +118,7 @@
             <StackPanel Orientation="Vertical" Margin="16,8">
               <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                 <Path Width="14" Height="14" Data="{StaticResource Icons.Error}" Fill="Red"/>
-                <TextBlock Margin="8,0,0,0" FontWeight="Bold" FontSize="14" Text="{DynamicResource Text.SelfUpdate.Error}"/>
+                <TextBlock Margin="8,0,0,0" FontWeight="Bold" FontSize="14" Text="Check for updates failed!"/>
               </StackPanel>
 
               <TextBlock Text="{Binding Reason}" MaxWidth="500" TextWrapping="Wrap" Margin="0,8"/>
@@ -127,7 +127,7 @@
                       Height="30"
                       Margin="4,0"
                       Click="CloseWindow"
-                      Content="{DynamicResource Text.Close}"
+                      Content="CLOSE"
                       HorizontalAlignment="Center"
                       HorizontalContentAlignment="Center"
                       VerticalContentAlignment="Center"/>

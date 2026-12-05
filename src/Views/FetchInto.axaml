@@ -14,7 +14,7 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.Fetch.Title}"/>
+                 Text="Fetch Remote Changes"/>
     </StackPanel>
 
     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">

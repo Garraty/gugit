@@ -105,7 +105,7 @@ namespace SourceGit.Views
             if (string.IsNullOrEmpty(selected))
                 return;
 
-            var apply = new MenuItem() { Header = App.Text("AIAssistant.Use") };
+            var apply = new MenuItem() { Header = "Use" };
             apply.Icon = this.CreateMenuIcon("Icons.Check");
             apply.Click += (_, ev) =>
             {
@@ -113,7 +113,7 @@ namespace SourceGit.Views
                 ev.Handled = true;
             };
 
-            var copy = new MenuItem() { Header = App.Text("Copy") };
+            var copy = new MenuItem() { Header = "Copy" };
             copy.Icon = this.CreateMenuIcon("Icons.Copy");
             copy.Click += async (_, ev) =>
             {

@@ -122,7 +122,7 @@ namespace SourceGit.Views
             if (string.IsNullOrEmpty(selected))
                 return;
 
-            var copy = new MenuItem() { Header = App.Text("Copy") };
+            var copy = new MenuItem() { Header = "Copy" };
             copy.Click += async (_, ev) =>
             {
                 await this.CopyTextAsync(selected);

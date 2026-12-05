@@ -17,14 +17,14 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.Rebase}"/>
+                 Text="Rebase Current Branch"/>
     </StackPanel>
 
     <Grid Margin="0,16,0,0" RowDefinitions="32,32,32,32,Auto" ColumnDefinitions="130,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Reset.Target}"/>
+                 Text="Current Branch:"/>
       <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Height="20" VerticalAlignment="Center">
         <Path Margin="0,0,8,0" Width="14" Height="14" Fill="{DynamicResource Brush.FG1}" Data="{StaticResource Icons.Branch}"/>
         <TextBlock Text="{Binding Current.Name}"/>
@@ -33,7 +33,7 @@
       <TextBlock Grid.Row="1" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Rebase.On}"/>
+                 Text="On:"/>
       <ContentControl Grid.Row="1" Grid.Column="1" Content="{Binding On}">
         <ContentControl.DataTemplates>
           <DataTemplate DataType="m:Branch">
@@ -63,12 +63,12 @@
       </ContentControl>
 
       <CheckBox Grid.Row="2" Grid.Column="1"
-                Content="{DynamicResource Text.Rebase.AutoStash}"
+                Content="Stash &amp; reapply local changes"
                 IsChecked="{Binding AutoStash, Mode=TwoWay}"
                 ToolTip.Tip="--autostash"/>
 
       <CheckBox Grid.Row="3" Grid.Column="1"
-                Content="{DynamicResource Text.Rebase.NoVerify}"
+                Content="Bypass the pre-rebase hook"
                 IsChecked="{Binding NoVerify, Mode=TwoWay}"
                 ToolTip.Tip="--no-verify"/>
 
@@ -83,7 +83,7 @@
 
           <TextBlock Margin="8,0,0,0"
                      VerticalAlignment="Center"
-                     Text="{DynamicResource Text.Rebase.Test}"/>
+                     Text="Testing for rebase..."/>
         </StackPanel>
 
         <StackPanel Orientation="Horizontal"
@@ -95,7 +95,7 @@
 
           <TextBlock Margin="8,0,0,0"
                      VerticalAlignment="Center"
-                     Text="{DynamicResource Text.Rebase.Test.OK}"/>
+                     Text="Rebase can be done without conflicts"/>
         </StackPanel>
 
         <StackPanel Orientation="Horizontal"
@@ -107,7 +107,7 @@
 
           <TextBlock Margin="8,0,0,0"
                      VerticalAlignment="Center"
-                     Text="{DynamicResource Text.Rebase.Test.WillCauseConflicts}"/>
+                     Text="Rebase will cause conflicts"/>
         </StackPanel>
 
         <StackPanel Orientation="Horizontal"
@@ -119,7 +119,7 @@
 
           <TextBlock Margin="8,0,0,0"
                      VerticalAlignment="Center"
-                     Text="{DynamicResource Text.Rebase.Test.UnknownError}"/>
+                     Text="Unknown error occurs while testing for rebase"/>
         </StackPanel>
       </Grid>
     </Grid>

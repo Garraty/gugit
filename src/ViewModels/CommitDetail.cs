@@ -229,7 +229,7 @@ namespace SourceGit.ViewModels
                 saveTo);
 
             if (succ)
-                _repo.SendNotification(App.Text("SaveAsPatchSuccess"));
+                _repo.SendNotification("Patch has been saved successfully!");
         }
 
         public async Task ResetToThisRevisionAsync(string path)

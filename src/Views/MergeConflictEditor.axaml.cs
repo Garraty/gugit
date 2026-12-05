@@ -421,7 +421,7 @@ namespace SourceGit.Views
                 return;
 
             var copy = new MenuItem();
-            copy.Header = App.Text("Copy");
+            copy.Header = "Copy";
             copy.Icon = this.CreateMenuIcon("Icons.Copy");
             copy.Click += async (_, ev) =>
             {
@@ -724,7 +724,7 @@ namespace SourceGit.Views
             e.Cancel = true;
 
             var confirm = new Confirm();
-            confirm.SetData(App.Text("MergeConflictEditor.UnsavedChanges"), Models.ConfirmButtonType.YesNo);
+            confirm.SetData("Discard unsaved changes?", Models.ConfirmButtonType.YesNo);
 
             var result = await confirm.ShowDialog<bool>(this);
             if (result)

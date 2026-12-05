@@ -43,7 +43,7 @@
 
     <TextBlock Grid.Row="1"
                Margin="6,12,0,8"
-               Text="{DynamicResource Text.Launcher.Commands}"
+               Text="Commands"
                FontWeight="Bold"
                Foreground="{DynamicResource Brush.FG2}"
                IsVisible="{Binding VisibleCmds, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"/>

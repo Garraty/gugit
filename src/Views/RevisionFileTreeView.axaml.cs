@@ -490,7 +490,7 @@ namespace SourceGit.Views
         {
             var fullPath = Native.OS.GetAbsPath(repo.FullPath, path);
             var explore = new MenuItem();
-            explore.Header = App.Text("RevealFile");
+            explore.Header = "Reveal in File Explorer";
             explore.Icon = this.CreateMenuIcon("Icons.Explore");
             explore.IsEnabled = Directory.Exists(fullPath);
             explore.Click += (_, ev) =>
@@ -500,7 +500,7 @@ namespace SourceGit.Views
             };
 
             var history = new MenuItem();
-            history.Header = App.Text("DirHistories");
+            history.Header = "Dir History";
             history.Icon = this.CreateMenuIcon("Icons.Histories");
             history.Click += (_, ev) =>
             {
@@ -509,7 +509,7 @@ namespace SourceGit.Views
             };
 
             var copyPath = new MenuItem();
-            copyPath.Header = App.Text("CopyPath");
+            copyPath.Header = "Copy Path";
             copyPath.Icon = this.CreateMenuIcon("Icons.Copy");
             copyPath.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
             copyPath.Click += async (_, ev) =>
@@ -519,7 +519,7 @@ namespace SourceGit.Views
             };
 
             var copyFullPath = new MenuItem();
-            copyFullPath.Header = App.Text("CopyFullPath");
+            copyFullPath.Header = "Copy Full Path";
             copyFullPath.Icon = this.CreateMenuIcon("Icons.Copy");
             copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
             copyFullPath.Click += async (_, e) =>
@@ -544,13 +544,13 @@ namespace SourceGit.Views
             var menu = new ContextMenu();
 
             var openWith = new MenuItem();
-            openWith.Header = App.Text("Open");
+            openWith.Header = "Open";
             openWith.Icon = this.CreateMenuIcon("Icons.OpenWith");
             openWith.IsEnabled = file.Type == Models.ObjectType.Blob;
             if (openWith.IsEnabled)
             {
                 var defaultEditor = new MenuItem();
-                defaultEditor.Header = App.Text("Open.SystemDefaultEditor");
+                defaultEditor.Header = "Default Editor (System)";
                 defaultEditor.Tag = OperatingSystem.IsMacOS() ? "⌘+O" : "Ctrl+O";
                 defaultEditor.Click += async (_, ev) =>
                 {
@@ -583,7 +583,7 @@ namespace SourceGit.Views
             }
 
             var saveAs = new MenuItem();
-            saveAs.Header = App.Text("SaveAs");
+            saveAs.Header = "Save As...";
             saveAs.Icon = this.CreateMenuIcon("Icons.Save");
             saveAs.IsEnabled = file.Type == Models.ObjectType.Blob;
             saveAs.Click += async (_, ev) =>
@@ -613,7 +613,7 @@ namespace SourceGit.Views
             };
 
             var explore = new MenuItem();
-            explore.Header = App.Text("RevealFile");
+            explore.Header = "Reveal in File Explorer";
             explore.Icon = this.CreateMenuIcon("Icons.Explore");
             explore.IsEnabled = File.Exists(fullPath) || Directory.Exists(fullPath);
             explore.Click += (_, ev) =>
@@ -628,7 +628,7 @@ namespace SourceGit.Views
             menu.Items.Add(new MenuItem() { Header = "-" });
 
             var history = new MenuItem();
-            history.Header = App.Text("FileHistory");
+            history.Header = "File History";
             history.Icon = this.CreateMenuIcon("Icons.Histories");
             history.Click += (_, ev) =>
             {
@@ -637,7 +637,7 @@ namespace SourceGit.Views
             };
 
             var blame = new MenuItem();
-            blame.Header = App.Text("Blame");
+            blame.Header = "Blame";
             blame.Icon = this.CreateMenuIcon("Icons.Blame");
             blame.IsEnabled = file.Type == Models.ObjectType.Blob;
             blame.Click += (_, ev) =>
@@ -653,7 +653,7 @@ namespace SourceGit.Views
             if (!repo.IsBare)
             {
                 var resetToThisRevision = new MenuItem();
-                resetToThisRevision.Header = App.Text("ChangeCM.CheckoutThisRevision");
+                resetToThisRevision.Header = "Reset to This Revision";
                 resetToThisRevision.Icon = this.CreateMenuIcon("Icons.File.Checkout");
                 resetToThisRevision.Click += async (_, ev) =>
                 {
@@ -667,11 +667,11 @@ namespace SourceGit.Views
                 if (repo.Remotes.Count > 0 && File.Exists(fullPath) && repo.IsLFSEnabled())
                 {
                     var lfs = new MenuItem();
-                    lfs.Header = App.Text("GitLFS");
+                    lfs.Header = "Git LFS";
                     lfs.Icon = this.CreateMenuIcon("Icons.LFS");
 
                     var lfsLock = new MenuItem();
-                    lfsLock.Header = App.Text("GitLFS.Locks.Lock");
+                    lfsLock.Header = "Lock";
                     lfsLock.Icon = this.CreateMenuIcon("Icons.Lock");
                     if (repo.Remotes.Count == 1)
                     {
@@ -699,7 +699,7 @@ namespace SourceGit.Views
                     lfs.Items.Add(lfsLock);
 
                     var lfsUnlock = new MenuItem();
-                    lfsUnlock.Header = App.Text("GitLFS.Locks.Unlock");
+                    lfsUnlock.Header = "Unlock";
                     lfsUnlock.Icon = this.CreateMenuIcon("Icons.Unlock");
                     if (repo.Remotes.Count == 1)
                     {
@@ -736,7 +736,7 @@ namespace SourceGit.Views
             {
                 var target = new Models.CustomActionTargetFile(file.Path, vm.Commit);
                 var custom = new MenuItem();
-                custom.Header = App.Text("FileCM.CustomAction");
+                custom.Header = "Custom Action";
                 custom.Icon = this.CreateMenuIcon("Icons.Action");
 
                 foreach (var action in actions)
@@ -759,7 +759,7 @@ namespace SourceGit.Views
             }
 
             var copyPath = new MenuItem();
-            copyPath.Header = App.Text("CopyPath");
+            copyPath.Header = "Copy Path";
             copyPath.Icon = this.CreateMenuIcon("Icons.Copy");
             copyPath.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
             copyPath.Click += async (_, ev) =>
@@ -769,7 +769,7 @@ namespace SourceGit.Views
             };
 
             var copyFullPath = new MenuItem();
-            copyFullPath.Header = App.Text("CopyFullPath");
+            copyFullPath.Header = "Copy Full Path";
             copyFullPath.Icon = this.CreateMenuIcon("Icons.Copy");
             copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
             copyFullPath.Click += async (_, e) =>

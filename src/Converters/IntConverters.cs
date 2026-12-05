@@ -18,7 +18,7 @@ namespace SourceGit.Converters
             new(v => new Thickness(v * 16, 0, 0, 0));
 
         public static readonly FuncValueConverter<int, string> ToUnsolvedDesc =
-            new(v => v == 0 ? App.Text("MergeConflictEditor.AllResolved") : App.Text("MergeConflictEditor.ConflictsRemaining", v));
+            new(v => v == 0 ? "All conflicts resolved" : string.Format("{0} conflict(s) remaining", v));
 
         public static readonly FuncValueConverter<int, string> ToBadgeWithLimit =
             new(v => v > 999 ? "999+" : v.ToString());

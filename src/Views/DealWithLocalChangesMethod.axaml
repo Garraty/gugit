@@ -29,21 +29,21 @@
   </UserControl.Styles>
   
   <StackPanel Orientation="Vertical" Margin="0,4,0,2">
-    <RadioButton Content="{DynamicResource Text.DealWithLocalChanges.DoNothing}"
+    <RadioButton Content="Do Nothing"
                  Focusable="False"
                  x:Name="RadioDoNothing"
                  Height="24"
                  IsChecked="True"
                  Click="OnRadioButtonClicked"
                  Tag="{Binding Source={x:Static m:DealWithLocalChanges.DoNothing}}"/>
-    <RadioButton Content="{DynamicResource Text.DealWithLocalChanges.StashAndReapply}"
+    <RadioButton Content="Stash &amp; Reapply"
                  Focusable="False"
                  x:Name="RadioStashAndReapply"
                  Height="24"
                  IsChecked="False"
                  Click="OnRadioButtonClicked"
                  Tag="{Binding Source={x:Static m:DealWithLocalChanges.StashAndReapply}}"/>
-    <RadioButton Content="{DynamicResource Text.DealWithLocalChanges.Discard}"
+    <RadioButton Content="Discard"
                  Focusable="False"
                  x:Name="RadioDiscard"
                  Height="24"

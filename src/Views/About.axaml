@@ -7,7 +7,7 @@
                     x:Class="SourceGit.Views.About"
                     x:Name="ThisControl"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.About}"
+                    Title="About"
                     SizeToContent="WidthAndHeight"
                     CanResize="False"
                     WindowStartupLocation="CenterOwner">
@@ -25,7 +25,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.About}"
+                 Text="About"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -51,17 +51,17 @@
                   Effect="drop-shadow(0 0 6 #40000000)"
                   Cursor="Hand"
                   PointerPressed="OnVisitReleaseNotes"
-                  ToolTip.Tip="{DynamicResource Text.About.ReleaseNotes}">
+                  ToolTip.Tip="Release Notes">
             <TextBlock x:Name="TxtVersion" Margin="8,0" FontSize="12" Foreground="White"/>
           </Border>
         </StackPanel>
 
         <Border Margin="0,4,0,0">
-          <TextBlock Text="{DynamicResource Text.About.SubTitle}" FontSize="16" TextWrapping="Wrap"/>
+          <TextBlock Text="Opensource &amp; Free Git GUI Client" FontSize="16" TextWrapping="Wrap"/>
         </Border>
 
         <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-          <Button Width="18" Height="18" Classes="icon_button" Click="OnVisitReleases" ToolTip.Tip="{DynamicResource Text.SelfUpdate.GotoDownload}">
+          <Button Width="18" Height="18" Classes="icon_button" Click="OnVisitReleases" ToolTip.Tip="Download">
             <Path Width="16" Height="16" Data="{StaticResource Icons.Pull}"/>
           </Button>
 

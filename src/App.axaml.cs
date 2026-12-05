@@ -91,7 +91,9 @@ namespace SourceGit
             if (GetConfirmationOwner() is { } owner)
             {
                 var confirm = new Views.ConfirmEmptyCommit();
-                confirm.TxtMessage.Text = Text(hasLocalChanges ? "ConfirmEmptyCommit.WithLocalChanges" : "ConfirmEmptyCommit.NoLocalChanges");
+                confirm.TxtMessage.Text = hasLocalChanges
+                    ? "Empty commit detected! Do you want to continue (--allow-empty) or auto-stage then commit?"
+                    : "Empty commit detected! Do you want to continue (--allow-empty)?";
                 confirm.BtnStageAllAndCommit.IsVisible = hasLocalChanges;
                 confirm.BtnStageSelectedAndCommit.IsVisible = hasSelectedUnstaged;
                 return await confirm.ShowDialog<Models.ConfirmEmptyCommitResult>(owner);
@@ -112,23 +114,6 @@ namespace SourceGit
             }
 
             return owner;
-        }
-
-        public static void SetLocale(string localeKey)
-        {
-            var locale = Models.Locale.Supported.Find(x => x.Key.Equals(localeKey, StringComparison.OrdinalIgnoreCase));
-            var finalLocaleKey = locale?.Key ?? "en_US";
-
-            if (Current is not App app ||
-                app.Resources[finalLocaleKey] is not ResourceDictionary targetLocale ||
-                targetLocale == app._activeLocale)
-                return;
-
-            if (app._activeLocale != null)
-                app.Resources.MergedDictionaries.Remove(app._activeLocale);
-
-            app.Resources.MergedDictionaries.Add(targetLocale);
-            app._activeLocale = targetLocale;
         }
 
         public static void SetTheme(string theme, string themeOverridesFile)
@@ -224,18 +209,6 @@ namespace SourceGit
             }
         }
 
-        public static string Text(string key, params object[] args)
-        {
-            var fmt = Current?.FindResource($"Text.{key}") as string;
-            if (string.IsNullOrWhiteSpace(fmt))
-                return $"Text.{key}";
-
-            if (args == null || args.Length == 0)
-                return fmt;
-
-            return string.Format(fmt, args);
-        }
-
         public static ViewModels.Launcher GetLauncher()
         {
             return Current is App app ? app._launcher : null;
@@ -256,7 +229,6 @@ namespace SourceGit
             AvaloniaXamlLoader.Load(this);
 
             var pref = ViewModels.Preferences.Instance;
-            SetLocale(pref.Locale);
             SetTheme(pref.Theme, pref.ThemeOverrides);
             SetFonts(pref.DefaultFontFamily, pref.MonospaceFontFamily);
         }
@@ -613,7 +585,6 @@ namespace SourceGit
 
         private Models.IpcChannel _ipcChannel = null;
         private ViewModels.Launcher _launcher = null;
-        private ResourceDictionary _activeLocale = null;
         private ResourceDictionary _themeOverrides = null;
         private ResourceDictionary _fontsOverrides = null;
     }

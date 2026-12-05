@@ -31,7 +31,7 @@
                   CornerRadius="4"
                   Margin="4,0,0,0" Padding="4,0">
             <StackPanel Orientation="Horizontal">
-              <TextBlock Text="{DynamicResource Text.Compare}" Foreground="Black" FontWeight="Bold"/>
+              <TextBlock Text="Compare" Foreground="Black" FontWeight="Bold"/>
 
               <ContentControl Content="{Binding BasedOn}" Margin="4,0,0,0" MaxWidth="100">
                 <ContentControl.DataTemplates>
@@ -67,7 +67,7 @@
 
     <TextBlock Grid.Row="1"
                Margin="6,12,0,0"
-               Text="{DynamicResource Text.CommandPalette.BranchesAndTags}"
+               Text="Branches &amp; Tags"
                FontWeight="Bold"
                Foreground="{DynamicResource Brush.FG2}"/>
 

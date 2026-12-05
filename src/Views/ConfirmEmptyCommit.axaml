@@ -7,7 +7,7 @@
                     x:Class="SourceGit.Views.ConfirmEmptyCommit"
                     x:Name="ThisControl"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.Warn}"
+                    Title="Warning"
                     SizeToContent="WidthAndHeight"
                     CanResize="False"
                     ShowInTaskbar="False"
@@ -26,7 +26,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.Warn}"
+                 Text="Warning"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -47,7 +47,7 @@
               Height="30"
               Margin="4,0"
               Click="StageSelectedThenCommit"
-              Content="{DynamicResource Text.ConfirmEmptyCommit.StageSelectedThenCommit}"
+              Content="STAGE SELECTED &amp; COMMIT"
               HorizontalContentAlignment="Center"
               VerticalContentAlignment="Center"/>
 
@@ -56,7 +56,7 @@
               Height="30"
               Margin="4,0"
               Click="StageAllThenCommit"
-              Content="{DynamicResource Text.ConfirmEmptyCommit.StageAllThenCommit}"
+              Content="STAGE ALL &amp; COMMIT"
               HorizontalContentAlignment="Center"
               VerticalContentAlignment="Center"/>
 
@@ -64,7 +64,7 @@
               Height="30"
               Margin="4,0"
               Click="Continue"
-              Content="{DynamicResource Text.ConfirmEmptyCommit.Continue}"
+              Content="CONTINUE"
               HorizontalContentAlignment="Center"
               VerticalContentAlignment="Center"/>
 
@@ -73,7 +73,7 @@
               Margin="4,0"
               Click="CloseWindow"
               IsCancel="True"
-              Content="{DynamicResource Text.Cancel}"
+              Content="CANCEL"
               HorizontalContentAlignment="Center"
               VerticalContentAlignment="Center"/>
     </StackPanel>

@@ -21,7 +21,7 @@ namespace SourceGit.Views
             if (DataContext is ViewModels.RevisionCompare { ChangeSelection: { Count: > 0 } selection } vm)
             {
                 var patch = new MenuItem();
-                patch.Header = App.Text("FileCM.SaveAsPatch");
+                patch.Header = "Save as Patch...";
                 patch.Icon = this.CreateMenuIcon("Icons.Save");
                 patch.Click += async (_, e) =>
                 {
@@ -30,7 +30,7 @@ namespace SourceGit.Views
                         return;
 
                     var options = new FilePickerSaveOptions();
-                    options.Title = App.Text("FileCM.SaveAsPatch");
+                    options.Title = "Save as Patch...";
                     options.DefaultExtension = ".patch";
                     options.FileTypeChoices = [new FilePickerFileType("Patch File") { Patterns = ["*.patch"] }];
 
@@ -64,7 +64,7 @@ namespace SourceGit.Views
                     if (!selection.HasFolder)
                     {
                         var openWithMerger = new MenuItem();
-                        openWithMerger.Header = App.Text("OpenInExternalMergeTool");
+                        openWithMerger.Header = "Open in External Merge Tool";
                         openWithMerger.Icon = this.CreateMenuIcon("Icons.OpenWith");
                         openWithMerger.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+D" : "Ctrl+Shift+D";
                         openWithMerger.Click += (_, ev) =>
@@ -78,7 +78,7 @@ namespace SourceGit.Views
                     if (!selection.HasFolder || selectedSingleFolder)
                     {
                         var explore = new MenuItem();
-                        explore.Header = App.Text("RevealFile");
+                        explore.Header = "Reveal in File Explorer";
                         explore.Icon = this.CreateMenuIcon("Icons.Explore");
                         explore.IsEnabled = selectedSingleFolder ? Directory.Exists(fullPathOfFolder) : File.Exists(changeFullPath);
                         explore.Click += (_, ev) =>
@@ -93,7 +93,7 @@ namespace SourceGit.Views
                         menu.Items.Add(new MenuItem() { Header = "-" });
 
                     var resetToLeft = new MenuItem();
-                    resetToLeft.Header = App.Text("ChangeCM.ResetFileTo", vm.LeftSideDesc);
+                    resetToLeft.Header = string.Format("Reset File(s) to ${0}$", vm.LeftSideDesc);
                     resetToLeft.Icon = this.CreateMenuIcon("Icons.File.Checkout");
                     resetToLeft.IsEnabled = vm.CanResetToLeft;
                     resetToLeft.Click += async (_, ev) =>
@@ -103,7 +103,7 @@ namespace SourceGit.Views
                     };
 
                     var resetToRight = new MenuItem();
-                    resetToRight.Header = App.Text("ChangeCM.ResetFileTo", vm.RightSideDesc);
+                    resetToRight.Header = string.Format("Reset File(s) to ${0}$", vm.RightSideDesc);
                     resetToRight.Icon = this.CreateMenuIcon("Icons.File.Checkout");
                     resetToRight.IsEnabled = vm.CanResetToRight;
                     resetToRight.Click += async (_, ev) =>
@@ -113,7 +113,7 @@ namespace SourceGit.Views
                     };
 
                     var copyPath = new MenuItem();
-                    copyPath.Header = App.Text("CopyPath");
+                    copyPath.Header = "Copy Path";
                     copyPath.Icon = this.CreateMenuIcon("Icons.Copy");
                     copyPath.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
                     copyPath.Click += async (_, ev) =>
@@ -123,7 +123,7 @@ namespace SourceGit.Views
                     };
 
                     var copyFullPath = new MenuItem();
-                    copyFullPath.Header = App.Text("CopyFullPath");
+                    copyFullPath.Header = "Copy Full Path";
                     copyFullPath.Icon = this.CreateMenuIcon("Icons.Copy");
                     copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
                     copyFullPath.Click += async (_, ev) =>
@@ -145,7 +145,7 @@ namespace SourceGit.Views
                     if (selectedSingleFolder)
                     {
                         var explore = new MenuItem();
-                        explore.Header = App.Text("RevealFile");
+                        explore.Header = "Reveal in File Explorer";
                         explore.Icon = this.CreateMenuIcon("Icons.Explore");
                         explore.IsEnabled = Directory.Exists(fullPathOfFolder);
                         explore.Click += (_, ev) =>
@@ -159,7 +159,7 @@ namespace SourceGit.Views
                     }
 
                     var resetToLeft = new MenuItem();
-                    resetToLeft.Header = App.Text("ChangeCM.ResetFileTo", vm.LeftSideDesc);
+                    resetToLeft.Header = string.Format("Reset File(s) to ${0}$", vm.LeftSideDesc);
                     resetToLeft.Icon = this.CreateMenuIcon("Icons.File.Checkout");
                     resetToLeft.IsEnabled = vm.CanResetToLeft;
                     resetToLeft.Click += async (_, ev) =>
@@ -169,7 +169,7 @@ namespace SourceGit.Views
                     };
 
                     var resetToRight = new MenuItem();
-                    resetToRight.Header = App.Text("ChangeCM.ResetFileTo", vm.RightSideDesc);
+                    resetToRight.Header = string.Format("Reset File(s) to ${0}$", vm.RightSideDesc);
                     resetToRight.Icon = this.CreateMenuIcon("Icons.File.Checkout");
                     resetToRight.IsEnabled = vm.CanResetToRight;
                     resetToRight.Click += async (_, ev) =>
@@ -179,7 +179,7 @@ namespace SourceGit.Views
                     };
 
                     var copyPath = new MenuItem();
-                    copyPath.Header = App.Text("CopyPath");
+                    copyPath.Header = "Copy Path";
                     copyPath.Icon = this.CreateMenuIcon("Icons.Copy");
                     copyPath.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
                     copyPath.Click += async (_, ev) =>
@@ -201,7 +201,7 @@ namespace SourceGit.Views
                     };
 
                     var copyFullPath = new MenuItem();
-                    copyFullPath.Header = App.Text("CopyFullPath");
+                    copyFullPath.Header = "Copy Full Path";
                     copyFullPath.Icon = this.CreateMenuIcon("Icons.Copy");
                     copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
                     copyFullPath.Click += async (_, ev) =>
@@ -255,7 +255,7 @@ namespace SourceGit.Views
                 return;
 
             var options = new FilePickerSaveOptions();
-            options.Title = App.Text("FileCM.SaveAsPatch");
+            options.Title = "Save as Patch...";
             options.DefaultExtension = ".patch";
             options.FileTypeChoices = [new FilePickerFileType("Patch File") { Patterns = ["*.patch"] }];
 

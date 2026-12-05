@@ -136,7 +136,7 @@ namespace SourceGit.Views
                         else if (point.Properties.IsRightButtonPressed)
                         {
                             var open = new MenuItem();
-                            open.Header = App.Text("SHALinkCM.NavigateTo");
+                            open.Header = "Go to";
                             open.Icon = this.CreateMenuIcon("Icons.Commit");
                             open.Click += (_, ev) =>
                             {
@@ -145,7 +145,7 @@ namespace SourceGit.Views
                             };
 
                             var copy = new MenuItem();
-                            copy.Header = App.Text("SHALinkCM.CopySHA");
+                            copy.Header = "Copy SHA";
                             copy.Icon = this.CreateMenuIcon("Icons.Copy");
                             copy.Click += async (_, ev) =>
                             {
@@ -169,7 +169,7 @@ namespace SourceGit.Views
                     else if (point.Properties.IsRightButtonPressed)
                     {
                         var open = new MenuItem();
-                        open.Header = App.Text("IssueLinkCM.OpenInBrowser");
+                        open.Header = "Open in Browser";
                         open.Icon = this.CreateMenuIcon("Icons.OpenWith");
                         open.Click += (_, ev) =>
                         {
@@ -178,7 +178,7 @@ namespace SourceGit.Views
                         };
 
                         var copy = new MenuItem();
-                        copy.Header = App.Text("IssueLinkCM.CopyLink");
+                        copy.Header = "Copy Link";
                         copy.Icon = this.CreateMenuIcon("Icons.Copy");
                         copy.Click += async (_, ev) =>
                         {

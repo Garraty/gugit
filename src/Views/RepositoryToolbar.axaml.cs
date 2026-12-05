@@ -35,7 +35,7 @@ namespace SourceGit.Views
                 RenderOptions.SetTextRenderingMode(menu, TextRenderingMode.SubpixelAntialias);
 
                 var explore = new MenuItem();
-                explore.Header = App.Text("Repository.Explore");
+                explore.Header = "Open in File Browser";
                 explore.Icon = this.CreateMenuIcon("Icons.Explore");
                 explore.Tag = isMacOS ? "⌘+E" : "Ctrl+E";
                 explore.Click += (_, e) =>
@@ -45,7 +45,7 @@ namespace SourceGit.Views
                 };
 
                 var terminal = new MenuItem();
-                terminal.Header = App.Text("Repository.Terminal");
+                terminal.Header = "Open in Terminal";
                 terminal.Icon = this.CreateMenuIcon("Icons.Terminal");
                 terminal.Tag = isMacOS ? "Λ+`" : "Ctrl+`";
                 terminal.Click += (_, e) =>
@@ -67,7 +67,7 @@ namespace SourceGit.Views
                         var dupTool = tool;
 
                         var item = new MenuItem();
-                        item.Header = App.Text("Repository.OpenIn", dupTool.Name);
+                        item.Header = string.Format("Open in {0}", dupTool.Name);
                         item.Icon = new Image { Width = 16, Height = 16, Source = dupTool.IconImage };
 
                         var options = dupTool.MakeLaunchOptions(fullpath);
@@ -105,7 +105,7 @@ namespace SourceGit.Views
                             if (dupTool.SupportOpenFolder)
                             {
                                 var open = new MenuItem();
-                                open.Header = App.Text("Repository.OpenAsFolder");
+                                open.Header = "Open as Folder";
                                 open.Click += (_, e) =>
                                 {
                                     dupTool.Launch(fullpath.Quoted());
@@ -136,7 +136,7 @@ namespace SourceGit.Views
                         var dupUrl = addr;
 
                         var item = new MenuItem();
-                        item.Header = App.Text("Repository.Visit", name);
+                        item.Header = string.Format("Visit '{0}' in Browser", name);
                         item.Icon = this.CreateMenuIcon("Icons.Remotes");
                         item.Click += (_, e) =>
                         {
@@ -244,7 +244,7 @@ namespace SourceGit.Views
                 if (repo.IsGitFlowEnabled())
                 {
                     var startFeature = new MenuItem();
-                    startFeature.Header = App.Text("GitFlow.StartFeature");
+                    startFeature.Header = "Start Feature...";
                     startFeature.Click += (_, e) =>
                     {
                         if (repo.CanCreatePopup())
@@ -253,7 +253,7 @@ namespace SourceGit.Views
                     };
 
                     var startRelease = new MenuItem();
-                    startRelease.Header = App.Text("GitFlow.StartRelease");
+                    startRelease.Header = "Start Release...";
                     startRelease.Click += (_, e) =>
                     {
                         if (repo.CanCreatePopup())
@@ -262,7 +262,7 @@ namespace SourceGit.Views
                     };
 
                     var startHotfix = new MenuItem();
-                    startHotfix.Header = App.Text("GitFlow.StartHotfix");
+                    startHotfix.Header = "Start Hotfix...";
                     startHotfix.Click += (_, e) =>
                     {
                         if (repo.CanCreatePopup())
@@ -278,7 +278,7 @@ namespace SourceGit.Views
                     if (type != Models.GitFlowBranchType.None)
                     {
                         var finish = new MenuItem();
-                        finish.Header = App.Text("GitFlow.Finish", repo.CurrentBranch.Name);
+                        finish.Header = string.Format("Finish ${0}$", repo.CurrentBranch.Name);
                         finish.Icon = this.CreateMenuIcon("Icons.GitFlow.Finish");
                         finish.Click += (_, e) =>
                         {
@@ -293,7 +293,7 @@ namespace SourceGit.Views
                 else
                 {
                     var init = new MenuItem();
-                    init.Header = App.Text("GitFlow.Init");
+                    init.Header = "Initialize Git-Flow";
                     init.Icon = this.CreateMenuIcon("Icons.Init");
                     init.Click += (_, e) =>
                     {
@@ -323,7 +323,7 @@ namespace SourceGit.Views
                 if (repo.IsLFSEnabled())
                 {
                     var addPattern = new MenuItem();
-                    addPattern.Header = App.Text("GitLFS.AddTrackPattern");
+                    addPattern.Header = "Add Track Pattern...";
                     addPattern.Icon = this.CreateMenuIcon("Icons.File.Add");
                     addPattern.Click += (_, e) =>
                     {
@@ -336,7 +336,7 @@ namespace SourceGit.Views
                     menu.Items.Add(new MenuItem() { Header = "-" });
 
                     var fetch = new MenuItem();
-                    fetch.Header = App.Text("GitLFS.Fetch");
+                    fetch.Header = "Fetch";
                     fetch.Icon = this.CreateMenuIcon("Icons.Fetch");
                     fetch.IsEnabled = repo.Remotes.Count > 0;
                     fetch.Click += async (_, e) =>
@@ -354,7 +354,7 @@ namespace SourceGit.Views
                     menu.Items.Add(fetch);
 
                     var pull = new MenuItem();
-                    pull.Header = App.Text("GitLFS.Pull");
+                    pull.Header = "Pull";
                     pull.Icon = this.CreateMenuIcon("Icons.Pull");
                     pull.IsEnabled = repo.Remotes.Count > 0;
                     pull.Click += async (_, e) =>
@@ -372,7 +372,7 @@ namespace SourceGit.Views
                     menu.Items.Add(pull);
 
                     var push = new MenuItem();
-                    push.Header = App.Text("GitLFS.Push");
+                    push.Header = "Push";
                     push.Icon = this.CreateMenuIcon("Icons.Push");
                     push.IsEnabled = repo.Remotes.Count > 0;
                     push.Click += async (_, e) =>
@@ -390,7 +390,7 @@ namespace SourceGit.Views
                     menu.Items.Add(push);
 
                     var prune = new MenuItem();
-                    prune.Header = App.Text("GitLFS.Prune");
+                    prune.Header = "Prune";
                     prune.Icon = this.CreateMenuIcon("Icons.Clean");
                     prune.Click += async (_, e) =>
                     {
@@ -403,7 +403,7 @@ namespace SourceGit.Views
                     menu.Items.Add(prune);
 
                     var locks = new MenuItem();
-                    locks.Header = App.Text("GitLFS.Locks");
+                    locks.Header = "Show Locks";
                     locks.Icon = this.CreateMenuIcon("Icons.Lock");
                     locks.IsEnabled = repo.Remotes.Count > 0;
                     if (repo.Remotes.Count == 1)
@@ -436,7 +436,7 @@ namespace SourceGit.Views
                 else
                 {
                     var install = new MenuItem();
-                    install.Header = App.Text("GitLFS.Install");
+                    install.Header = "Install Git LFS hooks";
                     install.Icon = this.CreateMenuIcon("Icons.Init");
                     install.Click += async (_, e) =>
                     {
@@ -495,7 +495,7 @@ namespace SourceGit.Views
                 }
                 else
                 {
-                    menu.Items.Add(new MenuItem() { Header = App.Text("Repository.CustomActions.Empty") });
+                    menu.Items.Add(new MenuItem() { Header = "No Custom Actions" });
                 }
 
                 menu.Open(control);

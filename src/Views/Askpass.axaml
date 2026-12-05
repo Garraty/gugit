@@ -7,7 +7,7 @@
                     x:Class="SourceGit.Views.Askpass"
                     x:Name="ThisControl"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.Askpass}"
+                    Title="SourceGit Askpass"
                     SizeToContent="WidthAndHeight"
                     CanResize="False"
                     WindowStartupLocation="CenterScreen">
@@ -25,7 +25,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.Askpass}"
+                 Text="SourceGit Askpass"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -36,7 +36,7 @@
 
     <StackPanel Grid.Row="1" Margin="0,16" Orientation="Vertical">
       <Border Margin="16,0">
-        <TextBlock x:Name="TxtDescription" Text="{DynamicResource Text.Askpass.Passphrase}" TextWrapping="Wrap"/>
+        <TextBlock x:Name="TxtDescription" Text="Enter passphrase:" TextWrapping="Wrap"/>
       </Border>
 
       <TextBox x:Name="TxtPassphrase"
@@ -58,13 +58,13 @@
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
         <Button Classes="flat primary"
                 Width="80"
-                Content="{DynamicResource Text.Sure}"
+                Content="OK"
                 Click="EnterPassword"
                 HotKey="Enter"/>
         <Button Classes="flat"
                 Width="80"
                 Margin="16,0,0,0"
-                Content="{DynamicResource Text.Cancel}"
+                Content="CANCEL"
                 Click="CloseWindow"/>
       </StackPanel>
     </StackPanel>

@@ -44,47 +44,47 @@
       <Button Grid.Column="0" Classes="icon_button" VerticalAlignment="Bottom" Margin="6,0,0,3" IsVisible="{OnPlatform True, macOS=False}">
         <Button.Flyout>
           <MenuFlyout Placement="BottomEdgeAlignedLeft" VerticalOffset="-6">
-            <MenuItem Header="{DynamicResource Text.Preferences}" Command="{x:Static s:App.OpenPreferencesCommand}" InputGesture="Ctrl+,">
+            <MenuItem Header="Preferences" Command="{x:Static s:App.OpenPreferencesCommand}" InputGesture="Ctrl+,">
               <MenuItem.Icon>
                 <Path Width="14" Height="14" Data="{StaticResource Icons.Settings}"/>
               </MenuItem.Icon>
             </MenuItem>
-            <MenuItem Header="{DynamicResource Text.Hotkeys}" Command="{x:Static s:App.OpenHotkeysCommand}" InputGesture="F1">
+            <MenuItem Header="Keyboard Shortcuts Reference" Command="{x:Static s:App.OpenHotkeysCommand}" InputGesture="F1">
               <MenuItem.Icon>
                 <Path Width="14" Height="14" Data="{StaticResource Icons.Hotkeys}"/>
               </MenuItem.Icon>
             </MenuItem>
-            <MenuItem Header="{DynamicResource Text.SSHKeyHelper}" Command="{x:Static s:App.OpenSSHKeyHelperCommand}">
+            <MenuItem Header="Open SSH Key Helper" Command="{x:Static s:App.OpenSSHKeyHelperCommand}">
               <MenuItem.Icon>
                 <Path Width="14" Height="14" Data="{StaticResource Icons.Tool}"/>
               </MenuItem.Icon>
             </MenuItem>
-            <MenuItem Header="{DynamicResource Text.OpenAppDataDir}" Command="{x:Static s:App.OpenAppDataDirCommand}" IsVisible="{OnPlatform True, Linux=False}">
+            <MenuItem Header="Open Data Storage Directory" Command="{x:Static s:App.OpenAppDataDirCommand}" IsVisible="{OnPlatform True, Linux=False}">
               <MenuItem.Icon>
                 <Path Width="14" Height="14" Data="{StaticResource Icons.Explore}"/>
               </MenuItem.Icon>
             </MenuItem>
-            <MenuItem Header="{DynamicResource Text.OpenAppDataDir}" IsVisible="{OnPlatform False, Linux=True}">
+            <MenuItem Header="Open Data Storage Directory" IsVisible="{OnPlatform False, Linux=True}">
               <MenuItem.Icon>
                 <Path Width="14" Height="14" Data="{StaticResource Icons.Explore}"/>
               </MenuItem.Icon>
 
-              <MenuItem Header="{DynamicResource Text.OpenAppDataDir.Config}" Command="{x:Static s:App.OpenAppConfigDirCommand}"/>
-              <MenuItem Header="{DynamicResource Text.OpenAppDataDir.Cache}" Command="{x:Static s:App.OpenAppDataDirCommand}"/>
+              <MenuItem Header="Config" Command="{x:Static s:App.OpenAppConfigDirCommand}"/>
+              <MenuItem Header="Cache" Command="{x:Static s:App.OpenAppDataDirCommand}"/>
             </MenuItem>
             <MenuItem Header="-"/>
-            <MenuItem Header="{DynamicResource Text.SelfUpdate}" Command="{x:Static s:App.CheckForUpdateCommand}" IsVisible="{x:Static s:App.IsCheckForUpdateCommandVisible}">
+            <MenuItem Header="Check for Updates..." Command="{x:Static s:App.CheckForUpdateCommand}" IsVisible="{x:Static s:App.IsCheckForUpdateCommandVisible}">
               <MenuItem.Icon>
                 <Path Width="14" Height="14" Data="{StaticResource Icons.SoftwareUpdate}"/>
               </MenuItem.Icon>
             </MenuItem>
             <MenuItem Header="-" IsVisible="{x:Static s:App.IsCheckForUpdateCommandVisible}"/>
-            <MenuItem Header="{DynamicResource Text.About}" Command="{x:Static s:App.OpenAboutCommand}">
+            <MenuItem Header="About" Command="{x:Static s:App.OpenAboutCommand}">
               <MenuItem.Icon>
                 <Path Width="14" Height="14" Data="{StaticResource Icons.Info}"/>
               </MenuItem.Icon>
             </MenuItem>
-            <MenuItem Header="{DynamicResource Text.Quit}" Command="{x:Static s:App.QuitCommand}" InputGesture="Ctrl+Q">
+            <MenuItem Header="Quit" Command="{x:Static s:App.QuitCommand}" InputGesture="Ctrl+Q">
               <MenuItem.Icon>
                 <Path Width="14" Height="14" Data="{StaticResource Icons.Quit}"/>
               </MenuItem.Icon>
@@ -98,7 +98,7 @@
       <Button Grid.Column="1" Classes="icon_button" VerticalAlignment="Bottom" Margin="0,0,0,1" Click="OnOpenWorkspaceMenu" HotKey="{OnPlatform Ctrl+Alt+P, macOS=⌘+Alt+P}">
         <ToolTip.Tip>
           <StackPanel Orientation="Horizontal">
-            <TextBlock Text="{DynamicResource Text.Workspace}" FontWeight="Bold" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
+            <TextBlock Text="WORKSPACE: " FontWeight="Bold" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
             <TextBlock Text="{Binding ActiveWorkspace.Name}"/>
             <TextBlock Margin="16,0,0,0"
                        Text="{OnPlatform Ctrl+Alt+P, macOS=⌘+Alt+P}"
@@ -116,7 +116,7 @@
       <Button Grid.Column="2" Classes="icon_button" VerticalAlignment="Bottom" Margin="0,0,0,1" Click="OnOpenPagesCommandPalette" HotKey="{OnPlatform Ctrl+P, macOS=⌘+P}">
         <ToolTip.Tip>
           <StackPanel Orientation="Horizontal">
-            <TextBlock Text="{DynamicResource Text.Launcher.Pages}"
+            <TextBlock Text="Tabs"
                        VerticalAlignment="Center"/>
             <TextBlock Margin="8,0,0,0"
                        Text="{OnPlatform Ctrl+P, macOS=⌘+P}"
@@ -139,7 +139,7 @@
               VerticalAlignment="Top"
               IsVisible="{Binding NewVersion, Converter={x:Static ObjectConverters.IsNotNull}}"
               Click="OnShowNewVersion"
-              ToolTip.Tip="{DynamicResource Text.Launcher.NewVersion}">
+              ToolTip.Tip="New Version Available">
         <Path Width="15" Height="15" Margin="0,4,0,0" Data="{StaticResource Icons.SoftwareUpdate}" Fill="{DynamicResource Brush.Accent}"/>
       </Button>
 

@@ -17,14 +17,14 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.OpenLocalRepository}"/>
+                 Text="Open Local Repository"/>
     </StackPanel>
 
     <Grid Margin="8,16,0,0" RowDefinitions="32,32,32" ColumnDefinitions="Auto,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.OpenLocalRepository.Path}"/>
+                 Text="Folder:"/>
       <TextBox Grid.Row="0" Grid.Column="1"
                Height="28"
                CornerRadius="3"
@@ -39,7 +39,7 @@
       <TextBlock Grid.Row="1" Grid.Column="0"
                  HorizontalAlignment="Right"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.OpenLocalRepository.Group}"/>
+                 Text="Group:"/>
       <ComboBox Grid.Row="1" Grid.Column="1"
                 Height="28" Padding="8,0"
                 VerticalAlignment="Center" HorizontalAlignment="Stretch"
@@ -62,7 +62,7 @@
       <TextBlock Grid.Row="2" Grid.Column="0"
                  HorizontalAlignment="Right"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.OpenLocalRepository.Bookmark}"/>
+                 Text="Bookmark:"/>
       <v:BookmarkSelector Grid.Row="2" Grid.Column="1"
                           HorizontalAlignment="Left" VerticalAlignment="Center"
                           Bookmark="{Binding Bookmark, Mode=TwoWay}"/>

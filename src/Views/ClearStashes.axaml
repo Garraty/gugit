@@ -14,11 +14,11 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.ClearStashes}"/>
+                 Text="Clear Stashes"/>
     </StackPanel>
 
     <TextBlock Margin="0,16,0,8"
-               Text="{DynamicResource Text.ClearStashes.Message}"
+               Text="You are trying to clear all stashes. Are you sure to continue?"
                HorizontalAlignment="Center"/>
   </StackPanel>
 </UserControl>

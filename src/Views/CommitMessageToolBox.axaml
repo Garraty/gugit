@@ -19,7 +19,7 @@
                                 CornerRadius="4,4,0,0"
                                 Background="Transparent"
                                 Text="{Binding #ThisControl.CommitMessage, Mode=TwoWay}"
-                                Watermark="{DynamicResource Text.CommitMessageTextBox.Placeholder}"
+                                Watermark="Enter commit message. Please use an empty-line to separate subject and description!"
                                 SubjectGuideLength="{Binding Source={x:Static vm:Preferences.Instance}, Path=SubjectGuideLength, Mode=OneWay}"
                                 GuideLineBrush="{DynamicResource Brush.Border2}"
                                 FontFamily="{DynamicResource Fonts.Monospace}">
@@ -95,7 +95,7 @@
                   Margin="0,0,4,0" Padding="0"
                   Click="OnOpenCommitMessagePicker"
                   IsVisible="{Binding #ThisControl.ShowAdvancedOptions}"
-                  ToolTip.Tip="{DynamicResource Text.WorkingCopy.CommitMessageHelper}">
+                  ToolTip.Tip="Template/History">
             <Path Width="12" Height="12" Data="{StaticResource Icons.Menu}"/>
           </Button>
 
@@ -105,7 +105,7 @@
                   Margin="0,0,4,0" Padding="0"
                   Click="OnOpenOpenAIHelper"
                   IsVisible="{Binding #ThisControl.ShowAdvancedOptions}"
-                  ToolTip.Tip="{DynamicResource Text.AIAssistant.Tip}">
+                  ToolTip.Tip="Use AI to generate commit message">
             <Path Width="13" Height="13" Data="{StaticResource Icons.AIAssist}"/>
           </Button>
 
@@ -114,7 +114,7 @@
                   Width="28"
                   Margin="0,0,4,0" Padding="0"
                   Click="OnOpenConventionalCommitHelper"
-                  ToolTip.Tip="{DynamicResource Text.ConventionalCommit}">
+                  ToolTip.Tip="Conventional Commit Helper">
             <Path Width="13" Height="13" Margin="0,1,0,0" Data="{StaticResource Icons.CommitMessageGenerator}"/>
           </Button>
 
@@ -124,7 +124,7 @@
                   Margin="0" Padding="0"
                   Click="OnOpenIssueLinks"
                   IsVisible="{Binding #ThisControl.ShowAdvancedOptions}"
-                  ToolTip.Tip="{DynamicResource Text.WorkingCopy.IssueLinks}">
+                  ToolTip.Tip="Issue Links">
             <Path Width="13" Height="13" Data="{StaticResource Icons.Issue}"/>
           </Button>
 
@@ -135,7 +135,7 @@
             <TextBlock Classes="info_label"
                        FontSize="13"
                        HorizontalAlignment="Left"
-                       Text="{DynamicResource Text.CommitMessageTextBox.SubjectCount}"/>
+                       Text="SUBJECT"/>
             <TextBlock Margin="8,0,0,0"
                        FontSize="11"
                        Text="{Binding #Editor.SubjectLength}"

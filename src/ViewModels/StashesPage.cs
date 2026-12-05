@@ -183,7 +183,7 @@ namespace SourceGit.ViewModels
 
             var succ = await Commands.SaveChangesAsPatch.ProcessStashChangesAsync(_repo.FullPath, opts, saveTo);
             if (succ)
-                _repo.SendNotification(App.Text("SaveAsPatchSuccess"));
+                _repo.SendNotification("Patch has been saved successfully!");
         }
 
         public void OpenChangeWithExternalDiffTool(Models.Change change)

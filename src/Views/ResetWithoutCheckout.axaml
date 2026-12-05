@@ -16,14 +16,14 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.ResetWithoutCheckout}"/>
+                 Text="Reset Branch (Without Checkout)"/>
     </StackPanel>
 
     <Grid Margin="0,16,0,0" RowDefinitions="32,32" ColumnDefinitions="120,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.ResetWithoutCheckout.Target}"/>
+                 Text="Branch:"/>
       <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Height="20" VerticalAlignment="Center">
         <Path Margin="0,0,8,0" Width="14" Height="14" Fill="{DynamicResource Brush.FG1}" Data="{StaticResource Icons.Branch}"/>
         <TextBlock Text="{Binding Target.Name}"/>
@@ -32,7 +32,7 @@
       <TextBlock Grid.Row="1" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.ResetWithoutCheckout.MoveTo}"/>
+                 Text="Move To:"/>
       <ContentControl Grid.Row="1" Grid.Column="1" Content="{Binding To}">
         <ContentControl.DataTemplates>
           <DataTemplate DataType="m:Branch">

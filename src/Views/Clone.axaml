@@ -17,14 +17,14 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.Clone}"/>
+                 Text="Clone Remote Repository"/>
     </StackPanel>
 
     <Grid Margin="8,16,0,0" RowDefinitions="32,Auto,32,32,32,32,32,32" ColumnDefinitions="Auto,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Clone.RemoteURL}"/>
+                 Text="Repository URL:"/>
       <TextBox Grid.Row="0" Grid.Column="1"
                Height="28"
                CornerRadius="3"
@@ -44,13 +44,13 @@
       <TextBlock Grid.Row="1" Grid.Column="0"
                  HorizontalAlignment="Right"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.SSHKey}"
+                 Text="SSH Private Key:"
                  IsVisible="{Binding UseSSH}"/>
       <TextBox Grid.Row="1" Grid.Column="1"
                x:Name="TxtSshKey"
                Height="28"
                CornerRadius="3"
-               Watermark="{DynamicResource Text.SSHKey.Placeholder}"
+               Watermark="Private SSH key store path"
                Text="{Binding SSHKey, Mode=TwoWay}"
                IsVisible="{Binding UseSSH}">
         <TextBox.InnerLeftContent>
@@ -70,7 +70,7 @@
       <TextBlock Grid.Row="2" Grid.Column="0"
                  HorizontalAlignment="Right"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Clone.ParentFolder}"/>
+                 Text="Parent Folder:"/>
       <TextBox Grid.Row="2" Grid.Column="1"
                x:Name="TxtParentFolder"
                Height="28"
@@ -86,27 +86,27 @@
       <TextBlock Grid.Row="3" Grid.Column="0"
                  HorizontalAlignment="Right"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Clone.LocalName}"/>
+                 Text="Local Name:"/>
       <TextBox Grid.Row="3" Grid.Column="1"
                Height="28"
                CornerRadius="3"
-               Watermark="{DynamicResource Text.Clone.LocalName.Placeholder}"
+               Watermark="Repository name. Optional."
                Text="{Binding Local, Mode=TwoWay}"/>
 
       <TextBlock Grid.Row="4" Grid.Column="0"
                  HorizontalAlignment="Right"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Clone.AdditionalParam}"/>
+                 Text="Extra Parameters:"/>
       <TextBox Grid.Row="4" Grid.Column="1"
                Height="28"
                CornerRadius="3"
-               Watermark="{DynamicResource Text.Clone.AdditionalParam.Placeholder}"
+               Watermark="Additional arguments to clone repository. Optional."
                Text="{Binding ExtraArgs, Mode=TwoWay}"/>
 
       <TextBlock Grid.Row="5" Grid.Column="0"
                  HorizontalAlignment="Right"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Clone.Group}"/>
+                 Text="Group:"/>
       <ComboBox Grid.Row="5" Grid.Column="1"
                 Height="28" Padding="8,0"
                 VerticalAlignment="Center" HorizontalAlignment="Stretch"
@@ -129,13 +129,13 @@
       <TextBlock Grid.Row="6" Grid.Column="0"
                  HorizontalAlignment="Right"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Clone.Bookmark}"/>
+                 Text="Bookmark:"/>
       <v:BookmarkSelector Grid.Row="6" Grid.Column="1"
                           HorizontalAlignment="Left" VerticalAlignment="Center"
                           Bookmark="{Binding Bookmark, Mode=TwoWay}"/>
 
       <CheckBox Grid.Row="7" Grid.Column="1"
-                Content="{DynamicResource Text.Clone.RecurseSubmodules}"
+                Content="Initialize &amp; update submodules"
                 IsChecked="{Binding InitAndUpdateSubmodules, Mode=TwoWay}"
                 ToolTip.Tip="--recurse-submodules"/>
     </Grid>

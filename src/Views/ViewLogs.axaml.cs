@@ -26,7 +26,7 @@ namespace SourceGit.Views
                 return;
 
             var copy = new MenuItem();
-            copy.Header = App.Text("ViewLogs.CopyLog");
+            copy.Header = "Copy";
             copy.Icon = this.CreateMenuIcon("Icons.Copy");
             copy.Click += async (_, ev) =>
             {
@@ -35,7 +35,7 @@ namespace SourceGit.Views
             };
 
             var rm = new MenuItem();
-            rm.Header = App.Text("ViewLogs.Delete");
+            rm.Header = "Delete";
             rm.Icon = this.CreateMenuIcon("Icons.Clear");
             rm.Click += (_, ev) =>
             {

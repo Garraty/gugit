@@ -58,7 +58,7 @@
                               Padding="0"
                               HorizontalContentAlignment="Center"
                               VerticalContentAlignment="Center"
-                              Content="{DynamicResource Text.Sure}"
+                              Content="OK"
                               Click="OnPopupSure"
                               ToolTip.Tip="Enter"/>
                       <Button Classes="flat"
@@ -67,7 +67,7 @@
                               Padding="0"
                               HorizontalContentAlignment="Center"
                               VerticalContentAlignment="Center"
-                              Content="{DynamicResource Text.Cancel}"
+                              Content="CANCEL"
                               Click="OnPopupCancel"
                               ToolTip.Tip="ESC"/>
                     </StackPanel>
@@ -84,7 +84,7 @@
                             Height="28"
                             Margin="0,0,0,8" Padding="16,0"
                             HorizontalAlignment="Center"
-                            Content="{DynamicResource Text.Terminate}"
+                            Content="TERMINATE"
                             Click="OnPopupTerminate">
                       <Button.IsVisible>
                         <MultiBinding Converter="{x:Static BoolConverters.And}">
@@ -117,7 +117,7 @@
               IsVisible="{Binding Notifications.Count, Converter={x:Static c:IntConverters.IsGreaterThanZero}}">
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
           <Path Width="14" Height="14" Data="{StaticResource Icons.ClearNotifications}" Fill="White"/>
-          <TextBlock Margin="4,0,0,0" Text="{DynamicResource Text.Repository.Notifications.Clear}" Foreground="White"/>
+          <TextBlock Margin="4,0,0,0" Text="CLEAR NOTIFICATIONS" Foreground="White"/>
         </StackPanel>
       </Button>
 
@@ -132,9 +132,9 @@
                     <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto,Auto" Margin="8,0">
                       <Path Grid.Column="0" Width="14" Height="14" Data="{StaticResource Icons.Error}" Fill="Red" IsVisible="{Binding IsError}"/>
                       <Path Grid.Column="0" Width="14" Height="14" Data="{StaticResource Icons.Info}" Fill="Green" IsVisible="{Binding !IsError}"/>
-                      <TextBlock Grid.Column="1" Margin="8,0,0,0" FontWeight="Bold" FontSize="14" Text="{DynamicResource Text.Launcher.Error}" IsVisible="{Binding IsError}"/>
-                      <TextBlock Grid.Column="1" Margin="8,0,0,0" FontWeight="Bold" FontSize="14" Text="{DynamicResource Text.Launcher.Info}" IsVisible="{Binding !IsError}"/>
-                      <v:CopyButton Grid.Column="2" Width="16" Height="16" CopyText="{Binding Message}" ToolTip.Tip="{DynamicResource Text.Copy}"/>
+                      <TextBlock Grid.Column="1" Margin="8,0,0,0" FontWeight="Bold" FontSize="14" Text="ERROR" IsVisible="{Binding IsError}"/>
+                      <TextBlock Grid.Column="1" Margin="8,0,0,0" FontWeight="Bold" FontSize="14" Text="NOTICE" IsVisible="{Binding !IsError}"/>
+                      <v:CopyButton Grid.Column="2" Width="16" Height="16" CopyText="{Binding Message}" ToolTip.Tip="Copy"/>
                       <Button Grid.Column="3" Classes="icon_button" Width="16" Height="16" Margin="8,0,0,0" Click="OnDismissNotification">
                         <Path Width="10" Height="10" Data="{StaticResource Icons.Close}"/>
                       </Button>

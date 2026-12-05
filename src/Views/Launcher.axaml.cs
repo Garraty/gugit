@@ -385,7 +385,7 @@ namespace SourceGit.Views
 
                 var groupHeader = new TextBlock()
                 {
-                    Text = App.Text("Launcher.Workspaces"),
+                    Text = "Workspaces",
                     FontWeight = FontWeight.Bold,
                 };
 
@@ -418,7 +418,7 @@ namespace SourceGit.Views
                 menu.Items.Add(new MenuItem() { Header = "-" });
 
                 var configure = new MenuItem();
-                configure.Header = App.Text("Workspace.Configure");
+                configure.Header = "Configure Workspaces...";
                 configure.Click += async (_, ev) =>
                 {
                     await this.ShowDialogAsync(new ViewModels.ConfigureWorkspace());

@@ -14,14 +14,14 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.TrustRepository}"/>
+                 Text="Untrusted Repository"/>
     </StackPanel>
 
     <Grid Margin="8,16,0,0" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.TrustRepository.Path}"/>
+                 Text="Path:"/>
       <SelectableTextBlock Grid.Row="0" Grid.Column="1"
                            VerticalAlignment="Center"
                            TextWrapping="Wrap"
@@ -31,7 +31,7 @@
                  Margin="0,12"
                  Foreground="{DynamicResource Brush.FG2}"
                  TextWrapping="Wrap">
-        <Run Text="{DynamicResource Text.TrustRepository.Description}"/>
+        <Run Text="Git refused to access this repository:  "/>
         <Run Text="{Binding Reason, Mode=OneWay}"/>
       </TextBlock>
       

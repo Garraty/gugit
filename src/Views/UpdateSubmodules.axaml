@@ -15,14 +15,14 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.UpdateSubmodules}"/>
+                 Text="Update Submodules"/>
     </StackPanel>
 
     <Grid Margin="0,16,0,0" RowDefinitions="32,Auto,Auto,32,32" ColumnDefinitions="120,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.UpdateSubmodules.Target}"/>
+                 Text="Submodule:"/>
       <ComboBox Grid.Row="0" Grid.Column="1"
                 Height="28" Padding="8,0"
                 VerticalAlignment="Center" HorizontalAlignment="Stretch"
@@ -47,24 +47,24 @@
 
       <CheckBox Grid.Row="1" Grid.Column="1"
                 Height="32"
-                Content="{DynamicResource Text.UpdateSubmodules.All}"
+                Content="All submodules"
                 IsChecked="{Binding UpdateAll, Mode=TwoWay}"
                 IsVisible="{Binding !HasPreSelectedSubmodule, Mode=OneWay}"/>
 
       <CheckBox Grid.Row="2" Grid.Column="1"
                 Height="32"
-                Content="{DynamicResource Text.UpdateSubmodules.Init}"
+                Content="Initialize as needed"
                 IsChecked="{Binding EnableInit, Mode=TwoWay}"
                 IsVisible="{Binding IsEnableInitVisible, Mode=OneWay}"
                 ToolTip.Tip="--init"/>
 
       <CheckBox Grid.Row="3" Grid.Column="1"
-                Content="{DynamicResource Text.UpdateSubmodules.UpdateToRemoteTrackingBranch}"
+                Content="Update to submodule's remote tracking branch"
                 IsChecked="{Binding EnableRemote, Mode=TwoWay}"
                 ToolTip.Tip="--remote"/>
 
       <CheckBox Grid.Row="4" Grid.Column="1"
-                Content="{DynamicResource Text.UpdateSubmodules.Recursive}"
+                Content="Update nested submodules"
                 IsChecked="{Binding EnableRecursive, Mode=TwoWay}"
                 ToolTip.Tip="--recursive"/>
     </Grid>

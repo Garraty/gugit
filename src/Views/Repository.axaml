@@ -51,7 +51,7 @@
         <ListBoxItem ToolTip.Placement="Right">
           <ToolTip.Tip>
             <TextBlock>
-              <Run Text="{DynamicResource Text.Dashboard}" Foreground="{DynamicResource Brush.FG1}"/>
+              <Run Text="Dashboard" Foreground="{DynamicResource Brush.FG1}"/>
               <Run Text=" "/>
               <Run Text="{OnPlatform Ctrl+1, macOS=⌘+1}" FontSize="11" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
             </TextBlock>
@@ -62,7 +62,7 @@
         <ListBoxItem IsVisible="{Binding !IsBare}" ToolTip.Placement="Right">
           <ToolTip.Tip>
             <TextBlock>
-              <Run Text="{DynamicResource Text.Stashes}" Foreground="{DynamicResource Brush.FG1}"/>
+              <Run Text="Stashes" Foreground="{DynamicResource Brush.FG1}"/>
               <Run Text=" "/>
               <Run Text="{OnPlatform Ctrl+3, macOS=⌘+3}" FontSize="11" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
             </TextBlock>
@@ -89,7 +89,7 @@
               Width="40" Height="40"
               Margin="4,0"
               Click="OnOpenConfigure"
-              ToolTip.Tip="{DynamicResource Text.Repository.Configure}"
+              ToolTip.Tip="Configure this repository"
               ToolTip.Placement="Right">
         <Path Width="18" Height="18" Data="{StaticResource Icons.Settings}"/>
       </Button>
@@ -125,8 +125,8 @@
                 <DataTemplate DataType="vm:CherryPickInProgress">
                   <Grid ColumnDefinitions="*,Auto">
                     <StackPanel Grid.Column="0" Orientation="Horizontal">
-                      <TextBlock FontWeight="Bold" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="{DynamicResource Text.InProgress.CherryPick}"/>
-                      <TextBlock FontWeight="Bold" Margin="4,0,0,0" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="{DynamicResource Text.InProgress.CherryPick.Head}"/>
+                      <TextBlock FontWeight="Bold" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="Cherry-Pick in progress."/>
+                      <TextBlock FontWeight="Bold" Margin="4,0,0,0" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="Processing commit"/>
                       <TextBlock FontWeight="Bold"
                                  Margin="4,0,0,0"
                                  Foreground="DarkOrange"
@@ -135,16 +135,16 @@
                                  ToolTip.Tip="{Binding Head}"/>
                     </StackPanel>
 
-                    <Button Grid.Column="1" Classes="flat" FontWeight="Regular" BorderThickness="0" Content="{DynamicResource Text.Repository.Skip}" Padding="8,2" Click="OnSkipInProgress"/>
+                    <Button Grid.Column="1" Classes="flat" FontWeight="Regular" BorderThickness="0" Content="SKIP" Padding="8,2" Click="OnSkipInProgress"/>
                   </Grid>
                 </DataTemplate>
 
                 <DataTemplate DataType="vm:RebaseInProgress">
                   <Grid ColumnDefinitions="*,Auto">
                     <StackPanel Grid.Column="0" Orientation="Horizontal">
-                      <TextBlock FontWeight="Bold" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="{DynamicResource Text.InProgress.Rebase}"/>
+                      <TextBlock FontWeight="Bold" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="Rebase in progress."/>
                       <TextBlock FontWeight="Bold" Margin="4,0,0,0" Foreground="{DynamicResource Brush.Conflict.Foreground}"
-                                 Text="{DynamicResource Text.InProgress.Rebase.StoppedAt}"
+                                 Text="Stopped at"
                                  IsVisible="{Binding StoppedAt, Converter={x:Static ObjectConverters.IsNotNull}}" />
                       <TextBlock FontWeight="Bold"
                                  Margin="4,0,0,0"
@@ -156,7 +156,7 @@
                     </StackPanel>
 
                     <Button Grid.Column="1" Classes="flat" FontWeight="Regular" BorderThickness="0"
-                            Content="{DynamicResource Text.Repository.Skip}" Padding="8,2" Click="OnSkipInProgress"
+                            Content="SKIP" Padding="8,2" Click="OnSkipInProgress"
                             IsVisible="{Binding StoppedAt, Converter={x:Static ObjectConverters.IsNotNull}}" />
                   </Grid>
                 </DataTemplate>
@@ -164,8 +164,8 @@
                 <DataTemplate DataType="vm:RevertInProgress">
                   <Grid ColumnDefinitions="*,Auto">
                     <StackPanel Grid.Column="0" Orientation="Horizontal">
-                      <TextBlock FontWeight="Bold" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="{DynamicResource Text.InProgress.Revert}"/>
-                      <TextBlock FontWeight="Bold" Margin="4,0,0,0" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="{DynamicResource Text.InProgress.Revert.Head}"/>
+                      <TextBlock FontWeight="Bold" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="Revert in progress."/>
+                      <TextBlock FontWeight="Bold" Margin="4,0,0,0" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="Reverting commit"/>
                       <TextBlock FontWeight="Bold"
                                  Margin="4,0,0,0"
                                  Foreground="DarkOrange"
@@ -174,14 +174,14 @@
                                  ToolTip.Tip="{Binding Head}"/>
                     </StackPanel>
 
-                    <Button Grid.Column="1" Classes="flat" FontWeight="Regular" BorderThickness="0" Content="{DynamicResource Text.Repository.Skip}" Padding="8,2" Click="OnSkipInProgress"/>
+                    <Button Grid.Column="1" Classes="flat" FontWeight="Regular" BorderThickness="0" Content="SKIP" Padding="8,2" Click="OnSkipInProgress"/>
                   </Grid>
                 </DataTemplate>
 
                 <DataTemplate DataType="vm:MergeInProgress">
                   <StackPanel Orientation="Horizontal">
-                    <TextBlock FontWeight="Bold" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="{DynamicResource Text.InProgress.Merge}"/>
-                    <TextBlock FontWeight="Bold" Margin="4,0,0,0" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="{DynamicResource Text.InProgress.Merge.Operating}"/>
+                    <TextBlock FontWeight="Bold" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="Merge in progress."/>
+                    <TextBlock FontWeight="Bold" Margin="4,0,0,0" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="Merging"/>
                     <TextBlock FontWeight="Bold" Margin="4,0,0,0" Foreground="DarkOrange" Text="{Binding SourceName}" ToolTip.Tip="{Binding Source}"/>
                     <TextBlock FontWeight="Bold" Margin="4,0,0,0" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="→"/>
                     <TextBlock FontWeight="Bold" Margin="4,0,0,0" Foreground="DarkOrange" Text="{Binding Current}"/>
@@ -191,7 +191,7 @@
                 <DataTemplate DataType="vm:AmInProgress">
                   <Grid ColumnDefinitions="*,Auto">
                     <StackPanel Grid.Column="0" Orientation="Horizontal">
-                      <TextBlock FontWeight="Bold" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="{DynamicResource Text.InProgress.Am}"/>
+                      <TextBlock FontWeight="Bold" Foreground="{DynamicResource Brush.Conflict.Foreground}" Text="Applying patches in progress"/>
                       <TextBlock FontWeight="Bold"
                                  Margin="4,0,0,0"
                                  Foreground="{DynamicResource Brush.Conflict.Foreground}"
@@ -200,7 +200,7 @@
                     </StackPanel>
 
                     <Button Grid.Column="1" Classes="flat" FontWeight="Regular" BorderThickness="0"
-                            Content="{DynamicResource Text.Repository.Skip}" Padding="8,2" Click="OnSkipInProgress"
+                            Content="SKIP" Padding="8,2" Click="OnSkipInProgress"
                             IsVisible="{Binding CanSkip}" />
                   </Grid>
                 </DataTemplate>
@@ -222,7 +222,7 @@
                     Classes="flat"
                     FontWeight="Regular"
                     BorderThickness="0"
-                    Content="{DynamicResource Text.Repository.Resolve}"
+                    Content="RESOLVE"
                     Padding="8,2" Margin="0,0,8,0"
                     Click="OnOpenWorkingCopy"/>
 
@@ -230,7 +230,7 @@
                     Classes="flat"
                     FontWeight="Regular"
                     BorderThickness="0"
-                    Content="{DynamicResource Text.Repository.Abort}"
+                    Content="ABORT"
                     Padding="8,2" Margin="0,0,8,0"
                     Click="OnAbortInProgress"/>
           </Grid>
@@ -253,7 +253,7 @@
                          BorderThickness="1"
                          CornerRadius="13"
                          BorderBrush="{DynamicResource Brush.Border2}"
-                         Watermark="{DynamicResource Text.Repository.Filter}"
+                         Watermark="Filter Branches/Tags/Submodules"
                          Text="{Binding Filter, Mode=TwoWay}"
                          VerticalContentAlignment="Center">
                   <TextBox.InnerLeftContent>
@@ -288,7 +288,7 @@
                   <Grid ColumnDefinitions="16,*">
                     <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Pin}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
-                      <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.PinnedBranches}"/>
+                      <TextBlock Classes="group_header_label" Text="PINNED BRANCHES"/>
                       <TextBlock Classes="group_header_label" Text="{Binding PinnedBranchTrees, Converter={x:Static c:ListConverters.ToCount}}" Margin="4,0,0,0"/>
                     </StackPanel>
                   </Grid>
@@ -308,7 +308,7 @@
                   <Grid ColumnDefinitions="16,*,Auto">
                     <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Local}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
-                      <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.LocalBranches}"/>
+                      <TextBlock Classes="group_header_label" Text="LOCAL BRANCHES"/>
                       <TextBlock Classes="group_header_label" Text="{Binding LocalBranchesCount, StringFormat='({0})'}" Margin="4,0,0,0"/>
                     </StackPanel>
                     <Button Grid.Column="2"
@@ -316,7 +316,7 @@
                             Width="14"
                             Margin="8,0"
                             Click="OnOpenSortLocalBranchMenu"
-                            ToolTip.Tip="{DynamicResource Text.Repository.BranchSort}">
+                            ToolTip.Tip="Sort">
                       <Grid>
                         <Path Width="12" Height="12" Data="{StaticResource Icons.OrderByName}" IsVisible="{Binding IsSortingLocalBranchByName, Mode=OneWay}"/>
                         <Path Width="12" Height="12" Data="{StaticResource Icons.OrderByTime}" IsVisible="{Binding !IsSortingLocalBranchByName, Mode=OneWay}"/>
@@ -339,7 +339,7 @@
                   <Grid ColumnDefinitions="16,*,Auto,Auto">
                     <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Remotes}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
-                      <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.Remotes}"/>
+                      <TextBlock Classes="group_header_label" Text="REMOTES"/>
                       <TextBlock Classes="group_header_label" Text="{Binding Remotes, Converter={x:Static c:ListConverters.ToCount}}" Margin="4,0,0,0"/>
                     </StackPanel>
                     <Button Grid.Column="2"
@@ -347,13 +347,13 @@
                             Width="14"
                             Margin="8,0,0,0"
                             Click="OnOpenSortRemoteBranchMenu"
-                            ToolTip.Tip="{DynamicResource Text.Repository.BranchSort}">
+                            ToolTip.Tip="Sort">
                       <Grid>
                         <Path Width="12" Height="12" Data="{StaticResource Icons.OrderByName}" IsVisible="{Binding IsSortingRemoteBranchByName, Mode=OneWay}"/>
                         <Path Width="12" Height="12" Data="{StaticResource Icons.OrderByTime}" IsVisible="{Binding !IsSortingRemoteBranchByName, Mode=OneWay}"/>
                       </Grid>
                     </Button>
-                    <Button Grid.Column="3" Classes="icon_button" Width="14" Margin="8,0" Command="{Binding AddRemote}" ToolTip.Tip="{DynamicResource Text.Repository.Remotes.Add}">
+                    <Button Grid.Column="3" Classes="icon_button" Width="14" Margin="8,0" Command="{Binding AddRemote}" ToolTip.Tip="Add Remote">
                       <Path Width="12" Height="12" Data="{StaticResource Icons.Remote.Add}"/>
                     </Button>
                   </Grid>
@@ -373,14 +373,14 @@
                   <Grid ColumnDefinitions="16,*,Auto,Auto,Auto">
                     <Path Grid.Column="0" Width="11" Height="11" Margin="0,1,0,0" HorizontalAlignment="Left" Data="{StaticResource Icons.Tags}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
-                      <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.Tags}"/>
+                      <TextBlock Classes="group_header_label" Text="TAGS"/>
                       <TextBlock Classes="group_header_label" Text="{Binding Tags, Converter={x:Static c:ListConverters.ToCount}}" Margin="4,0,0,0"/>
                     </StackPanel>
                     <ToggleButton Grid.Column="2"
                                   Classes="line_path"
                                   Width="14"
                                   IsChecked="{Binding ShowTagsAsTree, Mode=TwoWay}"
-                                  ToolTip.Tip="{DynamicResource Text.Repository.ShowTagsAsTree}">
+                                  ToolTip.Tip="Show Tags as Tree">
                       <Path Width="11" Height="11" Data="{DynamicResource Icons.Tree}"/>
                     </ToggleButton>
                     <Button Grid.Column="3"
@@ -388,7 +388,7 @@
                             Width="14"
                             Margin="8,0,0,0"
                             Click="OnOpenSortTagMenu"
-                            ToolTip.Tip="{DynamicResource Text.Repository.Tags.Sort}">
+                            ToolTip.Tip="Sort">
                       <Grid>
                         <Path Width="12" Height="12" Data="{StaticResource Icons.OrderByName}" IsVisible="{Binding IsSortingTagsByName, Mode=OneWay}"/>
                         <Path Width="12" Height="12" Data="{StaticResource Icons.OrderByTime}" IsVisible="{Binding !IsSortingTagsByName, Mode=OneWay}"/>
@@ -399,7 +399,7 @@
                             Width="14"
                             Margin="8,0"
                             Command="{Binding CreateNewTag}"
-                            ToolTip.Tip="{DynamicResource Text.Repository.Tags.Add}">
+                            ToolTip.Tip="Create Tag">
                       <Path Width="12" Height="12" Data="{StaticResource Icons.Tag.Add}"/>
                     </Button>
                   </Grid>
@@ -421,7 +421,7 @@
                   <Grid ColumnDefinitions="16,*,Auto,Auto,Auto">
                     <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Submodules}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
-                      <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.Submodules}"/>
+                      <TextBlock Classes="group_header_label" Text="SUBMODULES"/>
                       <TextBlock Classes="group_header_label" Text="{Binding Submodules, Converter={x:Static c:ListConverters.ToCount}}" Margin="4,0,0,0"/>
                     </StackPanel>
                     <ToggleButton Grid.Column="2"
@@ -429,7 +429,7 @@
                                   Width="14"
                                   IsChecked="{Binding ShowSubmodulesAsTree, Mode=TwoWay}"
                                   IsVisible="{Binding Submodules, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"
-                                  ToolTip.Tip="{DynamicResource Text.Repository.ShowSubmodulesAsTree}">
+                                  ToolTip.Tip="Show Submodules as Tree">
                       <Path Width="11" Height="11" Data="{DynamicResource Icons.Tree}"/>
                     </ToggleButton>
                     <Button Grid.Column="3"
@@ -438,7 +438,7 @@
                             Margin="8,0"
                             Command="{Binding UpdateSubmodules}"
                             IsVisible="{Binding Submodules, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"
-                            ToolTip.Tip="{DynamicResource Text.Repository.Submodules.Update}">
+                            ToolTip.Tip="Update Submodule">
                       <Path Width="12" Height="12" Data="{StaticResource Icons.Loading}"/>
                     </Button>
                     <Button Grid.Column="4"
@@ -446,7 +446,7 @@
                             Width="14"
                             Margin="0,0,8,0"
                             Command="{Binding AddSubmodule}"
-                            ToolTip.Tip="{DynamicResource Text.Repository.Submodules.Add}">
+                            ToolTip.Tip="Add Submodule">
                       <Path Width="12" Height="12" Data="{StaticResource Icons.Submodule.Add}"/>
                     </Button>
                   </Grid>
@@ -466,7 +466,7 @@
                   <Grid ColumnDefinitions="16,*,Auto,Auto">
                     <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Worktrees}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
-                      <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.Worktrees}"/>
+                      <TextBlock Classes="group_header_label" Text="WORKTREES"/>
                       <TextBlock Classes="group_header_label" Text="{Binding Worktrees, Converter={x:Static c:ListConverters.ToCount}}" Margin="4,0,0,0"/>
                     </StackPanel>
                     <Button Grid.Column="2"
@@ -475,7 +475,7 @@
                             Margin="8,0"
                             Click="OnPruneWorktrees"
                             IsVisible="{Binding Worktrees, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"
-                            ToolTip.Tip="{DynamicResource Text.Repository.Worktrees.Prune}">
+                            ToolTip.Tip="Prune">
                       <Path Width="12" Height="12" Data="{StaticResource Icons.Loading}"/>
                     </Button>
                     <Button Grid.Column="3"
@@ -483,7 +483,7 @@
                             Width="14"
                             Margin="0,0,9,0"
                             Command="{Binding AddWorktree}"
-                            ToolTip.Tip="{DynamicResource Text.Repository.Worktrees.Add}"
+                            ToolTip.Tip="Add Worktree"
                             ToolTip.Placement="Right">
                       <Path Width="11" Height="11" Data="{StaticResource Icons.Worktree.Add}"/>
                     </Button>
@@ -521,7 +521,7 @@
                               <TextBlock Grid.Row="0" Grid.Column="0"
                                          Classes="info_label"
                                          HorizontalAlignment="Left" VerticalAlignment="Center"
-                                         Text="{DynamicResource Text.Worktree.Branch}"/>
+                                         Text="BRANCH"/>
                               <Path Grid.Row="0" Grid.Column="2"
                                     Width="14" Height="14"
                                     Margin="2,0,0,0"
@@ -533,7 +533,7 @@
                               <TextBlock Grid.Row="1" Grid.Column="0"
                                          Classes="info_label"
                                          HorizontalAlignment="Left" VerticalAlignment="Center"
-                                         Text="{DynamicResource Text.Worktree.Path}"/>
+                                         Text="PATH"/>
                               <Path Grid.Row="1" Grid.Column="2"
                                     Width="14" Height="14"
                                     Margin="2,0,0,0"
@@ -545,7 +545,7 @@
                               <TextBlock Grid.Row="2" Grid.Column="0"
                                          Classes="info_label"
                                          HorizontalAlignment="Left" VerticalAlignment="Center"
-                                         Text="{DynamicResource Text.Worktree.Head}"/>
+                                         Text="HEAD"/>
                               <Path Grid.Row="2" Grid.Column="2"
                                     Width="14" Height="14"
                                     Data="{StaticResource Icons.Commit}"/>
@@ -620,28 +620,28 @@
                                FontWeight="Bold"
                                Margin="8,0"
                                Foreground="{DynamicResource Brush.Conflict.Foreground}"
-                               Text="{DynamicResource Text.Bisect.WaitingForFirstBad}"
+                               Text="Bisecting. Mark current commit as bad or checkout another one then mark it as bad."
                                IsVisible="{Binding BisectState, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:BisectState.WaitingForFirstBad}}"/>
 
                     <TextBlock Grid.Column="0"
                                FontWeight="Bold"
                                Margin="8,0"
                                Foreground="{DynamicResource Brush.Conflict.Foreground}"
-                               Text="{DynamicResource Text.Bisect.WaitingForCheckoutAnother}"
+                               Text="Bisecting. Please checkout another one then mark it as good or bad."
                                IsVisible="{Binding BisectState, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:BisectState.WaitingForCheckoutAnother}}"/>
 
                     <TextBlock Grid.Column="0"
                                FontWeight="Bold"
                                Margin="8,0"
                                Foreground="{DynamicResource Brush.Conflict.Foreground}"
-                               Text="{DynamicResource Text.Bisect.WaitingForFirstGood}"
+                               Text="Bisecting. Mark current commit as good or bad and checkout another one."
                                IsVisible="{Binding BisectState, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:BisectState.WaitingForFirstGood}}"/>
 
                     <TextBlock Grid.Column="0"
                                FontWeight="Bold"
                                Margin="8,0"
                                Foreground="{DynamicResource Brush.Conflict.Foreground}"
-                               Text="{DynamicResource Text.Bisect.WaitingForMark}"
+                               Text="Bisecting. Is current HEAD good or bad?"
                                IsVisible="{Binding BisectState, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:BisectState.WaitingForMark}}"/>
 
                     <v:LoadingIcon Grid.Column="1"
@@ -654,7 +654,7 @@
                             Margin="4,0"
                             FontWeight="Regular"
                             BorderThickness="0"
-                            Content="{DynamicResource Text.Bisect.Bad}"
+                            Content="Bad"
                             Padding="8,2"
                             Click="OnBisectCommand"
                             Tag="bad">
@@ -670,7 +670,7 @@
                             Margin="4,0"
                             FontWeight="Regular"
                             BorderThickness="0"
-                            Content="{DynamicResource Text.Bisect.Good}"
+                            Content="Good"
                             Padding="8,2"
                             Click="OnBisectCommand"
                             Tag="good">
@@ -687,7 +687,7 @@
                             Margin="4,0"
                             FontWeight="Regular"
                             BorderThickness="0"
-                            Content="{DynamicResource Text.Bisect.Skip}"
+                            Content="Skip"
                             IsVisible="{Binding BisectState, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:BisectState.WaitingForMark}}"
                             IsEnabled="{Binding !IsBisectCommandRunning}"
                             Padding="8,2"
@@ -698,7 +698,7 @@
                             Margin="4,0"
                             FontWeight="Regular"
                             BorderThickness="0"
-                            Content="{DynamicResource Text.Bisect.Abort}"
+                            Content="Abort"
                             IsEnabled="{Binding !IsBisectCommandRunning}"
                             Padding="8,2"
                             Click="OnBisectCommand"
@@ -774,7 +774,7 @@
                               IsVisible="{Binding IsHistoryFiltersCollapsed, Mode=OneWay}">
                         <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Brush.FG2}">
                           <Run Text="{Binding UIStates.HistoryFilters.Count, Mode=OneWay}" FontWeight="Bold"/>
-                          <Run Text="{DynamicResource Text.Repository.FilterCommits.Summary}"/>
+                          <Run Text="filter(s) enabled"/>
                         </TextBlock>
                       </Border>
 
@@ -790,7 +790,7 @@
                               Margin="0,0,12,0"
                               Classes="icon_button"
                               Command="{Binding ClearHistoryFilters}"
-                              ToolTip.Tip="{DynamicResource Text.Repository.ClearAllCommitsFilter}">
+                              ToolTip.Tip="Clear all">
                         <Path Width="14" Height="14" Margin="0,1,0,0" Data="{StaticResource Icons.RemoveAll}"/>
                       </Button>
                     </Grid>
@@ -800,20 +800,20 @@
                           BorderBrush="{DynamicResource Brush.Border0}" IsVisible="{Binding !IsBare}">
                     <Grid ColumnDefinitions="*,Auto">
                       <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                        <TextBlock FontWeight="SemiBold" Text="{DynamicResource Text.Repository.WorkingCopy}"/>
+                        <TextBlock FontWeight="SemiBold" Text="Working Copy"/>
                         <TextBlock>
-                          <Run Text="{DynamicResource Text.WorkingCopy.Unstaged}"/>
+                          <Run Text="UNSTAGED"/>
                           <Run Text=" "/>
                           <Run Text="{Binding UnstagedChangesCount}"/>
                         </TextBlock>
                         <TextBlock>
-                          <Run Text="{DynamicResource Text.WorkingCopy.Staged}"/>
+                          <Run Text="STAGED"/>
                           <Run Text=" "/>
                           <Run Text="{Binding StagedChangesCount}"/>
                         </TextBlock>
                       </StackPanel>
                       <Button Grid.Column="1" Classes="flat" Padding="8,3"
-                              Content="{DynamicResource Text.Repository.OpenLocalChanges}"
+                              Content="Open Local Changes"
                               ToolTip.Tip="{OnPlatform Ctrl+2, macOS=⌘+2}"
                               Click="OnOpenWorkingCopy"/>
                     </Grid>
@@ -845,7 +845,7 @@
               <Border Padding="12" HorizontalAlignment="Center" VerticalAlignment="Center" Effect="drop-shadow(0 0 12 #A0000000)" IsVisible="{Binding IsAutoFetching}">
                 <Border Background="{DynamicResource Brush.Popup}" CornerRadius="6" BorderThickness="1" BorderBrush="{DynamicResource Brush.PopupBorder}">
                   <StackPanel Orientation="Vertical" Margin="16,8">
-                    <TextBlock Text="{DynamicResource Text.Repository.AutoFetching}"/>
+                    <TextBlock Text="Auto fetching changes from remotes..."/>
                     <ProgressBar Margin="0,8,0,0"
                                  HorizontalAlignment="Stretch"
                                  IsIndeterminate="{Binding IsAutoFetching}"

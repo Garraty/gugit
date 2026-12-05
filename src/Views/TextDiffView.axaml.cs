@@ -739,7 +739,7 @@ namespace SourceGit.Views
                 return;
 
             var copy = new MenuItem();
-            copy.Header = App.Text("Copy");
+            copy.Header = "Copy";
             copy.Icon = this.CreateMenuIcon("Icons.Copy");
             copy.Click += async (_, ev) =>
             {
@@ -748,7 +748,7 @@ namespace SourceGit.Views
             };
 
             var copyAsPatch = new MenuItem();
-            copyAsPatch.Header = App.Text("CopyAsPatch");
+            copyAsPatch.Header = "Copy as Patch";
             copyAsPatch.Icon = this.CreateMenuIcon("Icons.Copy");
             copyAsPatch.Click += async (_, ev) =>
             {

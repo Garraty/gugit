@@ -29,7 +29,7 @@
                   Height="18"
                   CornerRadius="4"
                   Margin="4,0,0,0" Padding="4,0">
-            <TextBlock Text="{DynamicResource Text.FileHistory}"
+            <TextBlock Text="File History"
                        Foreground="Black"
                        FontWeight="Bold"/>
           </Border>
@@ -54,7 +54,7 @@
 
     <TextBlock Grid.Row="1"
                Margin="6,12,0,0"
-               Text="{DynamicResource Text.CommandPalette.RevisionFiles}"
+               Text="Revision Files"
                FontWeight="Bold"
                Foreground="{DynamicResource Brush.FG2}"/>
 

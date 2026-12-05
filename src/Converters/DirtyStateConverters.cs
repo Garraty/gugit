@@ -19,10 +19,10 @@ namespace SourceGit.Converters
             new FuncValueConverter<Models.DirtyState, string>(v =>
             {
                 if (v.HasFlag(Models.DirtyState.HasLocalChanges))
-                    return " • " + App.Text("DirtyState.HasLocalChanges");
+                    return " • " + "Has Local Changes";
                 if (v.HasFlag(Models.DirtyState.HasPendingPullOrPush))
-                    return " • " + App.Text("DirtyState.HasPendingPullOrPush");
-                return " • " + App.Text("DirtyState.UpToDate");
+                    return " • " + "Mismatched with Upstream";
+                return " • " + "Already Up-To-Date";
             });
     }
 }

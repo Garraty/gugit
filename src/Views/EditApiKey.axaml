@@ -9,7 +9,7 @@
                     x:DataType="ai:ApiKey"
                     x:Name="ThisControl"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.EditApiKey}"
+                    Title="Edit API Key"
                     SizeToContent="Height"
                     Width="512"
                     CanResize="False"
@@ -28,7 +28,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.EditApiKey}"
+                 Text="Edit API Key"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -38,14 +38,14 @@
     </Grid>
 
     <StackPanel Grid.Row="1" Margin="16" Orientation="Vertical">
-      <TextBlock Text="{DynamicResource Text.EditApiKey.Server}"/>
+      <TextBlock Text="Server"/>
       <TextBox Margin="0,4,0,0"
                CornerRadius="3"
                Height="28"
                Text="{Binding Service, Mode=OneWay}"
                IsReadOnly="True"/>
 
-      <TextBlock Margin="0,12,0,0" Text="{DynamicResource Text.EditApiKey.Storage}"/>
+      <TextBlock Margin="0,12,0,0" Text="Storage"/>
       <ComboBox Margin="0,4,0,0" Height="28" HorizontalAlignment="Stretch" SelectedIndex="{Binding Storage, Mode=TwoWay}">
         <ComboBoxItem Content="Environment Variable"/>
         <ComboBoxItem Content="System Keychain"/>
@@ -53,7 +53,7 @@
       </ComboBox>
 
       <TextBlock Margin="0,12,0,0"
-                 Text="{DynamicResource Text.EditApiKey.EnvironmentVariable}"
+                 Text="Environment Variable"
                  IsVisible="{Binding Storage, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static ai:ApiKeyStorage.EnvironmentVariable}}"/>
       <TextBox Margin="0,4,0,0"
                CornerRadius="3"
@@ -62,7 +62,7 @@
                IsVisible="{Binding Storage, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static ai:ApiKeyStorage.EnvironmentVariable}}"/>
       
       <TextBlock Margin="0,12,0,0"
-                 Text="{DynamicResource Text.EditApiKey.ApiKey}"
+                 Text="API Key"
                  IsVisible="{Binding Storage, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter={x:Static ai:ApiKeyStorage.EnvironmentVariable}}"/>
       <TextBox Margin="0,4,0,0"
                CornerRadius="3"
@@ -88,7 +88,7 @@
               Fill="DarkOrange"/>
         <TextBlock Grid.Column="1"
                    Margin="6,0,0,0"
-                   Text="{DynamicResource Text.EditApiKey.InvalidStorage}"
+                   Text="To store key in system credential manager on Linux, you should install `secret-tool`"
                    FontSize="12"
                    Foreground="{DynamicResource Brush.FG2}"
                    TextWrapping="Wrap"/>
@@ -97,7 +97,7 @@
       <StackPanel Margin="0,12,0,0" Orientation="Horizontal" HorizontalAlignment="Center">
         <Button Classes="flat primary"
                 Width="80"
-                Content="{DynamicResource Text.Sure}"
+                Content="OK"
                 IsEnabled="{Binding IsValidStorage}"
                 Click="ApplyChange"
                 HotKey="Enter"/>
@@ -105,7 +105,7 @@
         <Button Classes="flat"
                 Width="80"
                 Margin="8,0,0,0"
-                Content="{DynamicResource Text.Cancel}"
+                Content="CANCEL"
                 Click="CloseWindow"/>
       </StackPanel>
     </StackPanel>

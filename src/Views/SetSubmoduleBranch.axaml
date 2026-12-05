@@ -14,14 +14,14 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.SetSubmoduleBranch}"/>
+                 Text="Set Submodule's Branch"/>
     </StackPanel>
 
     <Grid Margin="0,16,0,0" RowDefinitions="32,32,32" ColumnDefinitions="120,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.SetSubmoduleBranch.Submodule}"/>
+                 Text="Submodule:"/>
       <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
         <Path Width="14" Height="14" Data="{StaticResource Icons.Submodule}"/>
         <TextBlock Margin="6,0,0,0" Text="{Binding Submodule.Path}"/>
@@ -30,7 +30,7 @@
       <TextBlock Grid.Row="1" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.SetSubmoduleBranch.Current}"/>
+                 Text="Current:"/>
       <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
         <Path Width="14" Height="14" Data="{StaticResource Icons.Branch}"/>
         <TextBlock Margin="6,0,0,0" Text="{Binding Submodule.Branch, Mode=OneWay}"/>
@@ -39,12 +39,12 @@
       <TextBlock Grid.Row="2" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.SetSubmoduleBranch.New}"/>
+                 Text="Change To:"/>
       <TextBox Grid.Row="2" Grid.Column="1"
                Height="26"
                VerticalAlignment="Center"
                CornerRadius="3"
-               Watermark="{DynamicResource Text.SetSubmoduleBranch.New.Tip}"
+               Watermark="Optional. Set to default when it is empty."
                Text="{Binding ChangeTo, Mode=TwoWay}"/>
     </Grid>
   </StackPanel>

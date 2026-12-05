@@ -11,7 +11,7 @@
                     x:DataType="vm:FileHistories"
                     x:Name="ThisControl"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.FileHistory}"
+                    Title="File History"
                     MinWidth="1280" MinHeight="720">
   <Grid RowDefinitions="Auto,28,*">
     <!-- TitleBar -->
@@ -29,7 +29,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.FileHistory}"
+                 Text="File History"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -126,13 +126,13 @@
                 <RadioButton Classes="switch_button"
                              GroupName="SearchGroup"
                              IsChecked="{Binding IsDiffMode, Mode=OneWay}">
-                  <TextBlock Margin="16,0" Text="{DynamicResource Text.FileHistory.FileChange}" FontWeight="Bold"/>
+                  <TextBlock Margin="16,0" Text="CHANGE" FontWeight="Bold"/>
                 </RadioButton>
 
                 <RadioButton Classes="switch_button"
                              GroupName="SearchGroup"
                              IsChecked="{Binding !IsDiffMode, Mode=TwoWay}">
-                  <TextBlock Margin="16,0" Text="{DynamicResource Text.FileHistory.FileContent}" FontWeight="Bold"/>
+                  <TextBlock Margin="16,0" Text="CONTENT" FontWeight="Bold"/>
                 </RadioButton>
               </StackPanel>
 
@@ -162,7 +162,7 @@
                                       Background="Transparent"
                                       Click="OnOpenFileWithDefaultEditor"
                                       IsVisible="{Binding CanOpenWithDefaultEditor, Mode=OneWay}"
-                                      ToolTip.Tip="{DynamicResource Text.Open}">
+                                      ToolTip.Tip="Open">
                                 <Path Width="12" Height="12" Data="{StaticResource Icons.OpenWith}"/>
                               </Button>
                             </Grid>
@@ -180,7 +180,7 @@
                       Classes="flat primary"
                       Margin="0,0,0,8"
                       HorizontalAlignment="Center"
-                      Content="{DynamicResource Text.ChangeCM.CheckoutThisRevision}"
+                      Content="Reset to This Revision"
                       Click="OnResetToSelectedRevision"/>
             </Grid>
           </DataTemplate>
@@ -217,7 +217,7 @@
                   <ContentControl Content="{Binding StartPoint}"/>
                 </Border>
 
-                <Button Grid.Column="1" Classes="icon_button" Command="{Binding Swap}" HorizontalAlignment="Center" ToolTip.Tip="{DynamicResource Text.Diff.SwapCommits}">
+                <Button Grid.Column="1" Classes="icon_button" Command="{Binding Swap}" HorizontalAlignment="Center" ToolTip.Tip="Swap">
                   <Path Width="16" Height="16" Data="{DynamicResource Icons.Compare}"/>
                 </Button>
 
@@ -225,7 +225,7 @@
                   <ContentControl Content="{Binding EndPoint}"/>
                 </Border>
 
-                <Button Grid.Column="3" Classes="icon_button" Width="32" Click="OnSaveAsPatch" ToolTip.Tip="{DynamicResource Text.Diff.SaveAsPatch}">
+                <Button Grid.Column="3" Classes="icon_button" Width="32" Click="OnSaveAsPatch" ToolTip.Tip="Save as Patch">
                   <Path Width="16" Height="16" Data="{DynamicResource Icons.Save}"/>
                 </Button>
               </Grid>
@@ -251,7 +251,7 @@
                          Margin="0,16"
                          FontSize="24" FontWeight="Bold"
                          Foreground="{DynamicResource Brush.FG2}"
-                         Text="{Binding Converter={x:Static c:StringConverters.FormatByResourceKey}, ConverterParameter='Histories.Selected'}"/>
+                         Text="{Binding StringFormat='SELECTED {0} COMMITS'}"/>
             </StackPanel>
           </DataTemplate>
         </ContentControl.DataTemplates>

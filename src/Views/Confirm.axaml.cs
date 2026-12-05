@@ -16,12 +16,12 @@ namespace SourceGit.Views
             switch (buttonType)
             {
                 case Models.ConfirmButtonType.OkCancel:
-                    BtnYes.Content = App.Text("Sure");
-                    BtnNo.Content = App.Text("Cancel");
+                    BtnYes.Content = "OK";
+                    BtnNo.Content = "CANCEL";
                     break;
                 case Models.ConfirmButtonType.YesNo:
-                    BtnYes.Content = App.Text("Yes");
-                    BtnNo.Content = App.Text("No");
+                    BtnYes.Content = "YES";
+                    BtnNo.Content = "NO";
                     break;
             }
         }

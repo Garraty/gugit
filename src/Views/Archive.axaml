@@ -16,14 +16,14 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.Archive.Title}"/>
+                 Text="Archive"/>
     </StackPanel>
 
     <Grid Margin="0,16,0,0" RowDefinitions="32,32" ColumnDefinitions="120,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Archive.Revision}"/>
+                 Text="Revision:"/>
       <ContentControl Grid.Row="0" Grid.Column="1" Content="{Binding BasedOn}">
         <ContentControl.DataTemplates>
           <DataTemplate DataType="m:Branch">
@@ -62,12 +62,12 @@
       <TextBlock Grid.Row="1" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Archive.File}"/>
+                 Text="Save Archive To:"/>
       <TextBox Grid.Row="1" Grid.Column="1"
                x:Name="TxtSaveFile"
                Height="28"
                CornerRadius="3"
-               Watermark="{DynamicResource Text.Archive.File.Placeholder}"
+               Watermark="Select archive file path"
                Text="{Binding SaveFile, Mode=TwoWay}">
         <TextBox.InnerRightContent>
           <Button Classes="icon_button" Width="30" Height="30" Click="SelectOutputFile">

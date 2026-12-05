@@ -145,7 +145,7 @@ namespace SourceGit.Views
                 var menu = new ContextMenu();
 
                 var refreshStatus = new MenuItem();
-                refreshStatus.Header = App.Text("Welcome.RefreshStatus");
+                refreshStatus.Header = "Refresh Status";
                 refreshStatus.Icon = this.CreateMenuIcon("Icons.Loading");
                 refreshStatus.Click += async (_, e) =>
                 {
@@ -154,7 +154,7 @@ namespace SourceGit.Views
                 };
 
                 var edit = new MenuItem();
-                edit.Header = App.Text("Welcome.Edit");
+                edit.Header = "Edit";
                 edit.Icon = this.CreateMenuIcon("Icons.Edit");
                 edit.Click += (_, e) =>
                 {
@@ -163,7 +163,7 @@ namespace SourceGit.Views
                 };
 
                 var move = new MenuItem();
-                move.Header = App.Text("Welcome.Move");
+                move.Header = "Move to Another Group";
                 move.Icon = this.CreateMenuIcon("Icons.MoveTo");
                 move.Click += (_, e) =>
                 {
@@ -172,7 +172,7 @@ namespace SourceGit.Views
                 };
 
                 var delete = new MenuItem();
-                delete.Header = App.Text("Welcome.Delete");
+                delete.Header = "Delete";
                 delete.Icon = this.CreateMenuIcon("Icons.Clear");
                 delete.Click += (_, e) =>
                 {
@@ -185,7 +185,7 @@ namespace SourceGit.Views
                     if (node.SubNodes.Count > 0)
                     {
                         var openAll = new MenuItem();
-                        openAll.Header = App.Text("Welcome.OpenAllInNode");
+                        openAll.Header = "Open All Repositories";
                         openAll.Icon = this.CreateMenuIcon("Icons.Folder.Open");
                         openAll.Click += (_, e) =>
                         {
@@ -199,7 +199,7 @@ namespace SourceGit.Views
                     }
 
                     var addSubFolder = new MenuItem();
-                    addSubFolder.Header = App.Text("Welcome.AddSubFolder");
+                    addSubFolder.Header = "Create Sub-Group";
                     addSubFolder.Icon = this.CreateMenuIcon("Icons.Folder.Add");
                     addSubFolder.Click += (_, e) =>
                     {
@@ -216,7 +216,7 @@ namespace SourceGit.Views
                 else if (Directory.Exists(node.Id))
                 {
                     var open = new MenuItem();
-                    open.Header = App.Text("Welcome.OpenOrInit");
+                    open.Header = "Open Repository";
                     open.Icon = this.CreateMenuIcon("Icons.Folder.Open");
                     open.Click += (_, e) =>
                     {
@@ -225,7 +225,7 @@ namespace SourceGit.Views
                     };
 
                     var explore = new MenuItem();
-                    explore.Header = App.Text("Repository.Explore");
+                    explore.Header = "Open in File Browser";
                     explore.Icon = this.CreateMenuIcon("Icons.Explore");
                     explore.Click += (_, e) =>
                     {
@@ -234,7 +234,7 @@ namespace SourceGit.Views
                     };
 
                     var terminal = new MenuItem();
-                    terminal.Header = App.Text("Repository.Terminal");
+                    terminal.Header = "Open in Terminal";
                     terminal.Icon = this.CreateMenuIcon("Icons.Terminal");
                     terminal.Click += (_, e) =>
                     {

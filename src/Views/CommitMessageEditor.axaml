@@ -7,7 +7,7 @@
                     x:Class="SourceGit.Views.CommitMessageEditor"
                     x:Name="ThisControl"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.CodeEditor}"
+                    Title="Editor"
                     Width="800"
                     SizeToContent="Height"
                     CanResize="False"
@@ -26,7 +26,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.CodeEditor}"
+                 Text="Editor"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -41,12 +41,12 @@
       <StackPanel Margin="0,8,0,4" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8">
         <Button Classes="flat primary"
                 Width="80"
-                Content="{DynamicResource Text.Sure}"
+                Content="OK"
                 Click="SaveAndClose"
                 HorizontalAlignment="Center"/>
         <Button Classes="flat"
                 Width="80"
-                Content="{DynamicResource Text.Cancel}"
+                Content="CANCEL"
                 Click="CancelAndClose"
                 HotKey="Escape"
                 HorizontalAlignment="Center"/>

@@ -13,7 +13,7 @@
     <Grid VerticalAlignment="Center">
       <StackPanel Orientation="Vertical" IsVisible="{Binding State, Mode=OneWay, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter={x:Static m:ConflictFileState.Resolved}}">
         <Path Width="64" Height="64" Data="{StaticResource Icons.Conflict}" Fill="{DynamicResource Brush.FG2}" HorizontalAlignment="Center"/>
-        <TextBlock Margin="0,16" FontSize="20" FontWeight="Bold" Text="{DynamicResource Text.WorkingCopy.Conflicts}" Foreground="{DynamicResource Brush.FG2}" HorizontalAlignment="Center"/>
+        <TextBlock Margin="0,16" FontSize="20" FontWeight="Bold" Text="CONFLICTS DETECTED" Foreground="{DynamicResource Brush.FG2}" HorizontalAlignment="Center"/>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,8">
           <Border Height="16" VerticalAlignment="Center" Background="Red" CornerRadius="8">
@@ -62,13 +62,13 @@
           <Button Classes="flat" Margin="0,0,0,0" Click="OnUseTheirs">
             <StackPanel Orientation="Horizontal">
               <Path Width="12" Height="12" Data="{StaticResource Icons.Incoming}"/>
-              <TextBlock Margin="6,0,0,0" Text="{DynamicResource Text.WorkingCopy.Conflicts.UseTheirs}" VerticalAlignment="Center"/>
+              <TextBlock Margin="6,0,0,0" Text="USE THEIRS" VerticalAlignment="Center"/>
             </StackPanel>
           </Button>
           <Button Classes="flat" Margin="8,0,0,0" Click="OnUseMine">
             <StackPanel Orientation="Horizontal">
               <Path Width="12" Height="12" Data="{StaticResource Icons.Local}"/>
-              <TextBlock Margin="6,0,0,0" Text="{DynamicResource Text.WorkingCopy.Conflicts.UseMine}" VerticalAlignment="Center"/>
+              <TextBlock Margin="6,0,0,0" Text="USE MINE" VerticalAlignment="Center"/>
             </StackPanel>
           </Button>
           <SplitButton Height="28"
@@ -133,7 +133,7 @@
 
             <SplitButton.Flyout>
               <MenuFlyout Placement="BottomEdgeAlignedLeft">
-                <MenuItem Header="{DynamicResource Text.WorkingCopy.Conflicts.MergeExternal}"
+                <MenuItem Header="Merge with External Tool"
                           Click="OnMergeExternal">
                   <MenuItem.Icon>
                     <Path Width="12" Height="12" Data="{StaticResource Icons.OpenWith}"/>
@@ -144,7 +144,7 @@
 
             <StackPanel Orientation="Horizontal">
               <Path Width="12" Height="12" Data="{StaticResource Icons.Conflict}" Fill="White"/>
-              <TextBlock Margin="6,0,0,0" Text="{DynamicResource Text.WorkingCopy.Conflicts.Merge}" Foreground="White"/>
+              <TextBlock Margin="6,0,0,0" Text="MERGE" Foreground="White"/>
             </StackPanel>
           </SplitButton>
         </StackPanel>
@@ -152,8 +152,8 @@
 
       <StackPanel Orientation="Vertical" IsVisible="{Binding State, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static m:ConflictFileState.Resolved}}">
         <Path Width="64" Height="64" Data="{StaticResource Icons.Check}" Fill="Green"/>
-        <TextBlock Margin="0,16,0,8" FontSize="20" FontWeight="Bold" Text="{DynamicResource Text.WorkingCopy.Conflicts.Resolved}" Foreground="{DynamicResource Brush.FG2}" HorizontalAlignment="Center"/>
-        <TextBlock Text="{DynamicResource Text.WorkingCopy.CanStageTip}" Foreground="{DynamicResource Brush.FG2}" HorizontalAlignment="Center"/>
+        <TextBlock Margin="0,16,0,8" FontSize="20" FontWeight="Bold" Text="FILE CONFLICTS ARE RESOLVED" Foreground="{DynamicResource Brush.FG2}" HorizontalAlignment="Center"/>
+        <TextBlock Text="You can stage this file now." Foreground="{DynamicResource Brush.FG2}" HorizontalAlignment="Center"/>
       </StackPanel>
     </Grid>
   </Border>

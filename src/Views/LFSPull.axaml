@@ -15,14 +15,14 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.GitLFS.Pull.Title}"/>
+                 Text="Pull LFS Objects"/>
     </StackPanel>
 
     <Grid Margin="0,16,0,0" RowDefinitions="32,Auto" ColumnDefinitions="120,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.GitLFS.Remote}"/>
+                 Text="Remote:"/>
       <ComboBox Grid.Row="0" Grid.Column="1"
                 Height="28" Padding="8,0"
                 VerticalAlignment="Center" HorizontalAlignment="Stretch"
@@ -39,7 +39,7 @@
       </ComboBox>
 
       <TextBlock Grid.Row="1" Grid.Column="1"
-                 Text="{DynamicResource Text.GitLFS.Pull.Tips}"
+                 Text="Run `git lfs pull` to download all Git LFS files for current ref &amp; checkout"
                  Margin="0,8,0,0"
                  TextWrapping="Wrap"/>
     </Grid>

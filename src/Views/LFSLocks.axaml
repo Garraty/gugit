@@ -11,7 +11,7 @@
                     x:DataType="vm:LFSLocks"
                     x:Name="ThisControl"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.GitLFS.Locks.Title}"
+                    Title="LFS Locks"
                     Width="600" Height="400"
                     WindowStartupLocation="CenterOwner">
   <Grid RowDefinitions="Auto,*,40">
@@ -28,7 +28,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.GitLFS.Locks.Title}"
+                 Text="LFS Locks"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -71,10 +71,10 @@
               <Border Grid.Column="2" Margin="8,0" ClipToBounds="True">
                 <TextBlock Text="{Binding Owner.Name}" HorizontalAlignment="Left"/>
               </Border>
-              <Button Grid.Column="3" Classes="icon_button" Click="OnUnlockButtonClicked" ToolTip.Tip="{DynamicResource Text.GitLFS.Locks.Unlock}">
+              <Button Grid.Column="3" Classes="icon_button" Click="OnUnlockButtonClicked" ToolTip.Tip="Unlock">
                 <Path Width="14" Height="14" Data="{StaticResource Icons.Unlock}"/>
               </Button>
-              <Button Grid.Column="4" Classes="icon_button" Click="OnForceUnlockButtonClicked" ToolTip.Tip="{DynamicResource Text.GitLFS.Locks.UnlockForce}">
+              <Button Grid.Column="4" Classes="icon_button" Click="OnForceUnlockButtonClicked" ToolTip.Tip="Force Unlock">
                 <Path Width="14" Height="14" Fill="Red" Data="{StaticResource Icons.Unlock}"/>
               </Button>
             </Grid>
@@ -92,7 +92,7 @@
         </StackPanel.IsVisible>
 
         <Path Width="48" Height="48" Data="{StaticResource Icons.Empty}" Fill="{DynamicResource Brush.FG2}"/>
-        <TextBlock Margin="0,16,0,0" Text="{DynamicResource Text.GitLFS.Locks.Empty}" Foreground="{DynamicResource Brush.FG2}"/>
+        <TextBlock Margin="0,16,0,0" Text="No Locked Files" Foreground="{DynamicResource Brush.FG2}"/>
       </StackPanel>
 
       <!-- Loading -->
@@ -104,7 +104,7 @@
     <!-- Filter and Unlock All -->
     <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="8,6">
       <CheckBox Grid.Column="0"
-                Content="{DynamicResource Text.GitLFS.Locks.OnlyMine}"
+                Content="Show only my locks"
                 IsChecked="{Binding ShowOnlyMyLocks, Mode=TwoWay}"
                 VerticalAlignment="Center">
         <CheckBox.IsEnabled>
@@ -117,7 +117,7 @@
 
       <Button Grid.Column="1"
               Classes="flat primary"
-              Content="{DynamicResource Text.GitLFS.Locks.UnlockAllMyLocks}"
+              Content="Unlock all of my locks"
               Click="OnUnlockAllMyLocksButtonClicked">
         <Button.IsEnabled>
           <MultiBinding Converter="{x:Static BoolConverters.And}">

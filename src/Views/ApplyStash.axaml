@@ -14,14 +14,14 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.ApplyStash}"/>
+                 Text="Apply Stash"/>
     </StackPanel>
 
     <Grid Margin="0,16,8,0" RowDefinitions="32,32,32" ColumnDefinitions="100,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.ApplyStash.Stash}"/>
+                 Text="Stash:"/>
       <Grid Grid.Row="0" Grid.Column="1" ColumnDefinitions="Auto,Auto,*">
         <Path Grid.Column="0"
               Width="12" Height="12"
@@ -34,12 +34,12 @@
       </Grid>
 
       <CheckBox Grid.Row="1" Grid.Column="1"
-                Content="{DynamicResource Text.ApplyStash.RestoreIndex}"
+                Content="Reinstate the index's changes"
                 IsChecked="{Binding RestoreIndex, Mode=TwoWay}"
                 ToolTip.Tip="--index"/>
 
       <CheckBox Grid.Row="2" Grid.Column="1"
-                Content="{DynamicResource Text.ApplyStash.DropAfterApply}"
+                Content="Delete after applying"
                 IsChecked="{Binding DropAfterApply, Mode=TwoWay}"/>
     </Grid>
   </StackPanel>

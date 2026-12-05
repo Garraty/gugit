@@ -19,7 +19,7 @@
               Command="{Binding StopSearch}">
         <ToolTip.Tip>
           <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-            <TextBlock Text="{DynamicResource Text.Repository.Search.Back}" VerticalAlignment="Center"/>
+            <TextBlock Text="Back to branches" VerticalAlignment="Center"/>
             <TextBlock Margin="16,0,0,0"
                        Text="{OnPlatform Ctrl+Shift+F, macOS=⌘+⇧+F}"
                        FontSize="11"
@@ -34,7 +34,7 @@
       <TextBlock Grid.Column="1"
                  Margin="0,6,0,8"
                  HorizontalAlignment="Center"
-                 Text="{DynamicResource Text.Repository.Search}"
+                 Text="SEARCH COMMITS"
                  Foreground="{DynamicResource Brush.FG2}"
                  FontWeight="Bold"/>
       <Border Grid.Column="2" Width="24"/>
@@ -157,7 +157,7 @@
     <Grid Grid.Row="2" Margin="4,4,4,4" RowDefinitions="26,Auto" ColumnDefinitions="Auto,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  Classes="group_header_label"
-                 Text="{DynamicResource Text.Repository.Search.Method}"
+                 Text="SEARCH BY"
                  VerticalAlignment="Center"
                  Margin="0,0,8,0"/>
       <ComboBox Grid.Row="0" Grid.Column="1"
@@ -168,11 +168,11 @@
                 BorderBrush="{DynamicResource Brush.Border2}"
                 SelectedIndex="{Binding Method, Mode=TwoWay}">
         <ComboBox.Items>
-          <TextBlock Text="{DynamicResource Text.Repository.Search.BySHA}"/>
-          <TextBlock Text="{DynamicResource Text.Repository.Search.ByAuthor}"/>
-          <TextBlock Text="{DynamicResource Text.Repository.Search.ByMessage}"/>
-          <TextBlock Text="{DynamicResource Text.Repository.Search.ByPath}"/>
-          <TextBlock Text="{DynamicResource Text.Repository.Search.ByContent}"/>
+          <TextBlock Text="SHA"/>
+          <TextBlock Text="Author"/>
+          <TextBlock Text="Message"/>
+          <TextBlock Text="Path"/>
+          <TextBlock Text="Content"/>
         </ComboBox.Items>
       </ComboBox>
 
@@ -180,7 +180,7 @@
                 Height="26"
                 IsChecked="{Binding OnlySearchCurrentBranch, Mode=TwoWay}"
                 IsVisible="{Binding Method, Converter={x:Static c:IntConverters.IsGreaterThanZero}}">
-        <TextBlock Text="{DynamicResource Text.Repository.Search.InCurrentBranch}"/>
+        <TextBlock Text="Current Branch"/>
       </CheckBox>
     </Grid>
 

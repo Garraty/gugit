@@ -25,7 +25,7 @@
                  BorderThickness="1" BorderBrush="{DynamicResource Brush.Border2}"
                  Background="Transparent"
                  CornerRadius="4"
-                 Watermark="{DynamicResource Text.CommitDetail.Files.Search}"
+                 Watermark="Search Files..."
                  Text="{Binding RevisionFileSearchFilter, Mode=TwoWay}"
                  KeyDown="OnSearchBoxKeyDown"
                  TextChanged="OnSearchBoxTextChanged"
@@ -147,7 +147,7 @@
                       HotKey="{OnPlatform Ctrl+O, macOS=⌘+O}">
                 <ToolTip.Tip>
                   <TextBlock>
-                    <Run Text="{DynamicResource Text.Open}"/>
+                    <Run Text="Open"/>
                     <Run Text=" "/>
                     <Run Text="{OnPlatform Ctrl+O, macOS=⌘+O}" FontSize="11" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
                   </TextBlock>

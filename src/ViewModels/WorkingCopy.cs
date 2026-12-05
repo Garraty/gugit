@@ -456,7 +456,7 @@ namespace SourceGit.ViewModels
         {
             var succ = await Commands.SaveChangesAsPatch.ProcessLocalChangesAsync(_repo.FullPath, changes, isUnstaged, saveTo);
             if (succ)
-                _repo.SendNotification(App.Text("SaveAsPatchSuccess"));
+                _repo.SendNotification("Patch has been saved successfully!");
         }
 
         public void DiscardAllChanges()
@@ -649,7 +649,7 @@ namespace SourceGit.ViewModels
 
         public async Task ClearCommitMessageHistoryAsync()
         {
-            var sure = await App.AskConfirmAsync(App.Text("WorkingCopy.ClearCommitHistories.Confirm"));
+            var sure = await App.AskConfirmAsync("Are you sure you want to clear all commit message history? This action cannot be undone.");
             if (sure)
                 _repo.UIStates.RecentCommitMessages.Clear();
         }
@@ -673,7 +673,7 @@ namespace SourceGit.ViewModels
 
             if (_repo.CurrentBranch is { IsDetachedHead: true })
             {
-                var msg = App.Text("WorkingCopy.ConfirmCommitWithDetachedHead");
+                var msg = "You are creating commit on a detached HEAD. Do you want to continue?";
                 var sure = await App.AskConfirmAsync(msg);
                 if (!sure)
                     return;
@@ -681,7 +681,7 @@ namespace SourceGit.ViewModels
 
             if (!string.IsNullOrEmpty(_filter) && _staged.Count > _visibleStaged.Count)
             {
-                var msg = App.Text("WorkingCopy.ConfirmCommitWithFilter", _staged.Count, _visibleStaged.Count, _staged.Count - _visibleStaged.Count);
+                var msg = string.Format("You have staged {0} file(s) but only {1} file(s) displayed ({2} files are filtered out). Do you want to continue?", _staged.Count, _visibleStaged.Count, _staged.Count - _visibleStaged.Count);
                 var sure = await App.AskConfirmAsync(msg);
                 if (!sure)
                     return;

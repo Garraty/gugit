@@ -109,28 +109,26 @@ namespace SourceGit.Views
                 Foreground);
 
             if (_oldMode == 0)
-                ToolTip.SetTip(this, $"{App.Text("FileModeChange.New")}{TranslateMode(_newMode)}");
+                ToolTip.SetTip(this, $"New file mode: {DescribeMode(_newMode)}");
             else if (_newMode == 0)
-                ToolTip.SetTip(this, $"{App.Text("FileModeChange.Deleted")}{TranslateMode(_oldMode)}");
+                ToolTip.SetTip(this, $"Deleted file mode: {DescribeMode(_oldMode)}");
             else
-                ToolTip.SetTip(this, $"{App.Text("FileModeChange")}{TranslateMode(_oldMode)} -> {TranslateMode(_newMode)}");
+                ToolTip.SetTip(this, $"File mode change: {DescribeMode(_oldMode)} -> {DescribeMode(_newMode)}");
 
             return new Size(_label.WidthIncludingTrailingWhitespace + 12, 18);
         }
 
-        private string TranslateMode(int mode)
+        private string DescribeMode(int mode)
         {
-            var key = mode switch
+            return mode switch
             {
-                100644 => "FileModeChange.Normal",
-                100755 => "FileModeChange.Executable",
-                040000 => "FileModeChange.Directory",
-                120000 => "FileModeChange.Symlink",
-                160000 => "FileModeChange.Submodule",
-                _ => "FileModeChange.Unknown"
+                100644 => "Normal",
+                100755 => "Executable",
+                040000 => "Directory",
+                120000 => "Symlink",
+                160000 => "Submodule",
+                _ => "Unknown"
             };
-
-            return App.Text(key);
         }
 
         private int _oldMode = 0;

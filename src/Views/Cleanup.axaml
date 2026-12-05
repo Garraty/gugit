@@ -14,10 +14,10 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.Repository.Clean}"/>
+                 Text="Cleanup (GC &amp; Prune)"/>
     </StackPanel>
 
-    <TextBlock Text="{DynamicResource Text.Repository.CleanTips}"
+    <TextBlock Text="Run `git gc` command for this repository."
                Margin="0,16,0,0"
                HorizontalAlignment="Center"/>
   </StackPanel>

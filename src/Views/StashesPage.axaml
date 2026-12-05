@@ -22,14 +22,14 @@
       <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
         <Path Grid.Column="0" Margin="8,0,0,0" Width="14" Height="14" Fill="{DynamicResource Brush.FG2}" Data="{StaticResource Icons.Stashes}"/>
         <TextBlock Grid.Column="1" Foreground="{DynamicResource Brush.FG2}" FontWeight="Bold" Margin="4,0,0,0">
-          <Run Text="{DynamicResource Text.Stashes.Stashes}"/>
+          <Run Text="STASHES"/>
           <Run Text="{Binding Stashes, Converter={x:Static c:ListConverters.ToCount}, Mode=OneWay}"/>
         </TextBlock>
         <Button Grid.Column="3"
                 Classes="icon_button"
                 Width="26" Height="26"
                 Command="{Binding ClearStashes}"
-                ToolTip.Tip="{DynamicResource Text.Repository.ClearStashes}">
+                ToolTip.Tip="Clear">
           <Path Width="13" Height="13" Data="{StaticResource Icons.RemoveAll}"/>
         </Button>
       </Grid>
@@ -125,7 +125,7 @@
         <Grid ColumnDefinitions="Auto,*,Auto">
           <Path Grid.Column="0" Margin="8,0,0,0" Width="14" Height="14" Fill="{DynamicResource Brush.FG2}" Data="{StaticResource Icons.Changes}"/>
           <TextBlock Grid.Column="1" Foreground="{DynamicResource Brush.FG2}" FontWeight="Bold" Margin="4,0,0,0">
-            <Run Text="{DynamicResource Text.Stashes.Changes}"/>
+            <Run Text="CHANGES"/>
             <Run Text="{Binding Changes, Converter={x:Static c:ListConverters.ToCount}, Mode=OneWay}"/>
           </TextBlock>
 
@@ -160,7 +160,7 @@
       <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
         <Path Width="64" Height="64" Data="{StaticResource Icons.Diff}" Fill="{DynamicResource Brush.FG2}"/>
         <TextBlock Margin="0,16,0,0"
-                   Text="{DynamicResource Text.Diff.Welcome}"
+                   Text="SELECT FILE TO VIEW CHANGES"
                    FontSize="18" FontWeight="Bold"
                    Foreground="{DynamicResource Brush.FG2}"
                    HorizontalAlignment="Center"/>

@@ -11,7 +11,7 @@
                     x:DataType="vm:DirHistories"
                     x:Name="ThisControl"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.DirHistories}"
+                    Title="Dir History"
                     MinWidth="1280" MinHeight="720">
   <Grid RowDefinitions="Auto,28,1,*">
     <!-- TitleBar -->
@@ -29,7 +29,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.DirHistories}"
+                 Text="Dir History"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 

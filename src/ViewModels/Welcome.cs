@@ -133,7 +133,7 @@ namespace SourceGit.ViewModels
         public async Task<Commands.Command.Result> GetRepositoryRootAsync(string path)
         {
             if (!Preferences.Instance.IsGitConfigured())
-                return Commands.Command.Result.Failed(App.Text("NotConfigured"));
+                return Commands.Command.Result.Failed("Git has NOT been configured. Please to go [Preferences] and configure it first.");
 
             var isBare = await new Commands.IsBareRepository(path).GetResultAsync();
             if (isBare)
@@ -155,7 +155,7 @@ namespace SourceGit.ViewModels
         {
             if (!Preferences.Instance.IsGitConfigured())
             {
-                Models.Notification.Send(null, App.Text("NotConfigured"), true);
+                Models.Notification.Send(null, "Git has NOT been configured. Please to go [Preferences] and configure it first.", true);
                 return;
             }
 
@@ -168,7 +168,7 @@ namespace SourceGit.ViewModels
         {
             if (!Preferences.Instance.IsGitConfigured())
             {
-                Models.Notification.Send(null, App.Text("NotConfigured"), true);
+                Models.Notification.Send(null, "Git has NOT been configured. Please to go [Preferences] and configure it first.", true);
                 return;
             }
 
@@ -180,7 +180,7 @@ namespace SourceGit.ViewModels
         public void OpenTerminal()
         {
             if (!Preferences.Instance.IsGitConfigured())
-                Models.Notification.Send(null, App.Text("NotConfigured"), true);
+                Models.Notification.Send(null, "Git has NOT been configured. Please to go [Preferences] and configure it first.", true);
             else
                 Native.OS.OpenTerminal(null);
         }
@@ -189,7 +189,7 @@ namespace SourceGit.ViewModels
         {
             if (!Preferences.Instance.IsGitConfigured())
             {
-                Models.Notification.Send(null, App.Text("NotConfigured"), true);
+                Models.Notification.Send(null, "Git has NOT been configured. Please to go [Preferences] and configure it first.", true);
                 return;
             }
 

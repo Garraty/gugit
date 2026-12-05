@@ -56,7 +56,7 @@ namespace SourceGit.ViewModels
                     if (upstream != null && upstream.Name.Equals(branch.Name, StringComparison.Ordinal))
                     {
                         Upstream = upstream;
-                        DeleteUpstreamTip = App.Text("DeleteBranch.WithTrackingRemote", upstream.FriendlyName);
+                        DeleteUpstreamTip = string.Format("Also delete remote branch ${0}$", upstream.FriendlyName);
                     }
                 }
 

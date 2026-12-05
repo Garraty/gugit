@@ -234,7 +234,7 @@ namespace SourceGit.Views
 
                 var createBranch = new MenuItem();
                 createBranch.Icon = this.CreateMenuIcon("Icons.Branch.Add");
-                createBranch.Header = App.Text("CreateBranch");
+                createBranch.Header = "Create Branch...";
                 createBranch.Click += (_, ev) =>
                 {
                     if (repo.CanCreatePopup())
@@ -246,7 +246,7 @@ namespace SourceGit.Views
                 if (repo.CurrentBranch != null && !tag.SHA.Equals(repo.CurrentBranch.Head, StringComparison.Ordinal))
                 {
                     var checkoutCommit = new MenuItem();
-                    checkoutCommit.Header = App.Text("TagCM.Checkout");
+                    checkoutCommit.Header = "Checkout Tag...";
                     checkoutCommit.Icon = this.CreateMenuIcon("Icons.Detached");
                     checkoutCommit.Click += (_, e) =>
                     {
@@ -259,7 +259,7 @@ namespace SourceGit.Views
                 }
 
                 var pushTag = new MenuItem();
-                pushTag.Header = App.Text("TagCM.Push", tag.Name);
+                pushTag.Header = string.Format("Push ${0}$...", tag.Name);
                 pushTag.Icon = this.CreateMenuIcon("Icons.Push");
                 pushTag.IsEnabled = repo.Remotes.Count > 0;
                 pushTag.Click += (_, ev) =>
@@ -274,7 +274,7 @@ namespace SourceGit.Views
                 if (repo.CurrentBranch is { IsDetachedHead: false } current)
                 {
                     var mergeTag = new MenuItem();
-                    mergeTag.Header = App.Text("TagCM.Merge", tag.Name, current.Name);
+                    mergeTag.Header = string.Format("Merge ${0}$ into ${1}$...", tag.Name, current.Name);
                     mergeTag.Icon = this.CreateMenuIcon("Icons.Merge");
                     mergeTag.Click += (_, ev) =>
                     {
@@ -286,7 +286,7 @@ namespace SourceGit.Views
                 }
 
                 var deleteTag = new MenuItem();
-                deleteTag.Header = App.Text("TagCM.Delete", tag.Name);
+                deleteTag.Header = string.Format("Delete ${0}$...", tag.Name);
                 deleteTag.Icon = this.CreateMenuIcon("Icons.Clear");
                 deleteTag.Click += (_, ev) =>
                 {
@@ -298,7 +298,7 @@ namespace SourceGit.Views
                 menu.Items.Add(new MenuItem() { Header = "-" });
 
                 var compareWithHead = new MenuItem();
-                compareWithHead.Header = App.Text("TagCM.CompareWithHead");
+                compareWithHead.Header = "Compare with HEAD";
                 compareWithHead.Icon = this.CreateMenuIcon("Icons.Compare");
                 compareWithHead.Click += (_, _) =>
                 {
@@ -306,7 +306,7 @@ namespace SourceGit.Views
                 };
 
                 var compareWith = new MenuItem();
-                compareWith.Header = App.Text("TagCM.CompareWith");
+                compareWith.Header = "Compare with...";
                 compareWith.Icon = this.CreateMenuIcon("Icons.Compare");
                 compareWith.Click += (_, _) =>
                 {
@@ -318,7 +318,7 @@ namespace SourceGit.Views
 
                 var archive = new MenuItem();
                 archive.Icon = this.CreateMenuIcon("Icons.Archive");
-                archive.Header = App.Text("Archive");
+                archive.Header = "Archive...";
                 archive.Click += (_, ev) =>
                 {
                     if (repo.CanCreatePopup())
@@ -332,7 +332,7 @@ namespace SourceGit.Views
                 if (actions.Count > 0)
                 {
                     var custom = new MenuItem();
-                    custom.Header = App.Text("TagCM.CustomAction");
+                    custom.Header = "Custom Action";
                     custom.Icon = this.CreateMenuIcon("Icons.Action");
 
                     foreach (var action in actions)
@@ -355,11 +355,11 @@ namespace SourceGit.Views
                 }
 
                 var copy = new MenuItem();
-                copy.Header = App.Text("Copy");
+                copy.Header = "Copy";
                 copy.Icon = this.CreateMenuIcon("Icons.Copy");
 
                 var copyName = new MenuItem();
-                copyName.Header = App.Text("TagCM.Copy.Name");
+                copyName.Header = "Name";
                 copyName.Icon = this.CreateMenuIcon("Icons.Tag");
                 copyName.Click += async (_, ev) =>
                 {
@@ -368,7 +368,7 @@ namespace SourceGit.Views
                 };
 
                 var copyMessage = new MenuItem();
-                copyMessage.Header = App.Text("TagCM.Copy.Message");
+                copyMessage.Header = "Message";
                 copyMessage.Icon = this.CreateMenuIcon("Icons.Info");
                 copyMessage.IsEnabled = !string.IsNullOrEmpty(tag.Message);
                 copyMessage.Click += async (_, ev) =>
@@ -383,7 +383,7 @@ namespace SourceGit.Views
                 if (tag.Creator is { Email: { Length: > 0 } })
                 {
                     var copyCreator = new MenuItem();
-                    copyCreator.Header = App.Text("TagCM.Copy.Tagger");
+                    copyCreator.Header = "Tagger";
                     copyCreator.Icon = this.CreateMenuIcon("Icons.User");
                     copyCreator.Click += async (_, ev) =>
                     {
@@ -403,7 +403,7 @@ namespace SourceGit.Views
                 if (selected.Count == 2)
                 {
                     var compare = new MenuItem();
-                    compare.Header = App.Text("TagCM.CompareTwo");
+                    compare.Header = "Compare 2 tags";
                     compare.Icon = this.CreateMenuIcon("Icons.Compare");
                     compare.Click += (_, ev) =>
                     {
@@ -418,7 +418,7 @@ namespace SourceGit.Views
                 }
 
                 var deleteMultiple = new MenuItem();
-                deleteMultiple.Header = App.Text("TagCM.DeleteMultiple", selected.Count);
+                deleteMultiple.Header = string.Format("Delete selected {0} tags...", selected.Count);
                 deleteMultiple.Icon = this.CreateMenuIcon("Icons.Clear");
                 deleteMultiple.Click += (_, ev) =>
                 {

@@ -14,7 +14,7 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.Init}"/>
+                 Text="Initialize Repository"/>
     </StackPanel>
 
     <Grid Margin="0,16,8,0" ColumnDefinitions="100,*">
@@ -25,7 +25,7 @@
       </Grid.RowDefinitions>
 
       <TextBlock Grid.Row="0" Grid.Column="0"
-                 Text="{DynamicResource Text.Init.Path}"
+                 Text="Path:"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"/>
       <TextBlock Grid.Row="0" Grid.Column="1"
@@ -34,13 +34,13 @@
       <TextBlock Grid.Row="1" Grid.Column="1"
                  Foreground="{DynamicResource Brush.FG2}"
                  TextWrapping="Wrap">
-        <Run Text="{DynamicResource Text.Init.ErrorMessageTip}"/>
+        <Run Text="Open repository failed. Reason:  "/>
         <Run Text="{Binding Reason, Mode=OneWay}" />
       </TextBlock>
 
       <TextBlock Grid.Row="2" Grid.Column="1"
                  Margin="0,8,0,0"
-                 Text="{DynamicResource Text.Init.CommandTip}"
+                 Text="Do you want to run `git init` command under this path?"
                  TextWrapping="Wrap"/>
     </Grid>
   </StackPanel>

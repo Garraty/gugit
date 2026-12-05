@@ -88,7 +88,7 @@ namespace SourceGit.Views
             if (current != Models.FilterMode.None)
             {
                 var unset = new MenuItem();
-                unset.Header = App.Text("Repository.FilterCommits.Default");
+                unset.Header = "Unset";
                 unset.Click += (_, ev) =>
                 {
                     repo.SetTagFilterMode(tag, Models.FilterMode.None);
@@ -101,7 +101,7 @@ namespace SourceGit.Views
 
             var include = new MenuItem();
             include.Icon = this.CreateMenuIcon("Icons.Filter");
-            include.Header = App.Text("Repository.FilterCommits.Include");
+            include.Header = "Filter in commit graph";
             include.IsEnabled = current != Models.FilterMode.Included;
             include.Click += (_, ev) =>
             {
@@ -111,7 +111,7 @@ namespace SourceGit.Views
 
             var exclude = new MenuItem();
             exclude.Icon = this.CreateMenuIcon("Icons.EyeClose");
-            exclude.Header = App.Text("Repository.FilterCommits.Exclude");
+            exclude.Header = "Hide in commit graph";
             exclude.IsEnabled = current != Models.FilterMode.Excluded;
             exclude.Click += (_, ev) =>
             {
@@ -128,7 +128,7 @@ namespace SourceGit.Views
             if (current != Models.FilterMode.None)
             {
                 var unset = new MenuItem();
-                unset.Header = App.Text("Repository.FilterCommits.Default");
+                unset.Header = "Unset";
                 unset.Click += (_, ev) =>
                 {
                     repo.SetBranchFilterMode(node, Models.FilterMode.None, false, true);
@@ -141,7 +141,7 @@ namespace SourceGit.Views
 
             var include = new MenuItem();
             include.Icon = this.CreateMenuIcon("Icons.Filter");
-            include.Header = App.Text("Repository.FilterCommits.Include");
+            include.Header = "Filter in commit graph";
             include.IsEnabled = current != Models.FilterMode.Included;
             include.Click += (_, ev) =>
             {
@@ -151,7 +151,7 @@ namespace SourceGit.Views
 
             var exclude = new MenuItem();
             exclude.Icon = this.CreateMenuIcon("Icons.EyeClose");
-            exclude.Header = App.Text("Repository.FilterCommits.Exclude");
+            exclude.Header = "Hide in commit graph";
             exclude.IsEnabled = current != Models.FilterMode.Excluded;
             exclude.Click += (_, ev) =>
             {

@@ -17,14 +17,14 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.Merge}"/>
+                 Text="Merge Branch"/>
     </StackPanel>
 
     <Grid Margin="0,16,0,0" RowDefinitions="32,32,32,Auto,Auto" ColumnDefinitions="130,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Merge.Source}"/>
+                 Text="Source:"/>
       <ContentControl Grid.Row="0" Grid.Column="1" Content="{Binding Source}">
         <ContentControl.DataTemplates>
           <DataTemplate DataType="m:Branch">
@@ -63,7 +63,7 @@
       <TextBlock Grid.Row="1" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Merge.Into}"/>
+                 Text="Into:"/>
       <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Height="20" VerticalAlignment="Center">
         <Path Margin="0,0,8,0" Width="14" Height="14" Fill="{DynamicResource Brush.FG1}" Data="{StaticResource Icons.Branch}"/>
         <TextBlock Text="{Binding Into}"/>
@@ -72,7 +72,7 @@
       <TextBlock Grid.Row="2" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.Merge.Mode}"/>
+                 Text="Merge Option:"/>
       <ComboBox Grid.Row="2" Grid.Column="1"
                 Height="28"
                 Padding="8,0"
@@ -108,7 +108,7 @@
 
       <CheckBox Grid.Row="3" Grid.Column="1"
                 Height="32"
-                Content="{DynamicResource Text.Merge.Edit}"
+                Content="Customize merge message"
                 IsChecked="{Binding Edit, Mode=TwoWay}"
                 IsVisible="{Binding CanEditMessage, Mode=OneWay}"
                 ToolTip.Tip="--edit"/>
@@ -124,7 +124,7 @@
 
           <TextBlock Margin="8,0,0,0"
                      VerticalAlignment="Center"
-                     Text="{DynamicResource Text.Merge.Test}"/>
+                     Text="Testing for merge..."/>
         </StackPanel>
 
         <StackPanel Orientation="Horizontal"
@@ -136,7 +136,7 @@
 
           <TextBlock Margin="8,0,0,0"
                      VerticalAlignment="Center"
-                     Text="{DynamicResource Text.Merge.Test.NoConflicts}"/>
+                     Text="Merge can be done without conflicts"/>
         </StackPanel>
 
         <StackPanel Orientation="Horizontal"
@@ -148,7 +148,7 @@
 
           <TextBlock Margin="8,0,0,0"
                      VerticalAlignment="Center"
-                     Text="{DynamicResource Text.Merge.Test.WillCauseConflicts}"/>
+                     Text="Merge will cause conflicts"/>
         </StackPanel>
 
         <StackPanel Orientation="Horizontal"
@@ -160,7 +160,7 @@
 
           <TextBlock Margin="8,0,0,0"
                      VerticalAlignment="Center"
-                     Text="{DynamicResource Text.Merge.Test.UnknownError}"/>
+                     Text="Unknown error occurs while testing for merge"/>
         </StackPanel>
       </Grid>
     </Grid>

@@ -51,7 +51,7 @@ namespace SourceGit.Views
                 sender is Border { DataContext: Models.Stash stash } border)
             {
                 var apply = new MenuItem();
-                apply.Header = App.Text("StashCM.Apply");
+                apply.Header = "Apply";
                 apply.Icon = this.CreateMenuIcon("Icons.CheckCircled");
                 apply.Click += (_, ev) =>
                 {
@@ -60,7 +60,7 @@ namespace SourceGit.Views
                 };
 
                 var branch = new MenuItem();
-                branch.Header = App.Text("StashCM.Branch");
+                branch.Header = "Checkout New Branch";
                 branch.Icon = this.CreateMenuIcon("Icons.Branch.Add");
                 branch.Click += (_, ev) =>
                 {
@@ -69,7 +69,7 @@ namespace SourceGit.Views
                 };
 
                 var drop = new MenuItem();
-                drop.Header = App.Text("StashCM.Drop");
+                drop.Header = "Drop";
                 drop.Icon = this.CreateMenuIcon("Icons.Clear");
                 drop.Tag = "Back/Delete";
                 drop.Click += (_, ev) =>
@@ -79,7 +79,7 @@ namespace SourceGit.Views
                 };
 
                 var patch = new MenuItem();
-                patch.Header = App.Text("StashCM.SaveAsPatch");
+                patch.Header = "Save as Patch...";
                 patch.Icon = this.CreateMenuIcon("Icons.Save");
                 patch.Click += async (_, ev) =>
                 {
@@ -88,7 +88,7 @@ namespace SourceGit.Views
                         return;
 
                     var options = new FilePickerSaveOptions();
-                    options.Title = App.Text("StashCM.SaveAsPatch");
+                    options.Title = "Save as Patch...";
                     options.DefaultExtension = ".patch";
                     options.FileTypeChoices = [new FilePickerFileType("Patch File") { Patterns = ["*.patch"] }];
 
@@ -107,7 +107,7 @@ namespace SourceGit.Views
                 };
 
                 var copy = new MenuItem();
-                copy.Header = App.Text("StashCM.CopyMessage");
+                copy.Header = "Copy Message";
                 copy.Icon = this.CreateMenuIcon("Icons.Copy");
                 copy.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
                 copy.Click += async (_, ev) =>
@@ -156,7 +156,7 @@ namespace SourceGit.Views
                     if (!selection.HasFolder)
                     {
                         var openWithMerger = new MenuItem();
-                        openWithMerger.Header = App.Text("OpenInExternalMergeTool");
+                        openWithMerger.Header = "Open in External Merge Tool";
                         openWithMerger.Icon = this.CreateMenuIcon("Icons.OpenWith");
                         openWithMerger.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+D" : "Ctrl+Shift+D";
                         openWithMerger.Click += (_, ev) =>
@@ -170,7 +170,7 @@ namespace SourceGit.Views
                     if (!selection.HasFolder || selectedSingleFolder)
                     {
                         var explore = new MenuItem();
-                        explore.Header = App.Text("RevealFile");
+                        explore.Header = "Reveal in File Explorer";
                         explore.Icon = this.CreateMenuIcon("Icons.Explore");
                         explore.IsEnabled = selectedSingleFolder ? Directory.Exists(fullPathOfFolder) : File.Exists(changeFullPath);
                         explore.Click += (_, ev) =>
@@ -186,7 +186,7 @@ namespace SourceGit.Views
                 }
 
                 var applyChanges = new MenuItem();
-                applyChanges.Header = App.Text("StashCM.ApplyFileChanges");
+                applyChanges.Header = "Apply Changes";
                 applyChanges.Icon = this.CreateMenuIcon("Icons.Diff");
                 applyChanges.Click += async (_, ev) =>
                 {
@@ -195,7 +195,7 @@ namespace SourceGit.Views
                 };
 
                 var checkoutFiles = new MenuItem();
-                checkoutFiles.Header = App.Text("ChangeCM.CheckoutThisRevision");
+                checkoutFiles.Header = "Reset to This Revision";
                 checkoutFiles.Icon = this.CreateMenuIcon("Icons.File.Checkout");
                 checkoutFiles.Click += async (_, ev) =>
                 {
@@ -204,7 +204,7 @@ namespace SourceGit.Views
                 };
 
                 var copyPath = new MenuItem();
-                copyPath.Header = App.Text("CopyPath");
+                copyPath.Header = "Copy Path";
                 copyPath.Icon = this.CreateMenuIcon("Icons.Copy");
                 copyPath.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
                 copyPath.Click += async (_, ev) =>
@@ -230,7 +230,7 @@ namespace SourceGit.Views
                 };
 
                 var copyFullPath = new MenuItem();
-                copyFullPath.Header = App.Text("CopyFullPath");
+                copyFullPath.Header = "Copy Full Path";
                 copyFullPath.Icon = this.CreateMenuIcon("Icons.Copy");
                 copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
                 copyFullPath.Click += async (_, ev) =>

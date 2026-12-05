@@ -15,14 +15,14 @@
       <TextBlock FontSize="18"
                  Margin="8,0,0,0"
                  Classes="bold"
-                 Text="{DynamicResource Text.ScanRepositories}"/>
+                 Text="Scan Repositories"/>
     </StackPanel>
 
     <Grid Margin="0,16,0,0" RowDefinitions="32,32" ColumnDefinitions="120,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
-                 Text="{DynamicResource Text.ScanRepositories.RootDir}"/>
+                 Text="Root Dir:"/>
       <ComboBox Grid.Row="0" Grid.Column="1"
                 Height="28" Padding="4,0"
                 VerticalAlignment="Center" HorizontalAlignment="Stretch"
@@ -59,7 +59,7 @@
       </TextBox>
 
       <CheckBox Grid.Row="1" Grid.Column="1"
-                Content="{DynamicResource Text.ScanRepositories.UseCustomDir}"
+                Content="Scan another custom directory"
                 IsChecked="{Binding UseCustomDir, Mode=TwoWay}"/>
     </Grid>
   </StackPanel>

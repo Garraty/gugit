@@ -534,12 +534,12 @@ namespace SourceGit.Views
             var pref = ViewModels.Preferences.Instance;
 
             var layout = new MenuItem();
-            layout.Header = new TextBlock() { Text = App.Text("Repository.HistoriesLayout"), FontWeight = FontWeight.Bold };
+            layout.Header = new TextBlock() { Text = "LAYOUT", FontWeight = FontWeight.Bold };
             layout.IsEnabled = false;
 
             var isHorizontal = pref.UseTwoColumnsLayoutInHistories;
             var horizontal = new MenuItem();
-            horizontal.Header = App.Text("Repository.HistoriesLayout.Horizontal");
+            horizontal.Header = "Horizontal";
             if (isHorizontal)
                 horizontal.Icon = this.CreateMenuIcon("Icons.Check");
             horizontal.Click += (_, ev) =>
@@ -549,7 +549,7 @@ namespace SourceGit.Views
             };
 
             var vertical = new MenuItem();
-            vertical.Header = App.Text("Repository.HistoriesLayout.Vertical");
+            vertical.Header = "Vertical";
             if (!isHorizontal)
                 vertical.Icon = this.CreateMenuIcon("Icons.Check");
             vertical.Click += (_, ev) =>
@@ -559,11 +559,11 @@ namespace SourceGit.Views
             };
 
             var showFlags = new MenuItem();
-            showFlags.Header = new TextBlock() { Text = App.Text("Repository.ShowFlags"), FontWeight = FontWeight.Bold };
+            showFlags.Header = new TextBlock() { Text = "SHOW FLAGS", FontWeight = FontWeight.Bold };
             showFlags.IsEnabled = false;
 
             var reflog = new MenuItem();
-            reflog.Header = App.Text("Repository.ShowLostCommits");
+            reflog.Header = "Show lost commits";
             reflog.Tag = "--reflog";
             reflog.IsEnabled = histories.CanToggleReflog;
             if (histories.HasShowFlag(Models.HistoryShowFlags.Reflog))
@@ -575,7 +575,7 @@ namespace SourceGit.Views
             };
 
             var firstParentOnly = new MenuItem();
-            firstParentOnly.Header = App.Text("Repository.ShowFirstParentOnly");
+            firstParentOnly.Header = "First-parent only";
             firstParentOnly.Tag = "--first-parent";
             if (histories.HasShowFlag(Models.HistoryShowFlags.FirstParentOnly))
                 firstParentOnly.Icon = this.CreateMenuIcon("Icons.Check");
@@ -586,7 +586,7 @@ namespace SourceGit.Views
             };
 
             var simplifyByDecoration = new MenuItem();
-            simplifyByDecoration.Header = App.Text("Repository.ShowDecoratedCommitsOnly");
+            simplifyByDecoration.Header = "Decorated commits only";
             simplifyByDecoration.Tag = "--simplify-by-decoration";
             if (histories.HasShowFlag(Models.HistoryShowFlags.SimplifyByDecoration))
                 simplifyByDecoration.Icon = this.CreateMenuIcon("Icons.Check");
@@ -597,11 +597,11 @@ namespace SourceGit.Views
             };
 
             var order = new MenuItem();
-            order.Header = new TextBlock() { Text = App.Text("Repository.HistoriesOrder"), FontWeight = FontWeight.Bold };
+            order.Header = new TextBlock() { Text = "COMMITS ORDER", FontWeight = FontWeight.Bold };
             order.IsEnabled = false;
 
             var dateOrder = new MenuItem();
-            dateOrder.Header = App.Text("Repository.HistoriesOrder.ByDate");
+            dateOrder.Header = "Commit Date";
             dateOrder.Tag = "--date-order";
             if (!histories.EnableTopoOrder)
                 dateOrder.Icon = this.CreateMenuIcon("Icons.Check");
@@ -612,7 +612,7 @@ namespace SourceGit.Views
             };
 
             var topoOrder = new MenuItem();
-            topoOrder.Header = App.Text("Repository.HistoriesOrder.Topo");
+            topoOrder.Header = "Topologically";
             topoOrder.Tag = "--topo-order";
             if (histories.EnableTopoOrder)
                 topoOrder.Icon = this.CreateMenuIcon("Icons.Check");
@@ -623,11 +623,11 @@ namespace SourceGit.Views
             };
 
             var highlights = new MenuItem();
-            highlights.Header = new TextBlock() { Text = App.Text("Histories.HighlightsInGraph"), FontWeight = FontWeight.Bold };
+            highlights.Header = new TextBlock() { Text = "HIGHLIGHTS IN GRAPH", FontWeight = FontWeight.Bold };
             highlights.IsEnabled = false;
 
             var all = new MenuItem();
-            all.Header = App.Text("Histories.HighlightsInGraph.All");
+            all.Header = "All";
             if (histories.GraphHighlighting == Models.CommitGraphHighlighting.All)
                 all.Icon = this.CreateMenuIcon("Icons.Check");
             all.Click += (_, ev) =>
@@ -637,7 +637,7 @@ namespace SourceGit.Views
             };
 
             var currentBranchOnly = new MenuItem();
-            currentBranchOnly.Header = App.Text("Histories.HighlightsInGraph.CurrentBranchOnly");
+            currentBranchOnly.Header = "Current Branch Only";
             if (histories.GraphHighlighting == Models.CommitGraphHighlighting.CurrentBranchOnly)
                 currentBranchOnly.Icon = this.CreateMenuIcon("Icons.Check");
             currentBranchOnly.Click += (_, ev) =>
@@ -647,7 +647,7 @@ namespace SourceGit.Views
             };
 
             var selectedCommitsOnly = new MenuItem();
-            selectedCommitsOnly.Header = App.Text("Histories.HighlightsInGraph.SelectedCommitsOnly");
+            selectedCommitsOnly.Header = "Selected Commits Only";
             if (histories.GraphHighlighting == Models.CommitGraphHighlighting.SelectedCommitsOnly)
                 selectedCommitsOnly.Icon = this.CreateMenuIcon("Icons.Check");
             selectedCommitsOnly.Click += (_, ev) =>
@@ -657,7 +657,7 @@ namespace SourceGit.Views
             };
 
             var selectedCommitsOnlyFirstParent = new MenuItem();
-            selectedCommitsOnlyFirstParent.Header = App.Text("Histories.HighlightsInGraph.SelectedCommitsOnlyFirstParent");
+            selectedCommitsOnlyFirstParent.Header = "Selected Commits (First-parent Only)";
             if (histories.GraphHighlighting == Models.CommitGraphHighlighting.SelectedCommitsOnlyFirstParent)
                 selectedCommitsOnlyFirstParent.Icon = this.CreateMenuIcon("Icons.Check");
             selectedCommitsOnlyFirstParent.Click += (_, ev) =>
@@ -667,7 +667,7 @@ namespace SourceGit.Views
             };
 
             var currentBranchAndSelectedCommits = new MenuItem();
-            currentBranchAndSelectedCommits.Header = App.Text("Histories.HighlightsInGraph.CurrentBranchAndSelectedCommits");
+            currentBranchAndSelectedCommits.Header = "Current Branch & Selected Commits";
             if (histories.GraphHighlighting == Models.CommitGraphHighlighting.CurrentBranchAndSelectedCommits)
                 currentBranchAndSelectedCommits.Icon = this.CreateMenuIcon("Icons.Check");
             currentBranchAndSelectedCommits.Click += (_, ev) =>
@@ -677,11 +677,11 @@ namespace SourceGit.Views
             };
 
             var columnsHeader = new MenuItem();
-            columnsHeader.Header = new TextBlock() { Text = App.Text("Histories.ShowColumns"), FontWeight = FontWeight.Bold };
+            columnsHeader.Header = new TextBlock() { Text = "SHOW COLUMNS", FontWeight = FontWeight.Bold };
             columnsHeader.IsEnabled = false;
 
             var authorColumn = new MenuItem();
-            authorColumn.Header = App.Text("Histories.Header.Author");
+            authorColumn.Header = "AUTHOR";
             if (histories.IsAuthorColumnVisible)
                 authorColumn.Icon = this.CreateMenuIcon("Icons.Check");
             authorColumn.Click += (_, ev) =>
@@ -691,7 +691,7 @@ namespace SourceGit.Views
             };
 
             var shaColumn = new MenuItem();
-            shaColumn.Header = App.Text("Histories.Header.SHA");
+            shaColumn.Header = "SHA";
             if (histories.IsSHAColumnVisible)
                 shaColumn.Icon = this.CreateMenuIcon("Icons.Check");
             shaColumn.Click += (_, ev) =>
@@ -701,7 +701,7 @@ namespace SourceGit.Views
             };
 
             var authorTimeColumn = new MenuItem();
-            authorTimeColumn.Header = App.Text("Histories.Header.AuthorTime");
+            authorTimeColumn.Header = "AUTHOR TIME";
             if (histories.IsAuthorTimeColumnVisible)
                 authorTimeColumn.Icon = this.CreateMenuIcon("Icons.Check");
             authorTimeColumn.Click += (_, ev) =>
@@ -711,7 +711,7 @@ namespace SourceGit.Views
             };
 
             var commitTimeColumn = new MenuItem();
-            commitTimeColumn.Header = App.Text("Histories.Header.CommitTime");
+            commitTimeColumn.Header = "COMMIT TIME";
             if (histories.IsCommitTimeColumnVisible)
                 commitTimeColumn.Icon = this.CreateMenuIcon("Icons.Check");
             commitTimeColumn.Click += (_, ev) =>
@@ -915,7 +915,7 @@ namespace SourceGit.Views
                 if (canCherryPick)
                 {
                     var cherryPick = new MenuItem();
-                    cherryPick.Header = App.Text("CommitCM.CherryPickMultiple");
+                    cherryPick.Header = "Cherry-Pick...";
                     cherryPick.Icon = this.CreateMenuIcon("Icons.CherryPick");
                     cherryPick.Click += (_, e) =>
                     {
@@ -929,7 +929,7 @@ namespace SourceGit.Views
                 if (canMerge)
                 {
                     var merge = new MenuItem();
-                    merge.Header = App.Text("CommitCM.MergeMultiple");
+                    merge.Header = "Merge...";
                     merge.Icon = this.CreateMenuIcon("Icons.Merge");
                     merge.Click += (_, e) =>
                     {
@@ -946,7 +946,7 @@ namespace SourceGit.Views
 
             var saveToPatch = new MenuItem();
             saveToPatch.Icon = this.CreateMenuIcon("Icons.Save");
-            saveToPatch.Header = App.Text("CommitCM.SaveAsPatch");
+            saveToPatch.Header = "Save as Patch...";
             saveToPatch.Click += async (_, e) =>
             {
                 var storageProvider = TopLevel.GetTopLevel(this)?.StorageProvider;
@@ -970,7 +970,7 @@ namespace SourceGit.Views
                         }
 
                         if (succ)
-                            repo.SendNotification(App.Text("SaveAsPatchSuccess"));
+                            repo.SendNotification("Patch has been saved successfully!");
                     }
                 }
                 catch (Exception exception)
@@ -984,7 +984,7 @@ namespace SourceGit.Views
             menu.Items.Add(new MenuItem() { Header = "-" });
 
             var copyInfos = new MenuItem();
-            copyInfos.Header = App.Text("CommitCM.CopySHA") + " - " + App.Text("CommitCM.CopySubject");
+            copyInfos.Header = "SHA" + " - " + "Subject";
             copyInfos.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
             copyInfos.Click += async (_, e) =>
             {
@@ -997,7 +997,7 @@ namespace SourceGit.Views
             };
 
             var copyShas = new MenuItem();
-            copyShas.Header = App.Text("CommitCM.CopySHA");
+            copyShas.Header = "SHA";
             copyShas.Icon = this.CreateMenuIcon("Icons.Hash");
             copyShas.Click += async (_, e) =>
             {
@@ -1010,7 +1010,7 @@ namespace SourceGit.Views
             };
 
             var copySubjects = new MenuItem();
-            copySubjects.Header = App.Text("CommitCM.CopySubject");
+            copySubjects.Header = "Subject";
             copySubjects.Icon = this.CreateMenuIcon("Icons.Subject");
             copySubjects.Click += async (_, e) =>
             {
@@ -1023,7 +1023,7 @@ namespace SourceGit.Views
             };
 
             var copyMessage = new MenuItem();
-            copyMessage.Header = App.Text("CommitCM.CopyCommitMessage");
+            copyMessage.Header = "Message";
             copyMessage.Icon = this.CreateMenuIcon("Icons.Message");
             copyMessage.Click += async (_, e) =>
             {
@@ -1040,7 +1040,7 @@ namespace SourceGit.Views
             };
 
             var copy = new MenuItem();
-            copy.Header = App.Text("Copy");
+            copy.Header = "Copy";
             copy.Icon = this.CreateMenuIcon("Icons.Copy");
             copy.Items.Add(copyInfos);
             copy.Items.Add(new MenuItem() { Header = "-" });
@@ -1100,7 +1100,7 @@ namespace SourceGit.Views
 
             var createBranch = new MenuItem();
             createBranch.Icon = this.CreateMenuIcon("Icons.Branch.Add");
-            createBranch.Header = App.Text("CreateBranch");
+            createBranch.Header = "Create Branch...";
             createBranch.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+B" : "Ctrl+Shift+B";
             createBranch.Click += (_, e) =>
             {
@@ -1112,7 +1112,7 @@ namespace SourceGit.Views
 
             var createTag = new MenuItem();
             createTag.Icon = this.CreateMenuIcon("Icons.Tag.Add");
-            createTag.Header = App.Text("CreateTag");
+            createTag.Header = "Create Tag...";
             createTag.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+T" : "Ctrl+Shift+T";
             createTag.Click += (_, e) =>
             {
@@ -1132,7 +1132,7 @@ namespace SourceGit.Views
                 if (!isHead)
                 {
                     var reset = new MenuItem();
-                    reset.Header = App.Text("CommitCM.Reset", current.Name, target);
+                    reset.Header = string.Format("Reset ${0}$ to ${1}$...", current.Name, target);
                     reset.Icon = this.CreateMenuIcon("Icons.Reset");
                     reset.Click += (_, e) =>
                     {
@@ -1146,7 +1146,7 @@ namespace SourceGit.Views
                 if (!commit.IsMerged)
                 {
                     var rebase = new MenuItem();
-                    rebase.Header = App.Text("CommitCM.Rebase", current.Name, target);
+                    rebase.Header = string.Format("Rebase ${0}$ on ${1}$...", current.Name, target);
                     rebase.Icon = this.CreateMenuIcon("Icons.Rebase");
                     rebase.Click += (_, e) =>
                     {
@@ -1157,7 +1157,7 @@ namespace SourceGit.Views
                     menu.Items.Add(rebase);
 
                     var merge = new MenuItem();
-                    merge.Header = App.Text("BranchCM.Merge", target, current.Name);
+                    merge.Header = string.Format("Merge ${0}$ into ${1}$...", target, current.Name);
                     merge.Icon = this.CreateMenuIcon("Icons.Merge");
                     merge.Click += (_, e) =>
                     {
@@ -1208,7 +1208,7 @@ namespace SourceGit.Views
                 }
 
                 var cherryPick = new MenuItem();
-                cherryPick.Header = App.Text("CommitCM.CherryPick");
+                cherryPick.Header = "Cherry-Pick Commit...";
                 cherryPick.Icon = this.CreateMenuIcon("Icons.CherryPick");
                 cherryPick.Click += async (_, e) =>
                 {
@@ -1218,7 +1218,7 @@ namespace SourceGit.Views
                 menu.Items.Add(cherryPick);
 
                 var revert = new MenuItem();
-                revert.Header = App.Text("CommitCM.Revert");
+                revert.Header = "Revert Commit...";
                 revert.Icon = this.CreateMenuIcon("Icons.Undo");
                 revert.Click += (_, e) =>
                 {
@@ -1231,7 +1231,7 @@ namespace SourceGit.Views
                 if (!isHead)
                 {
                     var checkoutCommit = new MenuItem();
-                    checkoutCommit.Header = App.Text("CommitCM.Checkout");
+                    checkoutCommit.Header = "Checkout Commit...";
                     checkoutCommit.Icon = this.CreateMenuIcon("Icons.Detached");
                     checkoutCommit.Click += (_, e) =>
                     {
@@ -1245,13 +1245,13 @@ namespace SourceGit.Views
                 if (commit.IsMerged && commit.Parents.Count > 0)
                 {
                     var interactiveRebase = new MenuItem();
-                    interactiveRebase.Header = App.Text("CommitCM.InteractiveRebase");
+                    interactiveRebase.Header = "Interactive Rebase";
                     interactiveRebase.Icon = this.CreateMenuIcon("Icons.InteractiveRebase");
 
                     if (!isHead)
                     {
                         var manually = new MenuItem();
-                        manually.Header = App.Text("CommitCM.InteractiveRebase.Manually", current.Name, target);
+                        manually.Header = string.Format("Interactively Rebase ${0}$ on ${1}$", current.Name, target);
                         manually.Click += async (_, e) =>
                         {
                             await this.ShowDialogAsync(new ViewModels.InteractiveRebase(repo, commit));
@@ -1263,7 +1263,7 @@ namespace SourceGit.Views
                     }
 
                     var reword = new MenuItem();
-                    reword.Header = App.Text("CommitCM.InteractiveRebase.Reword");
+                    reword.Header = "Reword...";
                     reword.Icon = this.CreateMenuIcon("Icons.Rename");
                     reword.Click += async (_, e) =>
                     {
@@ -1272,7 +1272,7 @@ namespace SourceGit.Views
                     };
 
                     var edit = new MenuItem();
-                    edit.Header = App.Text("CommitCM.InteractiveRebase.Edit");
+                    edit.Header = "Edit...";
                     edit.Icon = this.CreateMenuIcon("Icons.Edit");
                     edit.Click += async (_, e) =>
                     {
@@ -1281,7 +1281,7 @@ namespace SourceGit.Views
                     };
 
                     var squash = new MenuItem();
-                    squash.Header = App.Text("CommitCM.InteractiveRebase.Squash");
+                    squash.Header = "Squash into Parent...";
                     squash.Icon = this.CreateMenuIcon("Icons.SquashIntoParent");
                     squash.Click += async (_, e) =>
                     {
@@ -1290,7 +1290,7 @@ namespace SourceGit.Views
                     };
 
                     var fixup = new MenuItem();
-                    fixup.Header = App.Text("CommitCM.InteractiveRebase.Fixup");
+                    fixup.Header = "Fixup into Parent...";
                     fixup.Icon = this.CreateMenuIcon("Icons.Fix");
                     fixup.Click += async (_, e) =>
                     {
@@ -1299,7 +1299,7 @@ namespace SourceGit.Views
                     };
 
                     var drop = new MenuItem();
-                    drop.Header = App.Text("CommitCM.InteractiveRebase.Drop");
+                    drop.Header = "Drop...";
                     drop.Icon = this.CreateMenuIcon("Icons.Clear");
                     drop.Click += async (_, e) =>
                     {
@@ -1319,7 +1319,7 @@ namespace SourceGit.Views
                 else
                 {
                     var interactiveRebase = new MenuItem();
-                    interactiveRebase.Header = App.Text("CommitCM.InteractiveRebase.Manually", current.Name, target);
+                    interactiveRebase.Header = string.Format("Interactively Rebase ${0}$ on ${1}$", current.Name, target);
                     interactiveRebase.Icon = this.CreateMenuIcon("Icons.InteractiveRebase");
                     interactiveRebase.Click += async (_, e) =>
                     {
@@ -1340,7 +1340,7 @@ namespace SourceGit.Views
                 {
                     var upstream = repo.Branches.Find(x => x.FullName.Equals(current.Upstream, StringComparison.Ordinal));
                     var pushRevision = new MenuItem();
-                    pushRevision.Header = App.Text("CommitCM.PushRevision", commit.SHA.Substring(0, 10), upstream.FriendlyName);
+                    pushRevision.Header = string.Format("Push ${0}$ to ${1}$...", commit.SHA.Substring(0, 10), upstream.FriendlyName);
                     pushRevision.Icon = this.CreateMenuIcon("Icons.Push");
                     pushRevision.Click += (_, e) =>
                     {
@@ -1353,7 +1353,7 @@ namespace SourceGit.Views
                 }
 
                 var compareWithHead = new MenuItem();
-                compareWithHead.Header = App.Text("CommitCM.CompareWithHead");
+                compareWithHead.Header = "Compare with HEAD";
                 compareWithHead.Icon = this.CreateMenuIcon("Icons.Compare");
                 compareWithHead.Click += async (_, e) =>
                 {
@@ -1368,7 +1368,7 @@ namespace SourceGit.Views
                 if (repo.LocalChangesCount > 0)
                 {
                     var compareWithWorktree = new MenuItem();
-                    compareWithWorktree.Header = App.Text("CommitCM.CompareWithWorktree");
+                    compareWithWorktree.Header = "Compare with Worktree";
                     compareWithWorktree.Icon = this.CreateMenuIcon("Icons.Compare");
                     compareWithWorktree.Click += (_, e) =>
                     {
@@ -1383,7 +1383,7 @@ namespace SourceGit.Views
 
             var saveToPatch = new MenuItem();
             saveToPatch.Icon = this.CreateMenuIcon("Icons.Save");
-            saveToPatch.Header = App.Text("CommitCM.SaveAsPatch");
+            saveToPatch.Header = "Save as Patch...";
             saveToPatch.Click += async (_, e) =>
             {
                 var storageProvider = TopLevel.GetTopLevel(this)?.StorageProvider;
@@ -1400,7 +1400,7 @@ namespace SourceGit.Views
                         var folderPath = folder is { Path: { IsAbsoluteUri: true } path } ? path.LocalPath : folder.Path.ToString();
                         var succ = await repo.SaveCommitAsPatchAsync(commit, folderPath);
                         if (succ)
-                            repo.SendNotification(App.Text("SaveAsPatchSuccess"));
+                            repo.SendNotification("Patch has been saved successfully!");
                     }
                 }
                 catch (Exception exception)
@@ -1414,7 +1414,7 @@ namespace SourceGit.Views
 
             var archive = new MenuItem();
             archive.Icon = this.CreateMenuIcon("Icons.Archive");
-            archive.Header = App.Text("Archive");
+            archive.Header = "Archive...";
             archive.Click += (_, e) =>
             {
                 if (repo.CanCreatePopup())
@@ -1428,7 +1428,7 @@ namespace SourceGit.Views
             if (actions.Count > 0)
             {
                 var custom = new MenuItem();
-                custom.Header = App.Text("CommitCM.CustomAction");
+                custom.Header = "Custom Action";
                 custom.Icon = this.CreateMenuIcon("Icons.Action");
 
                 foreach (var action in actions)
@@ -1451,7 +1451,7 @@ namespace SourceGit.Views
             }
 
             var copyInfo = new MenuItem();
-            copyInfo.Header = App.Text("CommitCM.CopySHA") + " - " + App.Text("CommitCM.CopySubject");
+            copyInfo.Header = "SHA" + " - " + "Subject";
             copyInfo.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
             copyInfo.Click += async (_, e) =>
             {
@@ -1460,7 +1460,7 @@ namespace SourceGit.Views
             };
 
             var copySHA = new MenuItem();
-            copySHA.Header = App.Text("CommitCM.CopySHA");
+            copySHA.Header = "SHA";
             copySHA.Icon = this.CreateMenuIcon("Icons.Hash");
             copySHA.Click += async (_, e) =>
             {
@@ -1469,7 +1469,7 @@ namespace SourceGit.Views
             };
 
             var copySubject = new MenuItem();
-            copySubject.Header = App.Text("CommitCM.CopySubject");
+            copySubject.Header = "Subject";
             copySubject.Icon = this.CreateMenuIcon("Icons.Subject");
             copySubject.Click += async (_, e) =>
             {
@@ -1478,7 +1478,7 @@ namespace SourceGit.Views
             };
 
             var copyMessage = new MenuItem();
-            copyMessage.Header = App.Text("CommitCM.CopyCommitMessage");
+            copyMessage.Header = "Message";
             copyMessage.Icon = this.CreateMenuIcon("Icons.Message");
             copyMessage.Click += async (_, e) =>
             {
@@ -1488,7 +1488,7 @@ namespace SourceGit.Views
             };
 
             var copyAuthor = new MenuItem();
-            copyAuthor.Header = App.Text("CommitCM.CopyAuthor");
+            copyAuthor.Header = "Author";
             copyAuthor.Icon = this.CreateMenuIcon("Icons.User");
             copyAuthor.Click += async (_, e) =>
             {
@@ -1497,7 +1497,7 @@ namespace SourceGit.Views
             };
 
             var copyCommitter = new MenuItem();
-            copyCommitter.Header = App.Text("CommitCM.CopyCommitter");
+            copyCommitter.Header = "Committer";
             copyCommitter.Icon = this.CreateMenuIcon("Icons.User");
             copyCommitter.Click += async (_, e) =>
             {
@@ -1506,7 +1506,7 @@ namespace SourceGit.Views
             };
 
             var copyAuthorTime = new MenuItem();
-            copyAuthorTime.Header = App.Text("CommitCM.CopyAuthorTime");
+            copyAuthorTime.Header = "Author Time";
             copyAuthorTime.Icon = this.CreateMenuIcon("Icons.DateTime");
             copyAuthorTime.Click += async (_, e) =>
             {
@@ -1515,7 +1515,7 @@ namespace SourceGit.Views
             };
 
             var copyCommitterTime = new MenuItem();
-            copyCommitterTime.Header = App.Text("CommitCM.CopyCommitterTime");
+            copyCommitterTime.Header = "Committer Time";
             copyCommitterTime.Icon = this.CreateMenuIcon("Icons.DateTime");
             copyCommitterTime.Click += async (_, e) =>
             {
@@ -1524,7 +1524,7 @@ namespace SourceGit.Views
             };
 
             var copy = new MenuItem();
-            copy.Header = App.Text("Copy");
+            copy.Header = "Copy";
             copy.Icon = this.CreateMenuIcon("Icons.Copy");
             copy.Items.Add(copyInfo);
             copy.Items.Add(new MenuItem() { Header = "-" });
@@ -1557,7 +1557,7 @@ namespace SourceGit.Views
                 var upstream = current.Upstream.Substring(13);
 
                 var fastForward = new MenuItem();
-                fastForward.Header = App.Text("BranchCM.FastForward", upstream);
+                fastForward.Header = string.Format("Fast-Forward to ${0}$", upstream);
                 fastForward.Icon = this.CreateMenuIcon("Icons.FastForward");
                 fastForward.IsEnabled = current.Ahead.Count == 0 && current.Behind.Count > 0;
                 fastForward.Click += async (_, e) =>
@@ -1574,7 +1574,7 @@ namespace SourceGit.Views
                 submenu.Items.Add(fastForward);
 
                 var pull = new MenuItem();
-                pull.Header = App.Text("BranchCM.Pull", upstream);
+                pull.Header = string.Format("Pull ${0}$...", upstream);
                 pull.Icon = this.CreateMenuIcon("Icons.Pull");
                 pull.Click += (_, e) =>
                 {
@@ -1586,7 +1586,7 @@ namespace SourceGit.Views
             }
 
             var push = new MenuItem();
-            push.Header = App.Text("BranchCM.Push", current.Name);
+            push.Header = string.Format("Push ${0}$...", current.Name);
             push.Icon = this.CreateMenuIcon("Icons.Push");
             push.IsEnabled = repo.Remotes.Count > 0;
             push.Click += (_, e) =>
@@ -1599,8 +1599,8 @@ namespace SourceGit.Views
 
             var pin = new MenuItem();
             pin.Header = repo.IsBranchPinned(current)
-                ? App.Text("BranchCM.Unpin", current.Name)
-                : App.Text("BranchCM.Pin", current.Name);
+                ? string.Format("Unpin ${0}$", current.Name)
+                : string.Format("Pin ${0}$", current.Name);
             pin.Icon = this.CreateMenuIcon("Icons.Pin");
             pin.Click += (_, e) =>
             {
@@ -1610,7 +1610,7 @@ namespace SourceGit.Views
             submenu.Items.Add(pin);
 
             var rename = new MenuItem();
-            rename.Header = App.Text("BranchCM.Rename", current.Name);
+            rename.Header = string.Format("Rename ${0}$...", current.Name);
             rename.Icon = this.CreateMenuIcon("Icons.Rename");
             rename.Click += (_, e) =>
             {
@@ -1627,7 +1627,7 @@ namespace SourceGit.Views
                 if (type != Models.GitFlowBranchType.None)
                 {
                     var finish = new MenuItem();
-                    finish.Header = App.Text("BranchCM.Finish", current.Name);
+                    finish.Header = string.Format("Git Flow - Finish ${0}$...", current.Name);
                     finish.Icon = this.CreateMenuIcon("Icons.GitFlow.Finish");
                     finish.Click += (_, e) =>
                     {
@@ -1641,7 +1641,7 @@ namespace SourceGit.Views
             }
 
             var copy = new MenuItem();
-            copy.Header = App.Text("BranchCM.CopyName");
+            copy.Header = "Copy Branch Name";
             copy.Icon = this.CreateMenuIcon("Icons.Copy");
             copy.Click += async (_, e) =>
             {
@@ -1672,7 +1672,7 @@ namespace SourceGit.Views
                 if (hasNoWorktree)
                 {
                     var checkout = new MenuItem();
-                    checkout.Header = App.Text("BranchCM.Checkout", branch.Name);
+                    checkout.Header = string.Format("Checkout ${0}$...", branch.Name);
                     checkout.Icon = this.CreateMenuIcon("Icons.Check");
                     checkout.Click += async (_, e) =>
                     {
@@ -1682,7 +1682,7 @@ namespace SourceGit.Views
                     submenu.Items.Add(checkout);
 
                     var checkoutAsWorktree = new MenuItem();
-                    checkoutAsWorktree.Header = App.Text("BranchCM.CheckoutAsWorktree", branch.Name);
+                    checkoutAsWorktree.Header = string.Format("Checkout ${0}$ as worktree...", branch.Name);
                     checkoutAsWorktree.Icon = this.CreateMenuIcon("Icons.Worktree.Add");
                     checkoutAsWorktree.Click += (_, e) =>
                     {
@@ -1696,7 +1696,7 @@ namespace SourceGit.Views
                 else
                 {
                     var checkout = new MenuItem();
-                    checkout.Header = App.Text("BranchCM.SwitchToWorktree", branch.Name);
+                    checkout.Header = string.Format("Switch to ${0}$ (worktree)", branch.Name);
                     checkout.Icon = this.CreateMenuIcon("Icons.Check");
                     checkout.Click += async (_, e) =>
                     {
@@ -1707,7 +1707,7 @@ namespace SourceGit.Views
                 }
 
                 var merge = new MenuItem();
-                merge.Header = App.Text("BranchCM.Merge", branch.Name, current.Name);
+                merge.Header = string.Format("Merge ${0}$ into ${1}$...", branch.Name, current.Name);
                 merge.Icon = this.CreateMenuIcon("Icons.Merge");
                 merge.IsEnabled = !merged;
                 merge.Click += (_, e) =>
@@ -1721,7 +1721,7 @@ namespace SourceGit.Views
             else
             {
                 var checkout = new MenuItem();
-                checkout.Header = App.Text("BranchCM.SwitchToWorktree", branch.Name);
+                checkout.Header = string.Format("Switch to ${0}$ (worktree)", branch.Name);
                 checkout.Icon = this.CreateMenuIcon("Icons.Check");
                 checkout.Click += async (_, e) =>
                 {
@@ -1732,7 +1732,7 @@ namespace SourceGit.Views
             }
 
             var push = new MenuItem();
-            push.Header = App.Text("BranchCM.Push", branch.Name);
+            push.Header = string.Format("Push ${0}$...", branch.Name);
             push.Icon = this.CreateMenuIcon("Icons.Push");
             push.IsEnabled = repo.Remotes.Count > 0;
             push.Click += (_, e) =>
@@ -1745,8 +1745,8 @@ namespace SourceGit.Views
 
             var pin = new MenuItem();
             pin.Header = repo.IsBranchPinned(branch)
-                ? App.Text("BranchCM.Unpin", branch.Name)
-                : App.Text("BranchCM.Pin", branch.Name);
+                ? string.Format("Unpin ${0}$", branch.Name)
+                : string.Format("Pin ${0}$", branch.Name);
             pin.Icon = this.CreateMenuIcon("Icons.Pin");
             pin.Click += (_, e) =>
             {
@@ -1756,7 +1756,7 @@ namespace SourceGit.Views
             submenu.Items.Add(pin);
 
             var rename = new MenuItem();
-            rename.Header = App.Text("BranchCM.Rename", branch.Name);
+            rename.Header = string.Format("Rename ${0}$...", branch.Name);
             rename.Icon = this.CreateMenuIcon("Icons.Rename");
             rename.Click += (_, e) =>
             {
@@ -1767,7 +1767,7 @@ namespace SourceGit.Views
             submenu.Items.Add(rename);
 
             var delete = new MenuItem();
-            delete.Header = App.Text("BranchCM.Delete", branch.Name);
+            delete.Header = string.Format("Delete ${0}$...", branch.Name);
             delete.Icon = this.CreateMenuIcon("Icons.Clear");
             delete.Click += (_, e) =>
             {
@@ -1784,7 +1784,7 @@ namespace SourceGit.Views
                 if (type != Models.GitFlowBranchType.None)
                 {
                     var finish = new MenuItem();
-                    finish.Header = App.Text("BranchCM.Finish", branch.Name);
+                    finish.Header = string.Format("Git Flow - Finish ${0}$...", branch.Name);
                     finish.Icon = this.CreateMenuIcon("Icons.GitFlow.Finish");
                     finish.Click += (_, e) =>
                     {
@@ -1798,7 +1798,7 @@ namespace SourceGit.Views
             }
 
             var compare = new MenuItem();
-            compare.Header = App.Text("BranchCM.CompareWithSpecial", current.Name);
+            compare.Header = string.Format("Compare with ${0}$", current.Name);
             compare.Icon = this.CreateMenuIcon("Icons.Compare");
             compare.Click += (_, e) =>
             {
@@ -1810,7 +1810,7 @@ namespace SourceGit.Views
             submenu.Items.Add(new MenuItem() { Header = "-" });
 
             var copy = new MenuItem();
-            copy.Header = App.Text("BranchCM.CopyName");
+            copy.Header = "Copy Branch Name";
             copy.Icon = this.CreateMenuIcon("Icons.Copy");
             copy.Click += async (_, e) =>
             {
@@ -1840,7 +1840,7 @@ namespace SourceGit.Views
             submenu.Items.Add(new MenuItem() { Header = "-" });
 
             var checkout = new MenuItem();
-            checkout.Header = App.Text("BranchCM.Checkout", name);
+            checkout.Header = string.Format("Checkout ${0}$...", name);
             checkout.Icon = this.CreateMenuIcon("Icons.Check");
             checkout.IsEnabled = !repo.IsBare;
             checkout.Click += async (_, e) =>
@@ -1851,7 +1851,7 @@ namespace SourceGit.Views
             submenu.Items.Add(checkout);
 
             var checkoutAsWorktree = new MenuItem();
-            checkoutAsWorktree.Header = App.Text("BranchCM.CheckoutAsWorktree", name);
+            checkoutAsWorktree.Header = string.Format("Checkout ${0}$ as worktree...", name);
             checkoutAsWorktree.Icon = this.CreateMenuIcon("Icons.Worktree.Add");
             checkoutAsWorktree.Click += (_, e) =>
             {
@@ -1862,7 +1862,7 @@ namespace SourceGit.Views
             submenu.Items.Add(checkoutAsWorktree);
 
             var merge = new MenuItem();
-            merge.Header = App.Text("BranchCM.Merge", name, current.Name);
+            merge.Header = string.Format("Merge ${0}$ into ${1}$...", name, current.Name);
             merge.Icon = this.CreateMenuIcon("Icons.Merge");
             merge.IsEnabled = !merged;
             merge.Click += (_, e) =>
@@ -1874,7 +1874,7 @@ namespace SourceGit.Views
             submenu.Items.Add(merge);
 
             var delete = new MenuItem();
-            delete.Header = App.Text("BranchCM.Delete", name);
+            delete.Header = string.Format("Delete ${0}$...", name);
             delete.Icon = this.CreateMenuIcon("Icons.Clear");
             delete.Click += (_, e) =>
             {
@@ -1886,7 +1886,7 @@ namespace SourceGit.Views
             submenu.Items.Add(new MenuItem() { Header = "-" });
 
             var compare = new MenuItem();
-            compare.Header = App.Text("BranchCM.CompareWithSpecial", current.Name);
+            compare.Header = string.Format("Compare with ${0}$", current.Name);
             compare.Icon = this.CreateMenuIcon("Icons.Compare");
             compare.Click += (_, e) =>
             {
@@ -1898,7 +1898,7 @@ namespace SourceGit.Views
             submenu.Items.Add(new MenuItem() { Header = "-" });
 
             var copy = new MenuItem();
-            copy.Header = App.Text("BranchCM.CopyName");
+            copy.Header = "Copy Branch Name";
             copy.Icon = this.CreateMenuIcon("Icons.Copy");
             copy.Click += async (_, e) =>
             {
@@ -1924,7 +1924,7 @@ namespace SourceGit.Views
             submenu.Items.Add(new MenuItem() { Header = "-" });
 
             var push = new MenuItem();
-            push.Header = App.Text("TagCM.Push", tag.Name);
+            push.Header = string.Format("Push ${0}$...", tag.Name);
             push.Icon = this.CreateMenuIcon("Icons.Push");
             push.IsEnabled = repo.Remotes.Count > 0;
             push.Click += (_, e) =>
@@ -1936,7 +1936,7 @@ namespace SourceGit.Views
             submenu.Items.Add(push);
 
             var delete = new MenuItem();
-            delete.Header = App.Text("TagCM.Delete", tag.Name);
+            delete.Header = string.Format("Delete ${0}$...", tag.Name);
             delete.Icon = this.CreateMenuIcon("Icons.Clear");
             delete.Click += (_, e) =>
             {
@@ -1948,7 +1948,7 @@ namespace SourceGit.Views
             submenu.Items.Add(new MenuItem() { Header = "-" });
 
             var compare = new MenuItem();
-            compare.Header = App.Text("BranchCM.CompareWithSpecial", current.Name);
+            compare.Header = string.Format("Compare with ${0}$", current.Name);
             compare.Icon = this.CreateMenuIcon("Icons.Compare");
             compare.Click += (_, e) =>
             {
@@ -1960,7 +1960,7 @@ namespace SourceGit.Views
             submenu.Items.Add(new MenuItem() { Header = "-" });
 
             var copy = new MenuItem();
-            copy.Header = App.Text("TagCM.CopyName");
+            copy.Header = "Copy Tag Name";
             copy.Icon = this.CreateMenuIcon("Icons.Copy");
             copy.Click += async (_, e) =>
             {

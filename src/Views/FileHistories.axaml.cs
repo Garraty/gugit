@@ -50,7 +50,7 @@ namespace SourceGit.Views
             if (sender is ListBox { SelectedItems: { Count: > 0 } selected } listBox)
             {
                 var copySHA = new MenuItem();
-                copySHA.Header = App.Text("SHALinkCM.CopySHA");
+                copySHA.Header = "Copy SHA";
                 copySHA.Icon = this.CreateMenuIcon("Icons.Copy");
                 copySHA.Click += async (_, ev) =>
                 {
@@ -98,7 +98,7 @@ namespace SourceGit.Views
             if (sender is Button { DataContext: ViewModels.FileHistoriesCompareRevisions compare })
             {
                 var options = new FilePickerSaveOptions();
-                options.Title = App.Text("FileCM.SaveAsPatch");
+                options.Title = "Save as Patch...";
                 options.DefaultExtension = ".patch";
                 options.FileTypeChoices = [new FilePickerFileType("Patch File") { Patterns = ["*.patch"] }];
 

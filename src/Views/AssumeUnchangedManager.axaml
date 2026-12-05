@@ -10,7 +10,7 @@
                     x:DataType="vm:AssumeUnchangedManager"
                     x:Name="ThisControl"
                     Icon="/App.ico"
-                    Title="{DynamicResource Text.AssumeUnchanged}"
+                    Title="FILES ASSUME UNCHANGED"
                     Width="600" Height="400"
                     CanResize="False"
                     WindowStartupLocation="CenterOwner">
@@ -28,7 +28,7 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.AssumeUnchanged}"
+                 Text="FILES ASSUME UNCHANGED"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
@@ -81,7 +81,7 @@
                   HorizontalAlignment="Center" VerticalAlignment="Center"
                   IsVisible="{Binding Files.Count, Converter={x:Static c:IntConverters.IsZero}}">
         <Path Width="48" Height="48" Data="{StaticResource Icons.Empty}" Fill="{DynamicResource Brush.FG2}"/>
-        <TextBlock Margin="0,16,0,0" Text="{DynamicResource Text.AssumeUnchanged.Empty}" Foreground="{DynamicResource Brush.FG2}"/>
+        <TextBlock Margin="0,16,0,0" Text="NO FILES ASSUMED AS UNCHANGED" Foreground="{DynamicResource Brush.FG2}"/>
       </StackPanel>
     </Grid>
   </Grid>

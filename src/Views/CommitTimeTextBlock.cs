@@ -133,42 +133,42 @@ namespace SourceGit.Views
             var localTime = DateTime.UnixEpoch.AddSeconds(timestamp).ToLocalTime();
             var span = now - localTime;
             if (span.TotalMinutes < 1)
-                return App.Text("Period.JustNow");
+                return "Just now";
 
             if (span.TotalHours < 1)
-                return App.Text("Period.MinutesAgo", (int)span.TotalMinutes);
+                return string.Format("{0} minutes ago", (int)span.TotalMinutes);
 
             if (span.TotalDays < 1)
             {
                 var hours = (int)span.TotalHours;
-                return hours == 1 ? App.Text("Period.HourAgo") : App.Text("Period.HoursAgo", hours);
+                return hours == 1 ? "1 hour ago" : string.Format("{0} hours ago", hours);
             }
 
             var lastDay = now.AddDays(-1).Date;
             if (localTime >= lastDay)
-                return App.Text("Period.Yesterday");
+                return "Yesterday";
 
             if ((localTime.Year == now.Year && localTime.Month == now.Month) || span.TotalDays < 28)
             {
                 var diffDay = now.Date - localTime.Date;
-                return App.Text("Period.DaysAgo", (int)diffDay.TotalDays);
+                return string.Format("{0} days ago", (int)diffDay.TotalDays);
             }
 
             var lastMonth = now.AddMonths(-1).Date;
             if (localTime.Year == lastMonth.Year && localTime.Month == lastMonth.Month)
-                return App.Text("Period.LastMonth");
+                return "Last month";
 
             if (localTime.Year == now.Year || localTime > now.AddMonths(-11))
             {
                 var diffMonth = (12 + now.Month - localTime.Month) % 12;
-                return App.Text("Period.MonthsAgo", diffMonth);
+                return string.Format("{0} months ago", diffMonth);
             }
 
             var diffYear = now.Year - localTime.Year;
             if (diffYear == 1)
-                return App.Text("Period.LastYear");
+                return "Last year";
 
-            return App.Text("Period.YearsAgo", diffYear);
+            return string.Format("{0} years ago", diffYear);
         }
 
         private bool _showAsDateTime = true;
