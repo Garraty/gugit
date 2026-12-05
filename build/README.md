@@ -10,4 +10,4 @@ To publish for a specific platform, run the following command from the repositor
 dotnet publish src/SourceGit.csproj -c Release -r win-x64 -o publish
 ```
 
-The CI build supports `win-x64`, `win-arm64`, `linux-x64`, and `linux-arm64`. The scripts under [scripts](scripts) package the published binaries in GitHub Actions.
+GitHub Actions builds `win-x64` and packages the published binaries with [package.win.ps1](scripts/package.win.ps1).

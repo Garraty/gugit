@@ -9,39 +9,8 @@
 		<File Path=".github/workflows/release.yml" />
 	</Folder>
 
-	<Folder Name="/build/resources/_common/applications/">
-		<File Path="build/resources/_common/applications/sourcegit.desktop" />
-	</Folder>
-
-	<Folder Name="/build/resources/_common/icons/">
-		<File Path="build/resources/_common/icons/sourcegit.png" />
-	</Folder>
-
-	<Folder Name="/build/resources/_common/">
-		<File Path="build/resources/_common/sourcegit" />
-	</Folder>
-	<Folder Name="/build/resources/" />
-
-	<Folder Name="/build/resources/appimage/">
-		<File Path="build/resources/appimage/sourcegit" />
-		<File Path="build/resources/appimage/sourcegit.appdata.xml" />
-	</Folder>
-	<Folder Name="/build/resources/deb/" />
-
-	<Folder Name="/build/resources/deb/DEBIAN/">
-		<File Path="build/resources/deb/DEBIAN/control" />
-		<File Path="build/resources/deb/DEBIAN/preinst" />
-		<File Path="build/resources/deb/DEBIAN/prerm" />
-	</Folder>
-	<Folder Name="/build/resources/rpm/" />
-
-	<Folder Name="/build/resources/rpm/SPECS/">
-		<File Path="build/resources/rpm/SPECS/build.spec" />
-	</Folder>
-
 	<Folder Name="/build/scripts/">
 		<File Path="build/scripts/localization-check.js" />
-		<File Path="build/scripts/package.linux.sh" />
 		<File Path="build/scripts/package.win.ps1" />
 	</Folder>
 

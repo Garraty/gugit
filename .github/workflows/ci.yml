@@ -12,7 +12,7 @@ jobs:
     uses: ./.github/workflows/build.yml
   version:
     name: Prepare version string
-    runs-on: ubuntu-latest
+    runs-on: windows-2022
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -20,7 +20,8 @@ jobs:
         uses: actions/checkout@v6
       - name: Output version string
         id: version
-        run: echo "version=$(cat VERSION)" >> "$GITHUB_OUTPUT"
+        run: |
+          "version=$((Get-Content -Raw VERSION).TrimEnd())" >> $env:GITHUB_OUTPUT
   package:
     needs: [build, version]
     name: Package

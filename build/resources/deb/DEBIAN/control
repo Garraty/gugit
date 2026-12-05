@@ -1,9 +1,0 @@
-Package: sourcegit
-Version: 2025.10
-Priority: optional
-Depends: libx11-6, libice6, libsm6, @ICU_DEPS@, xdg-utils
-Architecture: amd64
-Installed-Size: 60440
-Maintainer: Garraty <Garraty@users.noreply.github.com>
-Homepage: https://github.com/Garraty/gugit
-Description: gugit Git GUI client
