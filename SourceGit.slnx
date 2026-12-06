@@ -4,13 +4,11 @@
 		<File Path=".github/workflows/build.yml" />
 		<File Path=".github/workflows/ci.yml" />
 		<File Path=".github/workflows/format-check.yml" />
-		<File Path=".github/workflows/localization-check.yml" />
 		<File Path=".github/workflows/package.yml" />
 		<File Path=".github/workflows/release.yml" />
 	</Folder>
 
 	<Folder Name="/build/scripts/">
-		<File Path="build/scripts/localization-check.js" />
 		<File Path="build/scripts/package.win.ps1" />
 	</Folder>
 
@@ -36,6 +34,5 @@
 		<File Path="LICENSE" />
 		<File Path="README.md" />
 		<File Path="THIRD-PARTY-LICENSES.md" />
-		<File Path="TRANSLATION.md" />
 	</Folder>
 </Solution>

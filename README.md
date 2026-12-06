@@ -20,7 +20,7 @@ You can also import a local theme file from Preferences.
 
 * Supports Windows/macOS/Linux
 * Fast
-* Deutsch/English/Español/Bahasa Indonesia/Français/Italiano/Português/Русский/Українська/简体中文/繁體中文/日本語/தமிழ் (Tamil)/한국어
+* English-language interface
 * Built-in light/dark themes
 * Customize theme
 * Visual commit graph
@@ -58,7 +58,7 @@ You can also import a local theme file from Preferences.
 
 ## How to Use
 
-Install Git 2.25.1 or later. GitHub Actions builds Windows x64 packages when a `v*` tag is pushed. Sign in to GitHub with an account that has access to gugit to download a package from [Releases](https://github.com/Garraty/gugit/releases). To update, download a newer release and replace your current build.
+Install Git 2.25.1 or later. Ready-to-use release ZIPs are available for Windows x64 only. GitHub Actions publishes them when a `v*` tag is pushed. Sign in to GitHub with an account that has access to gugit to download the ZIP from [Releases](https://github.com/Garraty/gugit/releases). To update, download a newer release and replace your current build. On macOS and Linux, follow the [build instructions](build/README.md) to build from source.
 
 SourceGit creates a writable `data` folder next to the application on its first normal launch. It stores `preference.json` and the other application configuration files there. Keep `data` when replacing the application files or moving the application. An empty `data` folder starts with the default settings.
 
@@ -80,6 +80,14 @@ On Linux:
 * Make sure [git-credential-manager](https://github.com/git-ecosystem/git-credential-manager/releases) or [git-credential-libsecret](https://pkgs.org/search/?q=git-credential-libsecret) is installed on your Linux.
 * Maybe you need to set environment variable `AVALONIA_SCREEN_SCALE_FACTORS`. See https://github.com/AvaloniaUI/Avalonia/wiki/Configuring-X11-per-monitor-DPI.
 * If you can NOT type accented characters, such as `ê`, `ó`, try to set the environment variable `AVALONIA_IM_MODULE` to `none`.
+
+## Dashboard and Local Changes
+
+The **Working Copy** row above the commit graph shows separate **UNSTAGED** and **STAGED** file counts. A file with both staged and unstaged edits appears in both counts. Select **Open Local Changes** or press `Ctrl+Space` to open the Local Changes dialog.
+
+In **Local Changes**, select a file from either list to see its diff. Stage the changes you want to include, enter a commit message, and commit from the same dialog.
+
+In Dashboard, select a commit and open the **CHANGES** tab to inspect its diff. To compare branches, click the base branch, then hold `Ctrl` (`⌘` on macOS) and click the second branch. The **CHANGES** tab shows the diff from the base branch to the second branch.
 
 ## Commandline arguments
 
