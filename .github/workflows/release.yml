@@ -43,8 +43,9 @@ jobs:
       - name: Download artifacts
         uses: actions/download-artifact@v8
         with:
-          name: package.win-x64
+          name: sourcegit_${{ needs.version.outputs.version }}.win-x64.zip
           path: packages
+          skip-decompress: true
       - name: Upload assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -27,8 +27,9 @@ jobs:
       - name: Upload package artifact
         uses: actions/upload-artifact@v7
         with:
-          name: package.win-x64
-          path: build/sourcegit_*.zip
+          path: build/sourcegit_${{ inputs.version }}.win-x64.zip
+          archive: false
+          if-no-files-found: error
       - name: Delete temp artifacts
         uses: geekyeggo/delete-artifact@v6
         with:
