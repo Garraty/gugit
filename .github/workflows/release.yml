@@ -7,6 +7,8 @@ jobs:
   build:
     name: Build
     uses: ./.github/workflows/build.yml
+    with:
+      upload-artifact: true
   version:
     name: Prepare version string
     runs-on: windows-2022

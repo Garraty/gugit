@@ -1,6 +1,10 @@
 name: Build
 on:
   workflow_call:
+    inputs:
+      upload-artifact:
+        type: boolean
+        default: false
 jobs:
   build:
     name: Build Windows x64
@@ -17,10 +21,12 @@ jobs:
       - name: Publish
         run: dotnet publish src/SourceGit.csproj -c Release -o publish -r win-x64
       - name: Include license notices
+        if: inputs.upload-artifact
         run: |
           Copy-Item -Path LICENSE, THIRD-PARTY-LICENSES.md -Destination publish
           Copy-Item -LiteralPath depends/AvaloniaEdit/LICENSE -Destination publish/LICENSE.AvaloniaEdit
       - name: Upload artifact
+        if: inputs.upload-artifact
         uses: actions/upload-artifact@v7
         with:
           name: sourcegit.win-x64

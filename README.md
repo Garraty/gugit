@@ -58,7 +58,7 @@ You can also import a local theme file from Preferences.
 
 ## How to Use
 
-Install Git 2.25.1 or later. GitHub Actions builds packages for Windows x64. Sign in to GitHub with an account that has access to gugit to download a package from [Releases](https://github.com/Garraty/gugit/releases) or an artifact from a successful [Actions run](https://github.com/Garraty/gugit/actions). To update, download a newer release and replace your current build.
+Install Git 2.25.1 or later. GitHub Actions builds Windows x64 packages when a `v*` tag is pushed. Sign in to GitHub with an account that has access to gugit to download a package from [Releases](https://github.com/Garraty/gugit/releases). To update, download a newer release and replace your current build.
 
 This software creates a folder, which is platform-dependent, to store user settings, downloaded avatars and crash logs.
 

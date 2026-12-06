@@ -10,21 +10,3 @@ jobs:
   build:
     name: Build
     uses: ./.github/workflows/build.yml
-  version:
-    name: Prepare version string
-    runs-on: windows-2022
-    outputs:
-      version: ${{ steps.version.outputs.version }}
-    steps:
-      - name: Checkout sources
-        uses: actions/checkout@v6
-      - name: Output version string
-        id: version
-        run: |
-          "version=$((Get-Content -Raw VERSION).TrimEnd())" >> $env:GITHUB_OUTPUT
-  package:
-    needs: [build, version]
-    name: Package
-    uses: ./.github/workflows/package.yml
-    with:
-      version: ${{ needs.version.outputs.version }}
