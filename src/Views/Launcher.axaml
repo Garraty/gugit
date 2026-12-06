@@ -59,7 +59,7 @@
                 <Path Width="14" Height="14" Data="{StaticResource Icons.Tool}"/>
               </MenuItem.Icon>
             </MenuItem>
-            <MenuItem Header="Open Data Storage Directory" Command="{x:Static s:App.OpenAppDataDirCommand}" IsVisible="{OnPlatform True, Linux=False}">
+            <MenuItem Header="Open Data Storage Directory" Command="{x:Static s:App.OpenAppConfigDirCommand}" IsVisible="{OnPlatform True, Linux=False}">
               <MenuItem.Icon>
                 <Path Width="14" Height="14" Data="{StaticResource Icons.Explore}"/>
               </MenuItem.Icon>

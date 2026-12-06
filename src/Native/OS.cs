@@ -25,7 +25,7 @@ namespace SourceGit.Native
             void SetupApp(AppBuilder builder);
             void SetupWindow(Window window);
 
-            Directories GetOrCreateDirectories();
+            Directories GetDirectories();
             string FindGitExecutable();
             string FindTerminal(Models.ShellOrTerminal shell);
             List<Models.ExternalTool> FindExternalTools();
@@ -170,7 +170,17 @@ namespace SourceGit.Native
 
         public static void SetupBasicDirectories()
         {
-            BasicDirectories = _backend.GetOrCreateDirectories();
+            BasicDirectories = _backend.GetDirectories();
+        }
+
+        public static void PrepareConfigurationDirectory()
+        {
+            var directory = BasicDirectories.ConfigDir;
+            Directory.CreateDirectory(directory);
+
+            // Detect read-only directories before the user changes any settings.
+            var probe = Path.Combine(directory, $".write-test-{Guid.NewGuid():N}");
+            using var stream = new FileStream(probe, FileMode.CreateNew, FileAccess.Write, FileShare.None, 1, FileOptions.DeleteOnClose);
         }
 
         public static void SetupApp(AppBuilder builder)

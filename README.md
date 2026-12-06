@@ -60,17 +60,18 @@ You can also import a local theme file from Preferences.
 
 Install Git 2.25.1 or later. GitHub Actions builds Windows x64 packages when a `v*` tag is pushed. Sign in to GitHub with an account that has access to gugit to download a package from [Releases](https://github.com/Garraty/gugit/releases). To update, download a newer release and replace your current build.
 
-This software creates a folder, which is platform-dependent, to store user settings, downloaded avatars and crash logs.
+SourceGit creates a writable `data` folder next to the application on its first normal launch. It stores `preference.json` and the other application configuration files there. Keep `data` when replacing the application files or moving the application. An empty `data` folder starts with the default settings.
 
-| OS      | PATH                                                                                             |
-|---------|--------------------------------------------------------------------------------------------------|
-| Windows | `%APPDATA%\SourceGit`                                                                            |
-| Linux   | `${XDG_CONFIG_HOME}/SourceGit` (preference.json) `${XDG_CACHE_HOME}/SourceGit` (avatars & logs)  |
-| macOS   | `~/Library/Application Support/SourceGit`                                                        |
+| Format | Settings directory |
+|--------|--------------------|
+| Windows executable or unpacked Linux/macOS build | `data` next to the executable |
+| Linux AppImage | `data` next to the `.AppImage` file |
+| macOS app bundle | `data` next to the `.app` bundle |
+
+Use a location you can write to. Keep each copy in its own folder if you want separate settings. Downloaded avatars and crash logs use the platform cache directory.
 
 > [!TIP]
-> * You can open this data storage directory from the main menu `Open Data Storage Directory`.
-> * You can create a `data` folder next to the `SourceGit` executable to force this app to store data (user settings, downloaded avatars and crash logs) into it (Portable-Mode). Only works with Windows packages and Linux AppImages.
+> Open the settings directory from **Open Data Storage Directory** in the main menu. On Linux, select **Config** in that menu.
 
 On Windows, use [Git for Windows](https://git-scm.com/download/win). If your Git installation lacks `git-flow`, install [git-flow-next](https://github.com/gittower/git-flow-next/releases) and add it to your `PATH` as `git-flow`.
 

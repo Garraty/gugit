@@ -56,19 +56,25 @@ namespace SourceGit.Native
             window.BorderThickness = new Thickness(0);
         }
 
-        public OS.Directories GetOrCreateDirectories()
+        public OS.Directories GetDirectories()
         {
-            var dirs = new OS.Directories();
-            var appDataDir = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                "SourceGit");
+            var appDirectory = new DirectoryInfo(AppContext.BaseDirectory);
+            for (var directory = appDirectory; directory.Parent != null; directory = directory.Parent)
+            {
+                if (directory.Name.Equals("Contents", StringComparison.Ordinal) &&
+                    directory.Parent.Name.EndsWith(".app", StringComparison.OrdinalIgnoreCase) &&
+                    directory.Parent.Parent is { } bundleDirectory)
+                {
+                    appDirectory = bundleDirectory;
+                    break;
+                }
+            }
 
-            if (!Directory.Exists(appDataDir))
-                Directory.CreateDirectory(appDataDir);
-
-            dirs.ConfigDir = appDataDir;
-            dirs.CacheDir = appDataDir;
-            return dirs;
+            return new OS.Directories
+            {
+                ConfigDir = Path.Combine(appDirectory.FullName, "data"),
+                CacheDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SourceGit"),
+            };
         }
 
         public string FindGitExecutable()

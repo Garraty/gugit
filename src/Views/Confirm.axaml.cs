@@ -26,6 +26,13 @@ namespace SourceGit.Views
             }
         }
 
+        public void SetWarning(string message)
+        {
+            Message.Text = message;
+            BtnYes.IsVisible = false;
+            BtnNo.Content = "OK";
+        }
+
         private void Sure(object _1, RoutedEventArgs _2)
         {
             Close(true);

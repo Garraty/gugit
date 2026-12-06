@@ -443,6 +443,22 @@ namespace SourceGit
 
         private void TryLaunchAsNormal(IClassicDesktopStyleApplicationLifetime desktop)
         {
+            try
+            {
+                Native.OS.PrepareConfigurationDirectory();
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                var message = $"Could not write to the settings directory.\n\n{Native.OS.BasicDirectories.ConfigDir}\n\n{ex.Message}";
+                Console.Error.WriteLine(message);
+                var warning = new Views.Confirm();
+                warning.SetWarning(message);
+                warning.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                desktop.MainWindow = warning;
+                desktop.Exit += (_, e) => e.ApplicationExitCode = 1;
+                return;
+            }
+
             _ipcChannel = new Models.IpcChannel();
             if (!_ipcChannel.IsFirstInstance)
             {
