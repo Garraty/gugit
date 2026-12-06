@@ -384,7 +384,7 @@ namespace SourceGit.Views
 
                 var close = new MenuItem();
                 close.Header = "Close Tab";
-                close.Tag = OperatingSystem.IsMacOS() ? "⌘+W" : "Ctrl+W";
+                close.Tag = OperatingSystem.IsMacOS() ? "⌥+C" : "Alt+C";
                 close.Click += (_, ev) =>
                 {
                     vm.CloseTab(page);

@@ -130,7 +130,7 @@
                       <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="Close Tab" VerticalAlignment="Center"/>
                         <TextBlock Margin="16,0,0,0"
-                                   Text="{OnPlatform Ctrl+W, macOS=⌘+W}"
+                                   Text="{OnPlatform Alt+C, macOS=⌥+C}"
                                    FontSize="11"
                                    VerticalAlignment="Center"
                                    Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
