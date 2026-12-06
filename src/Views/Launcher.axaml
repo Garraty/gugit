@@ -59,19 +59,6 @@
                 <Path Width="14" Height="14" Data="{StaticResource Icons.Tool}"/>
               </MenuItem.Icon>
             </MenuItem>
-            <MenuItem Header="Open Data Storage Directory" Command="{x:Static s:App.OpenAppConfigDirCommand}" IsVisible="{OnPlatform True, Linux=False}">
-              <MenuItem.Icon>
-                <Path Width="14" Height="14" Data="{StaticResource Icons.Explore}"/>
-              </MenuItem.Icon>
-            </MenuItem>
-            <MenuItem Header="Open Data Storage Directory" IsVisible="{OnPlatform False, Linux=True}">
-              <MenuItem.Icon>
-                <Path Width="14" Height="14" Data="{StaticResource Icons.Explore}"/>
-              </MenuItem.Icon>
-
-              <MenuItem Header="Config" Command="{x:Static s:App.OpenAppConfigDirCommand}"/>
-              <MenuItem Header="Cache" Command="{x:Static s:App.OpenAppDataDirCommand}"/>
-            </MenuItem>
             <MenuItem Header="-"/>
             <MenuItem Header="Check for Updates..." Command="{x:Static s:App.CheckForUpdateCommand}" IsVisible="{x:Static s:App.IsCheckForUpdateCommandVisible}">
               <MenuItem.Icon>

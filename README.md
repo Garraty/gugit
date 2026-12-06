@@ -70,9 +70,6 @@ SourceGit creates a writable `data` folder next to the application on its first 
 
 Use a location you can write to. Keep each copy in its own folder if you want separate settings. Downloaded avatars and crash logs use the platform cache directory.
 
-> [!TIP]
-> Open the settings directory from **Open Data Storage Directory** in the main menu. On Linux, select **Config** in that menu.
-
 On Windows, use [Git for Windows](https://git-scm.com/download/win). If your Git installation lacks `git-flow`, install [git-flow-next](https://github.com/gittower/git-flow-next/releases) and add it to your `PATH` as `git-flow`.
 
 On macOS, make sure [git-credential-manager](https://github.com/git-ecosystem/git-credential-manager/releases) is installed. You can run `echo $PATH > ~/Library/Application\ Support/SourceGit/PATH` to make your shell's `PATH` available to SourceGit.

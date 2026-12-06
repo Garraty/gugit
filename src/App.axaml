@@ -29,7 +29,6 @@
       <NativeMenuItemSeparator/>
       <NativeMenuItem Header="Preferences" Command="{x:Static s:App.OpenPreferencesCommand}" Gesture="⌘+,"/>
       <NativeMenuItem Header="Open SSH Key Helper" Command="{x:Static s:App.OpenSSHKeyHelperCommand}"/>
-      <NativeMenuItem Header="Open Data Storage Directory" Command="{x:Static s:App.OpenAppConfigDirCommand}"/>
       <NativeMenuItemSeparator/>
       <NativeMenuItem Header="Hide SourceGit" Command="{x:Static s:App.HideAppCommand}" Gesture="⌘+H"/>
       <NativeMenuItem Header="Hide Others" Command="{x:Static s:App.HideOtherApplicationsCommand}" Gesture="⌘+Alt+H"/>

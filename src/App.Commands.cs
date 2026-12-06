@@ -55,16 +55,6 @@ namespace SourceGit
             }
         });
 
-        public static readonly Command OpenAppConfigDirCommand = new Command(_ =>
-        {
-            Native.OS.OpenInFileManager(Native.OS.BasicDirectories.ConfigDir);
-        });
-
-        public static readonly Command OpenAppDataDirCommand = new Command(_ =>
-        {
-            Native.OS.OpenInFileManager(Native.OS.BasicDirectories.CacheDir);
-        });
-
         public static readonly Command OpenAboutCommand = new Command(async _ =>
         {
             if (Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime { MainWindow: { } owner })
