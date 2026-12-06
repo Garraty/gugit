@@ -441,6 +441,15 @@ namespace SourceGit
             return false;
         }
 
+        private static void ShowStartupWarning(IClassicDesktopStyleApplicationLifetime desktop, string message)
+        {
+            Console.Error.WriteLine(message);
+            var warning = new Views.Confirm { WindowStartupLocation = WindowStartupLocation.CenterScreen };
+            warning.SetWarning(message);
+            desktop.MainWindow = warning;
+            desktop.Exit += (_, e) => e.ApplicationExitCode = 1;
+        }
+
         private void TryLaunchAsNormal(IClassicDesktopStyleApplicationLifetime desktop)
         {
             try
@@ -449,13 +458,7 @@ namespace SourceGit
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                var message = $"Could not write to the settings directory.\n\n{Native.OS.BasicDirectories.ConfigDir}\n\n{ex.Message}";
-                Console.Error.WriteLine(message);
-                var warning = new Views.Confirm();
-                warning.SetWarning(message);
-                warning.WindowStartupLocation = WindowStartupLocation.CenterScreen;
-                desktop.MainWindow = warning;
-                desktop.Exit += (_, e) => e.ApplicationExitCode = 1;
+                ShowStartupWarning(desktop, $"Could not write to the settings directory.\n\n{Native.OS.BasicDirectories.ConfigDir}\n\n{ex.Message}");
                 return;
             }
 
@@ -470,8 +473,11 @@ namespace SourceGit
                         arg = Path.GetFullPath(arg);
                 }
 
-                _ipcChannel.SendToFirstInstance(arg);
-                Environment.Exit(0);
+                if (_ipcChannel.TrySendToFirstInstance(arg))
+                    Environment.Exit(0);
+                else
+                    ShowStartupWarning(desktop, $"Could not forward the launch request for this settings directory.\n\n{Native.OS.BasicDirectories.ConfigDir}");
+
                 return;
             }
 

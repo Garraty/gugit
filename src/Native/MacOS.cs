@@ -41,9 +41,16 @@ namespace SourceGit.Native
             var customPathFile = Path.Combine(OS.BasicDirectories.ConfigDir, "PATH");
             if (File.Exists(customPathFile))
             {
-                var env = File.ReadAllText(customPathFile).Trim();
-                if (!string.IsNullOrEmpty(env))
-                    path = env;
+                try
+                {
+                    var env = File.ReadAllText(customPathFile).Trim();
+                    if (!string.IsNullOrEmpty(env))
+                        path = env;
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    Console.Error.WriteLine($"Could not read {customPathFile}: {ex.Message}");
+                }
             }
 
             Environment.SetEnvironmentVariable("PATH", path);

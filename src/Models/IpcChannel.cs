@@ -49,7 +49,7 @@ namespace SourceGit.Models
             }
         }
 
-        public void SendToFirstInstance(string cmd)
+        public bool TrySendToFirstInstance(string cmd)
         {
             try
             {
@@ -57,9 +57,9 @@ namespace SourceGit.Models
                 {
                     client.Connect(1000);
                     if (!client.IsConnected)
-                        return;
+                        return false;
 
-                    using (var writer = new StreamWriter(client))
+                    using (var writer = new StreamWriter(client, leaveOpen: true))
                     {
                         writer.WriteLine(cmd);
                         writer.Flush();
@@ -69,11 +69,13 @@ namespace SourceGit.Models
                         client.WaitForPipeDrain();
                     else
                         Thread.Sleep(1000);
+
+                    return true;
                 }
             }
             catch
             {
-                // IGNORE
+                return false;
             }
         }
 
