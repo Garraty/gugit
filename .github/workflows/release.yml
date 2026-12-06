@@ -36,21 +36,20 @@ jobs:
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
-      - name: Create release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ github.ref_name }}
-          VERSION: ${{ needs.version.outputs.version }}
-        run: gh release create "$env:TAG" -t "$env:VERSION" --notes-from-tag
-      - name: Download artifacts
+      - name: Download release ZIP
         uses: actions/download-artifact@v8
         with:
           name: sourcegit_${{ needs.version.outputs.version }}.win-x64.zip
           path: packages
           skip-decompress: true
-      - name: Upload assets
+      - name: Create release with ZIP
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.ref_name }}
           VERSION: ${{ needs.version.outputs.version }}
-        run: gh release upload "$env:TAG" "packages/sourcegit_${env:VERSION}.win-x64.zip"
+        run: |
+          $archive = "packages/sourcegit_${env:VERSION}.win-x64.zip"
+          if (-not (Test-Path -LiteralPath $archive -PathType Leaf)) {
+            throw "Release ZIP not found: $archive"
+          }
+          gh release create "$env:TAG" "$archive" -t "$env:VERSION" --notes-from-tag
