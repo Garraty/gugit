@@ -18,6 +18,12 @@ namespace SourceGit.Views
             InitializeComponent();
         }
 
+        private async void OnOpenWorkingCopy(object sender, RoutedEventArgs e)
+        {
+            e.Handled = true;
+            await WorkingCopyWindow.ShowAsync(this);
+        }
+
         private void OpenWithExternalTools(object sender, RoutedEventArgs ev)
         {
             if (sender is Button button && DataContext is ViewModels.Repository repo)

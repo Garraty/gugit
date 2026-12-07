@@ -766,7 +766,7 @@ namespace SourceGit.Views
 
         private void OnTextViewPointerChanged(object sender, PointerEventArgs e)
         {
-            if (DataContext is not ViewModels.TextDiffContext { Option: { IsLocalChange: true } })
+            if (DataContext is not ViewModels.TextDiffContext { Option: { CanEditChunks: true } })
                 return;
 
             if (sender is not TextView view)
@@ -809,7 +809,7 @@ namespace SourceGit.Views
 
         private void OnTextViewPointerWheelChanged(object sender, PointerWheelEventArgs e)
         {
-            if (DataContext is not ViewModels.TextDiffContext { Option: { IsLocalChange: true } })
+            if (DataContext is not ViewModels.TextDiffContext { Option: { CanEditChunks: true } })
                 return;
 
             if (sender is not TextView view)
@@ -1700,7 +1700,7 @@ namespace SourceGit.Views
             if (DataContext is not ViewModels.TextDiffContext { SelectedChunk: { } chunk, Data: { } diff, Option: { } option } vm)
                 return;
 
-            if (!option.IsLocalChange || !option.IsUnstaged)
+            if (!option.CanEditChunks || !option.IsUnstaged)
                 return;
 
             var patch = new Models.PatchGenerator(option, diff, chunk.StartIdx, chunk.EndIdx, chunk.Combined, chunk.IsOldSide);
@@ -1726,7 +1726,7 @@ namespace SourceGit.Views
             if (DataContext is not ViewModels.TextDiffContext { SelectedChunk: { } chunk, Data: { } diff, Option: { } option } vm)
                 return;
 
-            if (!option.IsLocalChange || option.IsUnstaged)
+            if (!option.CanEditChunks || option.IsUnstaged)
                 return;
 
             var patch = new Models.PatchGenerator(option, diff, chunk.StartIdx, chunk.EndIdx, chunk.Combined, chunk.IsOldSide);
@@ -1752,7 +1752,7 @@ namespace SourceGit.Views
             if (DataContext is not ViewModels.TextDiffContext { SelectedChunk: { } chunk, Data: { } diff, Option: { } option } vm)
                 return;
 
-            if (!option.IsLocalChange || !option.IsUnstaged)
+            if (!option.CanEditChunks || !option.IsUnstaged)
                 return;
 
             var patch = new Models.PatchGenerator(option, diff, chunk.StartIdx, chunk.EndIdx, chunk.Combined, chunk.IsOldSide);

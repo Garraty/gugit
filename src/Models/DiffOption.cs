@@ -7,6 +7,7 @@ namespace SourceGit.Models
     public class DiffOption
     {
         public bool IsLocalChange => _revisions.Count == 0;
+        public bool CanEditChunks => IsLocalChange && _allowChunkEditing;
         public bool IsUnstaged => _isUnstaged;
         public List<string> Revisions => _revisions;
         public string Path => _path;
@@ -17,8 +18,9 @@ namespace SourceGit.Models
         /// </summary>
         /// <param name="change"></param>
         /// <param name="isUnstaged"></param>
-        public DiffOption(Change change, bool isUnstaged)
+        public DiffOption(Change change, bool isUnstaged, bool allowChunkEditing = true)
         {
+            _allowChunkEditing = allowChunkEditing;
             _isUnstaged = isUnstaged;
             _path = change.Path;
             _orgPath = change.OriginalPath;
@@ -150,6 +152,7 @@ namespace SourceGit.Models
         }
 
         private readonly bool _isUnstaged = false;
+        private readonly bool _allowChunkEditing;
         private readonly string _path;
         private readonly string _orgPath = string.Empty;
         private readonly string _extra = string.Empty;

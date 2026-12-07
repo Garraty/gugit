@@ -85,16 +85,32 @@ namespace SourceGit.Views
 
     public class HistoriesCommitList : DataGrid
     {
-        public static readonly DirectProperty<HistoriesCommitList, int> TotalCommitsProperty =
-            AvaloniaProperty.RegisterDirect<HistoriesCommitList, int>(
-                nameof(TotalCommits),
-                static o => o.TotalCommits,
-                static (o, v) => o.TotalCommits = v);
+        public static readonly DirectProperty<HistoriesCommitList, IList<object>> HistoryRowsProperty =
+            AvaloniaProperty.RegisterDirect<HistoriesCommitList, IList<object>>(
+                nameof(HistoryRows), static o => o.HistoryRows, static (o, v) => o.HistoryRows = v);
 
-        public int TotalCommits
+        public IList<object> HistoryRows
         {
-            get => _totalCommits;
-            set => SetAndRaise(TotalCommitsProperty, ref _totalCommits, value);
+            get => _historyRows;
+            set
+            {
+                if (!SetAndRaise(HistoryRowsProperty, ref _historyRows, value))
+                    return;
+
+                if (DataContext is ViewModels.Histories { DetailContext: ViewModels.WorkingCopyHistoryRow row } &&
+                    value != null && value.Contains(row))
+                {
+                    var previous = _ignoreSelectionChanged;
+                    _ignoreSelectionChanged = true;
+                    ItemsSource = value;
+                    SelectedItem = row;
+                    _ignoreSelectionChanged = previous;
+                }
+                else
+                {
+                    ItemsSource = value;
+                }
+            }
         }
 
         public static readonly DirectProperty<HistoriesCommitList, List<Models.Commit>> SelectedCommitsProperty =
@@ -128,7 +144,11 @@ namespace SourceGit.Views
         protected override void OnLoaded(RoutedEventArgs e)
         {
             base.OnLoaded(e);
-            ApplySelection();
+            if (DataContext is ViewModels.Histories { DetailContext: ViewModels.WorkingCopyHistoryRow row } &&
+                ItemsSource is IList<object> items && items.Contains(row))
+                SelectedItem = row;
+            else
+                ApplySelection();
         }
 
         protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -150,7 +170,7 @@ namespace SourceGit.Views
         {
             base.OnSelectionChanged(e);
 
-            if (ItemsSource is not IList<Models.Commit> items)
+            if (ItemsSource is not IList<object> items)
                 return;
 
             var commits = new List<Models.Commit>();
@@ -167,10 +187,12 @@ namespace SourceGit.Views
             else if (e.AddedItems.Count > 1 && e.AddedItems[0] is Models.Commit first)
             {
                 var firstIndex = items.IndexOf(first);
+                while (firstIndex > 0 && items[firstIndex - 1] is ViewModels.WorkingCopyHistoryRow)
+                    firstIndex--;
+
                 if (firstIndex > 0)
                 {
-                    var prev = items[firstIndex - 1];
-                    if (commits.Contains(prev))
+                    if (items[firstIndex - 1] is Models.Commit previous && commits.Contains(previous))
                         ScrollIntoView(e.AddedItems[^1], null);
                     else
                         ScrollIntoView(first, null);
@@ -204,6 +226,12 @@ namespace SourceGit.Views
 
                     if (!equals)
                         SelectedCommits = commits;
+                }
+
+                if (DataContext is ViewModels.Histories histories)
+                {
+                    var row = commits.Count == 0 ? SelectedItem as ViewModels.WorkingCopyHistoryRow : null;
+                    histories.SelectWorkingCopyRow(row);
                 }
 
                 _ignoreSelectionChanged = false;
@@ -254,7 +282,7 @@ namespace SourceGit.Views
             {
                 SelectedItems.Clear();
             }
-            else if (SelectedCommits.Count == TotalCommits)
+            else if (ItemsSource is IList<object> items && SelectedCommits.Count == items.Count)
             {
                 SelectAll();
             }
@@ -291,7 +319,7 @@ namespace SourceGit.Views
         }
 
         private bool _ignoreSelectionChanged = false;
-        private int _totalCommits = 0;
+        private IList<object> _historyRows;
         private List<Models.Commit> _selectedCommits = [];
     }
 
@@ -384,6 +412,12 @@ namespace SourceGit.Views
 
             if (CommitListContainer.SelectedItems is not { Count: 1 } selected)
                 return;
+
+            if (selected[0] is ViewModels.WorkingCopyHistoryRow row)
+            {
+                NavigateToWorkingCopyParent(row);
+                return;
+            }
 
             if (selected[0] is not Models.Commit { Parents.Count: > 0 } commit)
                 return;
@@ -790,12 +824,15 @@ namespace SourceGit.Views
 
         private void OnScrollToTopPointerPressed(object sender, PointerPressedEventArgs e)
         {
-            if (DataContext is ViewModels.Histories histories)
-                CommitListContainer.ScrollIntoView(histories.Commits[0], null);
+            if (DataContext is ViewModels.Histories { Rows.Count: > 0 } histories)
+                CommitListContainer.ScrollIntoView(histories.Rows[0], null);
         }
 
         private void OnCommitListContextRequested(object sender, ContextRequestedEventArgs e)
         {
+            if (e.Source is Control { DataContext: ViewModels.WorkingCopyHistoryRow })
+                return;
+
             var repoView = this.FindAncestorOfType<Repository>();
             if (repoView is not { DataContext: ViewModels.Repository repo })
                 return;
@@ -811,12 +848,12 @@ namespace SourceGit.Views
                     commits.Add(c);
             }
 
-            if (selected.Count > 1)
+            if (commits.Count > 1)
             {
                 var menu = CreateContextMenuForMultipleCommits(repo, commits);
                 menu.Open(CommitListContainer);
             }
-            else if (selected.Count == 1)
+            else if (commits.Count == 1)
             {
                 var menu = CreateContextMenuForSingleCommit(repo, commits[0]);
                 menu.Open(CommitListContainer);
@@ -867,6 +904,31 @@ namespace SourceGit.Views
 
             if (vm.IsCollapseDetails)
                 vm.IsCollapseDetails = false;
+        }
+
+        private void OnWorkingCopyChangesKeyDown(object sender, KeyEventArgs e)
+        {
+            var commandKey = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
+            if (e.Key == Key.F && e.KeyModifiers == commandKey && sender is Control control &&
+                control.FindDescendantOfType<TextBox>() is { } search)
+            {
+                search.Focus();
+                e.Handled = true;
+            }
+        }
+
+        private void OnWorkingCopyParentClicked(object sender, RoutedEventArgs e)
+        {
+            if (sender is Control { DataContext: ViewModels.WorkingCopyHistoryRow row })
+                NavigateToWorkingCopyParent(row);
+        }
+
+        private void NavigateToWorkingCopyParent(ViewModels.WorkingCopyHistoryRow row)
+        {
+            if (row.ParentRow is { } parent)
+                CommitListContainer.SelectedItem = parent;
+            else if (!string.IsNullOrEmpty(row.ParentCommitSHA) && DataContext is ViewModels.Histories histories)
+                histories.NavigateTo(row.ParentCommitSHA);
         }
 
         private void OnOpenDetailsAsStandalone(object sender, RoutedEventArgs e)

@@ -8,7 +8,7 @@
              xmlns:c="using:SourceGit.Converters"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="SourceGit.Views.RevisionFiles"
-             x:DataType="vm:CommitDetail">
+             x:DataType="vm:IRevisionFiles">
   <Grid>
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="{Binding Source={x:Static vm:Preferences.Instance}, Path=Layout.CommitDetailFilesLeftWidth, Mode=TwoWay}" MinWidth="200"/>
@@ -112,7 +112,7 @@
       <!-- File Tree -->
       <Border Grid.Row="1" Margin="0,4,0,0" CornerRadius="4" BorderBrush="{DynamicResource Brush.Border2}" BorderThickness="1">
         <Border CornerRadius="4" Background="{DynamicResource Brush.Contents}" ClipToBounds="True">
-          <v:RevisionFileTreeView x:Name="FileTree" Revision="{Binding Commit.SHA, FallbackValue={x:Null}}" SearchRequested="OnToggleSearch"/>          
+          <v:RevisionFileTreeView x:Name="FileTree" Revision="{Binding RevisionFilesKey}" SearchRequested="OnToggleSearch"/>
         </Border>
       </Border>
     </Grid>

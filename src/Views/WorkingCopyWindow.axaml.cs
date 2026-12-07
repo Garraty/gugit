@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 
 namespace SourceGit.Views
 {
@@ -15,6 +16,17 @@ namespace SourceGit.Views
             InitializeComponent();
             AddHandler(KeyDownEvent, SuppressLocalChangesShortcut, RoutingStrategies.Tunnel);
             AddHandler(KeyDownEvent, OnEscape, RoutingStrategies.Bubble, handledEventsToo: true);
+        }
+
+        public static Task ShowAsync(Control source)
+        {
+            if (TopLevel.GetTopLevel(source) is Launcher owner &&
+                source.FindAncestorOfType<LauncherPage>() is { DataContext: ViewModels.LauncherPage page })
+            {
+                return ShowAsync(owner, page);
+            }
+
+            return Task.CompletedTask;
         }
 
         public static async Task ShowAsync(Launcher owner, ViewModels.LauncherPage page)

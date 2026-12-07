@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Threading.Tasks;
 
@@ -112,11 +113,24 @@ namespace SourceGit.ViewModels
             get => _commits;
             set
             {
+                var headIndex = value.FindIndex(commit => commit.IsCurrentHead);
+                _workingCopyIndex = _repo.IsBare ? -1 : Math.Max(0, headIndex);
+                _stagedRow.ParentCommitSHA = headIndex >= 0 ? value[headIndex].SHA : CurrentBranch?.Head;
                 GenerateGraph(value);
-                if (SetProperty(ref _commits, value))
-                    PostCommitsChanged();
+                if (!SetProperty(ref _commits, value))
+                    return;
+
+                var rows = new ObservableCollection<object>(value);
+                if (_workingCopyIndex >= 0)
+                    InsertWorkingCopyRows(rows, _workingCopyIndex);
+
+                _rows = rows;
+                OnPropertyChanged(nameof(Rows));
+                PostCommitsChanged();
             }
         }
+
+        public ObservableCollection<object> Rows => _rows;
 
         public Models.CommitGraph Graph
         {
@@ -167,7 +181,11 @@ namespace SourceGit.ViewModels
         public Models.Branch CurrentBranch
         {
             get => _currentBranch;
-            set => SetProperty(ref _currentBranch, value);
+            set
+            {
+                if (SetProperty(ref _currentBranch, value))
+                    _stagedRow.ParentCommitSHA = value?.Head;
+            }
         }
 
         public bool HasSingleRemote
@@ -236,8 +254,27 @@ namespace SourceGit.ViewModels
         public Histories(Repository repo)
         {
             _repo = repo;
+            _stagedRow = new(repo.FullPath, "Commit index", false);
+            _unstagedRow = new(repo.FullPath, "Working directory", true) { ParentRow = _stagedRow };
             _commitDetailSharedData = new CommitDetailSharedData();
             _searchCommitContext = new SearchCommitContext(repo.FullPath, this);
+        }
+
+        public void SetWorkingCopyChanges(List<Models.Change> unstaged, List<Models.Change> staged)
+        {
+            _unstagedRow.SetChanges(unstaged, DetailContext == _unstagedRow);
+            _stagedRow.SetChanges(staged, DetailContext == _stagedRow);
+        }
+
+        public void SelectWorkingCopyRow(WorkingCopyHistoryRow row)
+        {
+            if (row == DetailContext || (row == null && DetailContext is not WorkingCopyHistoryRow))
+                return;
+
+            ++_detailRequest;
+            _searchCommitContext.Selected = null;
+            row?.SelectFile();
+            DetailContext = (object)row ?? Models.Null.Instance;
         }
 
         public bool HasShowFlag(Models.HistoryShowFlags flag)
@@ -616,6 +653,12 @@ namespace SourceGit.ViewModels
                 GenerateGraph(_commits);
         }
 
+        private void InsertWorkingCopyRows(ObservableCollection<object> rows, int index)
+        {
+            rows.Insert(index, _unstagedRow);
+            rows.Insert(index + 1, _stagedRow);
+        }
+
         private void GenerateGraph(List<Models.Commit> commits)
         {
             var firstParentOnly = _repo.UIStates.HistoryShowFlags.HasFlag(Models.HistoryShowFlags.FirstParentOnly);
@@ -628,7 +671,10 @@ namespace SourceGit.ViewModels
                     extraHeads.Add(c.SHA);
             }
 
-            Graph = Models.CommitGraph.Generate(commits, firstParentOnly, highlighting, extraHeads);
+            var graph = Models.CommitGraph.Generate(commits, firstParentOnly, highlighting, extraHeads, _workingCopyIndex);
+            _unstagedRow.LeftMargin = graph.WorkingCopyLeftMargin;
+            _stagedRow.LeftMargin = graph.WorkingCopyLeftMargin;
+            Graph = graph;
         }
 
         private Repository _repo = null;
@@ -637,6 +683,10 @@ namespace SourceGit.ViewModels
         private CommitDetailSharedData _commitDetailSharedData = null;
         private bool _isLoading = true;
         private List<Models.Commit> _commits = [];
+        private ObservableCollection<object> _rows = [];
+        private readonly WorkingCopyHistoryRow _unstagedRow;
+        private readonly WorkingCopyHistoryRow _stagedRow;
+        private int _workingCopyIndex = -1;
         private Models.CommitGraph _graph = null;
         private List<Models.Commit> _selectedCommits = [];
         private Models.Bisect _bisect = null;

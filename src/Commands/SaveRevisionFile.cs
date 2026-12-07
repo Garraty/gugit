@@ -13,7 +13,8 @@ namespace SourceGit.Commands
             if (!Directory.Exists(dir))
                 Directory.CreateDirectory(dir);
 
-            var isLFSFiltered = await new IsLFSFiltered(repo, revision, file).GetResultAsync().ConfigureAwait(false);
+            var isLFSFiltered = !string.IsNullOrEmpty(revision) &&
+                await new IsLFSFiltered(repo, revision, file).GetResultAsync().ConfigureAwait(false);
             if (isLFSFiltered)
             {
                 await using var pointerStream = await QueryFileContent.RunAsync(repo, revision, file).ConfigureAwait(false);

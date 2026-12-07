@@ -20,7 +20,7 @@ namespace SourceGit.Views
 
         private async void OnSearchBoxKeyDown(object _, KeyEventArgs e)
         {
-            if (DataContext is not ViewModels.CommitDetail vm)
+            if (DataContext is not ViewModels.IRevisionFiles vm)
                 return;
 
             if (e.Key == Key.Enter)
@@ -53,7 +53,7 @@ namespace SourceGit.Views
 
         private void OnSearchBoxLayoutUpdated(object sender, EventArgs e)
         {
-            if (DataContext is not ViewModels.CommitDetail vm)
+            if (DataContext is not ViewModels.IRevisionFiles vm)
                 return;
 
             if (sender is TextBox { IsEffectivelyVisible: false })
@@ -62,7 +62,7 @@ namespace SourceGit.Views
 
         private async void OnSearchSuggestionBoxKeyDown(object _, KeyEventArgs e)
         {
-            if (DataContext is not ViewModels.CommitDetail vm)
+            if (DataContext is not ViewModels.IRevisionFiles vm)
                 return;
 
             if (e.Key == Key.Escape)
@@ -81,7 +81,7 @@ namespace SourceGit.Views
 
         private async void OnSearchSuggestionTapped(object sender, TappedEventArgs e)
         {
-            if (DataContext is not ViewModels.CommitDetail vm)
+            if (DataContext is not ViewModels.IRevisionFiles vm)
                 return;
 
             var content = (sender as StackPanel)?.DataContext as string;
@@ -97,7 +97,7 @@ namespace SourceGit.Views
 
         private async void OnOpenFileWithDefaultEditor(object sender, RoutedEventArgs e)
         {
-            if (DataContext is ViewModels.CommitDetail { CanOpenRevisionFileWithDefaultEditor: true } vm)
+            if (DataContext is ViewModels.IRevisionFiles { CanOpenRevisionFileWithDefaultEditor: true } vm)
                 await vm.OpenRevisionFileAsync(vm.ViewRevisionFilePath, null);
 
             e.Handled = true;

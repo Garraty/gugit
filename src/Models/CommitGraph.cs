@@ -64,6 +64,7 @@ namespace SourceGit.Models
             Default,
             Head,
             Merge,
+            WorkingCopy,
         }
 
         public class Dot
@@ -77,8 +78,9 @@ namespace SourceGit.Models
         public List<Path> Paths { get; } = [];
         public List<Link> Links { get; } = [];
         public List<Dot> Dots { get; } = [];
+        public double WorkingCopyLeftMargin { get; private set; }
 
-        public static CommitGraph Generate(List<Commit> commits, bool firstParentOnlyEnabled, CommitGraphHighlighting highlighting, HashSet<string> highlightExtraCommits)
+        public static CommitGraph Generate(List<Commit> commits, bool firstParentOnlyEnabled, CommitGraphHighlighting highlighting, HashSet<string> highlightExtraCommits, int workingCopyIndex)
         {
             const double unitWidth = 12;
             const double halfWidth = 6;
@@ -92,12 +94,23 @@ namespace SourceGit.Models
             var colorPicker = new ColorPicker();
             var defHighlighting = highlighting == CommitGraphHighlighting.All;
 
-            foreach (var commit in commits)
+            for (var index = 0; index < commits.Count; index++)
             {
+                var commit = commits[index];
                 PathHelper major = null;
 
                 // Update current y offset
                 offsetY += unitHeight;
+                var hasWorkingCopy = index == workingCopyIndex;
+                var workingCopyX = 0.0;
+                if (hasWorkingCopy)
+                {
+                    // Use a free lane so an incoming branch retains its own path to HEAD.
+                    workingCopyX = 4 + halfWidth + unsolved.Count * unitWidth;
+                    offsetY += 2 * unitHeight;
+                    foreach (var path in unsolved)
+                        path.ExtendTo(offsetY - halfHeight);
+                }
 
                 // Find first curves that links to this commit and marks others that links to this commit ended.
                 var offsetX = 4 - halfWidth;
@@ -205,6 +218,15 @@ namespace SourceGit.Models
                 // Calculate link position of this commit.
                 var position = new Point(major?.LastX ?? offsetX, offsetY);
                 var dotColor = major?.Path.Color ?? 0;
+                if (hasWorkingCopy)
+                {
+                    var unstaged = new Point(workingCopyX, offsetY - 2 * unitHeight);
+                    var staged = new Point(workingCopyX, offsetY - unitHeight);
+                    var head = commit.IsCurrentHead ? (Point?)position : null;
+                    temp.AddWorkingCopyRows(unstaged, staged, dotColor, head == null || isHighlighted, head);
+                    temp.WorkingCopyLeftMargin = workingCopyX + halfWidth + 2;
+                }
+
                 var anchor = new Dot() { Center = position, Color = dotColor, IsHighlighted = isHighlighted };
                 if (commit.IsCurrentHead)
                     anchor.Type = DotType.Head;
@@ -263,7 +285,7 @@ namespace SourceGit.Models
             for (var i = 0; i < unsolved.Count; i++)
             {
                 var path = unsolved[i];
-                var endY = (commits.Count - 0.5) * unitHeight;
+                var endY = offsetY;
 
                 if (path.Path.Points.Count == 1 && Math.Abs(path.Path.Points[0].Y - endY) < 0.0001)
                     continue;
@@ -272,7 +294,33 @@ namespace SourceGit.Models
             }
             unsolved.Clear();
 
+            if (commits.Count == 0 && workingCopyIndex == 0)
+            {
+                var x = 4 + halfWidth;
+                temp.AddWorkingCopyRows(new Point(x, halfHeight), new Point(x, unitHeight + halfHeight), 0, true, null);
+                temp.WorkingCopyLeftMargin = x + halfWidth + 2;
+            }
+
             return temp;
+        }
+
+        private void AddWorkingCopyRows(Point unstaged, Point staged, int color, bool isHighlighted, Point? head)
+        {
+            Dots.Add(new Dot { Type = DotType.WorkingCopy, Center = unstaged, Color = color, IsHighlighted = isHighlighted });
+            Dots.Add(new Dot { Type = DotType.WorkingCopy, Center = staged, Color = color, IsHighlighted = isHighlighted });
+            Links.Add(new Link { Start = unstaged, Control = unstaged, End = staged, Color = color, IsHighlighted = isHighlighted });
+
+            if (head is { } anchor)
+            {
+                Links.Add(new Link
+                {
+                    Start = staged,
+                    Control = new Point(staged.X, anchor.Y),
+                    End = anchor,
+                    Color = color,
+                    IsHighlighted = isHighlighted,
+                });
+            }
         }
 
         private class ColorPicker
@@ -323,6 +371,12 @@ namespace SourceGit.Models
                 Path = new Path(color, IsHighlighted);
                 Path.Points.Add(start);
                 Path.Points.Add(to);
+            }
+
+            public void ExtendTo(double y)
+            {
+                Add(LastX, y);
+                _lastY = y;
             }
 
             /// <summary>

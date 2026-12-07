@@ -266,18 +266,6 @@ namespace SourceGit.ViewModels
             private set => SetProperty(ref _localChangesCount, value);
         }
 
-        public int UnstagedChangesCount
-        {
-            get => _unstagedChangesCount;
-            private set => SetProperty(ref _unstagedChangesCount, value);
-        }
-
-        public int StagedChangesCount
-        {
-            get => _stagedChangesCount;
-            private set => SetProperty(ref _stagedChangesCount, value);
-        }
-
         public int StashesCount
         {
             get => _stashesCount;
@@ -1521,14 +1509,14 @@ namespace SourceGit.ViewModels
 
                 changes.Sort((l, r) => Models.NumericSort.Compare(l.Path, r.Path));
 
-                var unstagedCount = 0;
-                var stagedCount = 0;
+                var unstaged = new List<Models.Change>();
+                var staged = new List<Models.Change>();
                 foreach (var change in changes)
                 {
                     if (change.WorkTree != Models.ChangeState.None)
-                        unstagedCount++;
+                        unstaged.Add(change);
                     if (change.Index != Models.ChangeState.None)
-                        stagedCount++;
+                        staged.Add(change);
                 }
 
                 Dispatcher.UIThread.Post(() =>
@@ -1538,8 +1526,7 @@ namespace SourceGit.ViewModels
 
                     _workingCopy.SetData(changes);
                     LocalChangesCount = changes.Count;
-                    UnstagedChangesCount = unstagedCount;
-                    StagedChangesCount = stagedCount;
+                    _histories.SetWorkingCopyChanges(unstaged, staged);
                     OnPropertyChanged(nameof(InProgressContext));
                     GetOwnerPage()?.ChangeDirtyState(Models.DirtyState.HasLocalChanges, changes.Count == 0);
                 });
@@ -2149,8 +2136,6 @@ namespace SourceGit.ViewModels
 
         private int _localBranchesCount = 0;
         private int _localChangesCount = 0;
-        private int _unstagedChangesCount;
-        private int _stagedChangesCount;
         private int _stashesCount = 0;
 
         private string _filter = string.Empty;

@@ -138,11 +138,7 @@ namespace SourceGit.Views
         private async void OnOpenWorkingCopy(object sender, RoutedEventArgs e)
         {
             e.Handled = true;
-            if (TopLevel.GetTopLevel(this) is Launcher owner &&
-                this.FindAncestorOfType<LauncherPage>() is { DataContext: ViewModels.LauncherPage page })
-            {
-                await WorkingCopyWindow.ShowAsync(owner, page);
-            }
+            await WorkingCopyWindow.ShowAsync(this);
         }
 
         private async void OnAbortInProgress(object sender, RoutedEventArgs e)

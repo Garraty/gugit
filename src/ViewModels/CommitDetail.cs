@@ -25,7 +25,7 @@ namespace SourceGit.ViewModels
         }
     }
 
-    public partial class CommitDetail : ObservableObject
+    public partial class CommitDetail : ObservableObject, IRevisionFiles
     {
         public Repository Repository
         {
@@ -57,9 +57,14 @@ namespace SourceGit.ViewModels
                     return;
 
                 if (SetProperty(ref _commit, value))
+                {
                     Refresh();
+                    OnPropertyChanged(nameof(RevisionFilesKey));
+                }
             }
         }
+
+        public string RevisionFilesKey => _commit?.SHA;
 
         public Models.CommitFullMessage FullMessage
         {

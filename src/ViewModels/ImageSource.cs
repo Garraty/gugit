@@ -71,7 +71,7 @@ namespace SourceGit.ViewModels
             return await Task.Run(() => LoadFromStream(stream, decoder)).ConfigureAwait(false);
         }
 
-        private static ImageSource LoadFromStream(Stream stream, Models.ImageDecoder decoder)
+        internal static ImageSource LoadFromStream(Stream stream, Models.ImageDecoder decoder)
         {
             var size = stream.Length;
             if (size > 0)

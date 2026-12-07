@@ -609,7 +609,7 @@
             <Grid Grid.Column="2">
               <!-- Dashboard (History) Page -->
               <Border IsVisible="{Binding IsDashboardVisible, Mode=OneWay}" PropertyChanged="OnRightPagePropertyChanged">
-                <Grid RowDefinitions="Auto,Auto,Auto,*" Background="{DynamicResource Brush.SubPanel}">
+                <Grid RowDefinitions="Auto,Auto,*" Background="{DynamicResource Brush.SubPanel}">
                   <!-- Bisect Information Bar -->
                   <Grid Grid.Row="0"
                         Height="28"
@@ -796,31 +796,8 @@
                     </Grid>
                   </Border>
 
-                  <Border Grid.Row="2" Padding="8,4" BorderThickness="0,0,0,1"
-                          BorderBrush="{DynamicResource Brush.Border0}" IsVisible="{Binding !IsBare}">
-                    <Grid ColumnDefinitions="*,Auto">
-                      <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                        <TextBlock FontWeight="SemiBold" Text="Working Copy"/>
-                        <TextBlock>
-                          <Run Text="UNSTAGED"/>
-                          <Run Text=" "/>
-                          <Run Text="{Binding UnstagedChangesCount}"/>
-                        </TextBlock>
-                        <TextBlock>
-                          <Run Text="STAGED"/>
-                          <Run Text=" "/>
-                          <Run Text="{Binding StagedChangesCount}"/>
-                        </TextBlock>
-                      </StackPanel>
-                      <Button Grid.Column="1" Classes="flat" Padding="8,3"
-                              Content="Open Local Changes"
-                              ToolTip.Tip="{OnPlatform Ctrl+2, macOS=⌘+2}"
-                              Click="OnOpenWorkingCopy"/>
-                    </Grid>
-                  </Border>
-
                   <!-- History -->
-                  <v:Histories Grid.Row="3"
+                  <v:Histories Grid.Row="2"
                                DataContext="{Binding Histories, Mode=OneWay}"
                                CurrentBranch="{Binding CurrentBranch, Mode=OneWay}"
                                Bisect="{Binding Bisect, Mode=OneWay}"
