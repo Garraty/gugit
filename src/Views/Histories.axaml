@@ -505,7 +505,8 @@
                                                 IsUnstagedChange="{Binding IsUnstaged}"
                                                 Changes="{Binding VisibleChanges, Mode=OneWay}"
                                                 Selection="{Binding Selection, Mode=TwoWay}"/>
-                        <TextBlock Text="No changes" IsVisible="{Binding IsClean}" Margin="8"/>
+                        <TextBlock Text="No changes" IsVisible="{Binding IsClean}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
                       </Grid>
                     </Border>
                   </Grid>
