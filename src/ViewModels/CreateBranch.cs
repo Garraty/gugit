@@ -223,18 +223,19 @@ namespace SourceGit.ViewModels
             {
                 if (BasedOn is Models.Branch { IsLocal: false } basedOn && _name.Equals(basedOn.Name, StringComparison.Ordinal))
                 {
-                    await new Commands.Branch(_repo.FullPath, _name)
+                    var trackingSet = await new Commands.Branch(_repo.FullPath, _name)
                         .Use(log)
                         .SetUpstreamAsync(basedOn);
 
-                    created.Upstream = basedOn.FullName;
-                }
-                else
-                {
-                    created.Upstream = string.Empty;
+                    if (trackingSet)
+                    {
+                        created.Upstream = basedOn.FullName;
+                        created.UpstreamHead = basedOn.Head;
+                    }
                 }
 
                 _repo.RefreshAfterCreateBranch(created, CheckoutAfterCreated);
+                _repo.RefreshBranches();
             }
             else
             {

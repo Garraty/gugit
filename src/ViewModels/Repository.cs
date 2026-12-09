@@ -961,6 +961,7 @@ namespace SourceGit.ViewModels
                 IsCurrent = b.IsCurrent,
                 IsDetachedHead = b.IsDetachedHead,
                 Upstream = b.Upstream,
+                UpstreamHead = b.UpstreamHead,
                 Ahead = b.Ahead,
                 Behind = b.Behind,
                 Remote = b.Remote,
@@ -984,6 +985,9 @@ namespace SourceGit.ViewModels
             var builder = BuildBranchTree(locals, [], false);
             LocalBranchTrees = builder.Locals;
             RebuildPinnedBranchTrees();
+
+            if (_branches.Exists(branch => branch.Upstream == b.FullName))
+                RefreshBranches();
 
             RefreshCommits();
             RefreshWorktrees();
@@ -1174,7 +1178,7 @@ namespace SourceGit.ViewModels
                 if (!changed)
                     return;
 
-                if (isLocal && !string.IsNullOrEmpty(branch.Upstream) && !branch.IsUpstreamGone)
+                if (isLocal && branch.Upstream?.StartsWith("refs/remotes/", StringComparison.Ordinal) == true && !branch.IsUpstreamGone)
                     _uiStates.UpdateHistoryFilters(branch.Upstream, Models.FilterType.RemoteBranch, mode);
             }
             else

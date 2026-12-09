@@ -18,6 +18,7 @@ namespace SourceGit.Models
         public bool IsCurrent { get; set; }
         public bool IsDetachedHead { get; set; }
         public string Upstream { get; set; }
+        public string UpstreamHead { get; set; }
         public List<string> Ahead { get; set; } = [];
         public List<string> Behind { get; set; } = [];
         public string Remote { get; set; }
@@ -26,6 +27,7 @@ namespace SourceGit.Models
 
         public bool HasWorktree => !IsCurrent && !string.IsNullOrEmpty(WorktreePath);
         public string FriendlyName => IsLocal ? Name : $"{Remote}/{Name}";
+        public bool IsUpstreamInSync => !string.IsNullOrEmpty(UpstreamHead) && Head == UpstreamHead;
         public bool IsTrackStatusVisible => Ahead.Count > 0 || Behind.Count > 0;
 
         public string TrackStatusDescription

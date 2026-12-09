@@ -13,7 +13,7 @@ namespace SourceGit.Commands
         {
             WorkingDirectory = repo;
             Context = repo;
-            Args = "branch -l --all -v --format=\"%(refname)%00%(committerdate:unix)%00%(objectname)%00%(HEAD)%00%(upstream)%00%(upstream:trackshort)%00%(worktreepath)\"";
+            Args = "branch -l --all -v --format=\"%(refname)%00%(committerdate:unix)%00%(objectname)%00%(HEAD)%00%(upstream)%00%(worktreepath)\"";
         }
 
         public async Task<List<Models.Branch>> GetResultAsync()
@@ -24,28 +24,26 @@ namespace SourceGit.Commands
                 return branches;
 
             var lines = rs.StdOut.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
-            var mismatched = new HashSet<string>();
-            var remotes = new Dictionary<string, Models.Branch>();
+            var branchesByRef = new Dictionary<string, Models.Branch>(StringComparer.Ordinal);
             foreach (var line in lines)
             {
-                var b = ParseLine(line, mismatched);
-                if (b != null)
-                {
+                var b = ParseLine(line);
+                if (b == null)
+                    continue;
+
+                branchesByRef.Add(b.FullName, b);
+                if (!b.FullName.EndsWith("/HEAD", StringComparison.Ordinal))
                     branches.Add(b);
-                    if (!b.IsLocal)
-                        remotes.Add(b.FullName, b);
-                }
             }
 
             foreach (var b in branches)
             {
                 if (b.IsLocal && !string.IsNullOrEmpty(b.Upstream))
                 {
-                    if (remotes.TryGetValue(b.Upstream, out var upstream))
+                    if (branchesByRef.TryGetValue(b.Upstream, out var upstream))
                     {
-                        b.IsUpstreamGone = false;
-
-                        if (mismatched.Contains(b.FullName))
+                        b.UpstreamHead = upstream.Head;
+                        if (!b.IsUpstreamInSync)
                             await new QueryTrackStatus(WorkingDirectory).GetResultAsync(b, upstream).ConfigureAwait(false);
                     }
                     else
@@ -58,16 +56,14 @@ namespace SourceGit.Commands
             return branches;
         }
 
-        private Models.Branch ParseLine(string line, HashSet<string> mismatched)
+        private Models.Branch ParseLine(string line)
         {
             var parts = line.Split('\0');
-            if (parts.Length != 7)
+            if (parts.Length != 6)
                 return null;
 
             var branch = new Models.Branch();
             var refName = parts[0];
-            if (refName.EndsWith("/HEAD", StringComparison.Ordinal))
-                return null;
 
             if (refName.StartsWith(PREFIX_LOCAL, StringComparison.Ordinal))
             {
@@ -101,15 +97,7 @@ namespace SourceGit.Commands
             branch.Head = parts[2];
             branch.IsCurrent = parts[3] == "*";
             branch.Upstream = parts[4];
-            branch.IsUpstreamGone = false;
-
-            if (branch.IsLocal &&
-                !string.IsNullOrEmpty(branch.Upstream) &&
-                !string.IsNullOrEmpty(parts[5]) &&
-                !parts[5].Equals("=", StringComparison.Ordinal))
-                mismatched.Add(branch.FullName);
-
-            branch.WorktreePath = parts[6];
+            branch.WorktreePath = parts[5];
             return branch;
         }
     }

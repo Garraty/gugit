@@ -57,7 +57,16 @@ namespace SourceGit.Converters
             new FuncValueConverter<string, bool>(v => v != null && v.Trim().Length > 0);
 
         public static readonly FuncValueConverter<string, string> ToFriendlyUpstream =
-            new FuncValueConverter<string, string>(v => v is { Length: > 13 } ? v.Substring(13) : string.Empty);
+            new FuncValueConverter<string, string>(v =>
+            {
+                if (v == null)
+                    return string.Empty;
+                if (v.StartsWith("refs/remotes/", StringComparison.Ordinal))
+                    return v["refs/remotes/".Length..];
+                if (v.StartsWith("refs/heads/", StringComparison.Ordinal))
+                    return v["refs/heads/".Length..];
+                return v;
+            });
 
         public static readonly FuncValueConverter<KeyGesture, string> FromKeyGesture =
             new FuncValueConverter<KeyGesture, string>(v => v?.ToString("p", null) ?? string.Empty);

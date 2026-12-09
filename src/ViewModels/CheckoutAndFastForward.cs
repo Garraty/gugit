@@ -108,6 +108,8 @@ namespace SourceGit.ViewModels
                 LocalBranch.CommitterDate = RemoteBranch.CommitterDate;
 
                 _repo.RefreshAfterCheckoutBranch(LocalBranch);
+                if (_repo.Branches.Exists(branch => branch.Upstream == LocalBranch.FullName))
+                    _repo.RefreshBranches();
             }
             else
             {

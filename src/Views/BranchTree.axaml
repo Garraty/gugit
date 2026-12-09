@@ -74,8 +74,14 @@
                              Classes="info_label"
                              Margin="0,4,0,0"
                              HorizontalAlignment="Left" VerticalAlignment="Center"
-                             Text="STATUS"
-                             IsVisible="{Binding IsTrackStatusVisible, Mode=OneWay}"/>
+                             Text="STATUS">
+                    <TextBlock.IsVisible>
+                      <MultiBinding Converter="{x:Static BoolConverters.Or}">
+                        <Binding Path="IsUpstreamInSync"/>
+                        <Binding Path="IsTrackStatusVisible"/>
+                      </MultiBinding>
+                    </TextBlock.IsVisible>
+                  </TextBlock>
                   <v:BranchTreeNodeTrackStatusTooltip Grid.Row="1" Grid.Column="1"
                                                       Margin="8,4,0,0"/>
 

@@ -11,9 +11,9 @@ namespace SourceGit.Commands
             Context = repo;
         }
 
-        public async Task GetResultAsync(Models.Branch local, Models.Branch remote)
+        public async Task GetResultAsync(Models.Branch local, Models.Branch upstream)
         {
-            Args = $"rev-list --left-right {local.Head}...{remote.Head}";
+            Args = $"rev-list --left-right {local.Head}...{upstream.Head}";
 
             var rs = await ReadToEndAsync().ConfigureAwait(false);
             if (!rs.IsSuccess)

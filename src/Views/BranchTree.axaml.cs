@@ -181,9 +181,9 @@ namespace SourceGit.Views
         {
             _label = null;
 
-            if (DataContext is ViewModels.BranchTreeNode { Backend: Models.Branch branch })
+            if (DataContext is ViewModels.BranchTreeNode { Backend: Models.Branch { IsLocal: true } branch })
             {
-                var desc = branch.TrackStatusDescription;
+                var desc = branch.IsUpstreamInSync ? "=" : branch.TrackStatusDescription;
                 if (!string.IsNullOrEmpty(desc))
                 {
                     _label = new FormattedText(
@@ -212,7 +212,7 @@ namespace SourceGit.Views
 
             Text = string.Empty;
 
-            if (DataContext is not Models.Branch { IsTrackStatusVisible: true } branch)
+            if (DataContext is not Models.Branch branch || !(branch.IsUpstreamInSync || branch.IsTrackStatusVisible))
             {
                 SetCurrentValue(IsVisibleProperty, false);
                 return;
@@ -220,7 +220,9 @@ namespace SourceGit.Views
 
             var ahead = branch.Ahead.Count;
             var behind = branch.Behind.Count;
-            if (ahead > 0)
+            if (branch.IsUpstreamInSync)
+                Text = "Up to date";
+            else if (ahead > 0)
                 Text = behind > 0 ? string.Format("{0} commit(s) ahead, {1} commit(s) behind", ahead, behind) : string.Format("{0} commit(s) ahead", ahead);
             else
                 Text = string.Format("{0} commit(s) behind", behind);
