@@ -7,6 +7,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 namespace SourceGit.Views
@@ -532,10 +533,14 @@ namespace SourceGit.Views
         {
             if (DataContext is ViewModels.Repository { CurrentBranch: { } head } repo)
             {
-                var repoView = TopLevel.GetTopLevel(this)?.FindDescendantOfType<Repository>();
+                var repoView = this.FindAncestorOfType<LauncherPage>()?.FindDescendantOfType<Repository>();
                 repoView?.LocalBranchTree?.Select(head);
 
-                repo.NavigateToCommit(head.Head);
+                var sha = head.Head;
+                repo.NavigateToCommit(sha);
+                Dispatcher.UIThread.Post(() =>
+                    repoView?.FindDescendantOfType<HistoriesCommitList>()?.FocusSelectedCommit(sha),
+                    DispatcherPriority.Loaded);
                 e.Handled = true;
             }
         }

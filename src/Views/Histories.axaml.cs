@@ -74,6 +74,30 @@ namespace SourceGit.Views
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
         }
 
+        internal void FocusSelectedCommit(string sha)
+        {
+            if (!IsEffectivelyVisible || SelectedCommits is not [var commit] || commit.SHA != sha)
+                return;
+
+            // DataGrid moves from the current row on Up/Down, even if a different row is selected.
+            if (CurrentItem != commit)
+            {
+                _ignoreSelectionChanged = true;
+                try
+                {
+                    SelectedItem = null;
+                    SelectedItem = commit;
+                }
+                finally
+                {
+                    _ignoreSelectionChanged = false;
+                }
+            }
+
+            ScrollIntoView(commit, null);
+            Focus(NavigationMethod.Directional);
+        }
+
         protected override void OnLoaded(RoutedEventArgs e)
         {
             base.OnLoaded(e);
