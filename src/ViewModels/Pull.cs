@@ -53,9 +53,12 @@ namespace SourceGit.ViewModels
 
         public bool UseRebase
         {
-            get => _repo.UIStates.PreferRebaseInsteadOfMerge;
-            set => _repo.UIStates.PreferRebaseInsteadOfMerge = value;
+            get => _rebaseOverride ?? ConfiguredRebase;
+            set => _rebaseOverride = value == ConfiguredRebase ? null : value;
         }
+
+        private bool ConfiguredRebase => _configuredRebase ??= new Commands.Config(_repo.FullPath)
+            .IsPullRebaseEnabled(Current is { IsDetachedHead: false } ? Current.Name : null);
 
         public Pull(Repository repo, Models.Branch specifiedRemoteBranch)
         {
@@ -160,7 +163,7 @@ namespace SourceGit.ViewModels
                     _repo.FullPath,
                     _selectedRemote,
                     target,
-                    UseRebase).WithCancellation(token).Use(log).ExecAsync();
+                    _rebaseOverride).WithCancellation(token).Use(log).ExecAsync();
 
                 if (rs)
                 {
@@ -211,6 +214,8 @@ namespace SourceGit.ViewModels
         }
 
         private readonly Repository _repo = null;
+        private bool? _configuredRebase = null;
+        private bool? _rebaseOverride = null;
         private Models.Remote _selectedRemote = null;
         private List<Models.Branch> _remoteBranches = null;
         private Models.Branch _selectedBranch = null;

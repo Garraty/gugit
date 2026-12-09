@@ -78,6 +78,12 @@ namespace SourceGit.Commands
             return rs.StdOut.Trim();
         }
 
+        public bool IsPullRebaseEnabled(string branchName)
+        {
+            var branchRebase = branchName == null ? null : ReadRebase($"branch.{branchName}.rebase");
+            return branchRebase ?? ReadRebase("pull.rebase") ?? false;
+        }
+
         public async Task<bool> SetAsync(string key, string value, bool allowEmpty = false)
         {
             var scope = _isLocal ? "--local" : "--global";
@@ -88,6 +94,21 @@ namespace SourceGit.Commands
                 Args = $"config {scope} {key} {value.Quoted()}";
 
             return await ExecAsync().ConfigureAwait(false);
+        }
+
+        private bool? ReadRebase(string key)
+        {
+            var quotedKey = key.Quoted();
+            Args = $"config --null --get {quotedKey}";
+            var value = ReadToEnd();
+            if (!value.IsSuccess)
+                return null;
+
+            if (value.StdOut.TrimEnd('\0') is "merges" or "m" or "interactive" or "i" or "preserve" or "p")
+                return true;
+
+            Args = $"config --type=bool --get {quotedKey}";
+            return ReadToEnd().StdOut.Trim() == "true";
         }
 
         private bool _isLocal = false;
