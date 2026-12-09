@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -168,8 +168,18 @@ namespace SourceGit.ViewModels
             set
             {
                 if (SetProperty(ref _detailContext, value))
+                {
                     OnPropertyChanged(nameof(IsOpenAsStandaloneVisible));
+                    if (value is RevisionCompare)
+                        SelectedBottomTabIndex = 0;
+                }
             }
+        }
+
+        public int SelectedBottomTabIndex
+        {
+            get => _selectedBottomTabIndex;
+            set => SetProperty(ref _selectedBottomTabIndex, value);
         }
 
         public Models.Bisect Bisect
@@ -222,7 +232,7 @@ namespace SourceGit.ViewModels
             get => _isCollapseDetails ? new GridLength(28, GridUnitType.Pixel) : _bottomArea;
             set
             {
-                if (!Preferences.Instance.UseTwoColumnsLayoutInHistories && !_isCollapseDetails)
+                if (!_isCollapseDetails)
                     SetProperty(ref _bottomArea, value);
             }
         }
@@ -243,7 +253,7 @@ namespace SourceGit.ViewModels
             get => _isCollapseDetails;
             set
             {
-                if (!Preferences.Instance.UseTwoColumnsLayoutInHistories && SetProperty(ref _isCollapseDetails, value))
+                if (SetProperty(ref _isCollapseDetails, value))
                 {
                     OnPropertyChanged(nameof(TopArea));
                     OnPropertyChanged(nameof(BottomArea));
@@ -256,7 +266,6 @@ namespace SourceGit.ViewModels
             _repo = repo;
             _stagedRow = new(repo.FullPath, "Commit index", false);
             _unstagedRow = new(repo.FullPath, "Working directory", true) { ParentRow = _stagedRow };
-            _commitDetailSharedData = new CommitDetailSharedData();
             _searchCommitContext = new SearchCommitContext(repo.FullPath, this);
         }
 
@@ -366,7 +375,7 @@ namespace SourceGit.ViewModels
                     }
                     else
                     {
-                        var commitDetail = new CommitDetail(_repo, _commitDetailSharedData);
+                        var commitDetail = new CommitDetail(_repo, activeTabIndex: 1);
                         commitDetail.Commit = c;
                         DetailContext = commitDetail;
                     }
@@ -632,7 +641,7 @@ namespace SourceGit.ViewModels
                 if (_detailContext is CommitDetail detail)
                     detail.Commit = c;
                 else
-                    DetailContext = new CommitDetail(_repo, _commitDetailSharedData) { Commit = c };
+                    DetailContext = new CommitDetail(_repo, activeTabIndex: 1) { Commit = c };
             }
             else if (_selectedCommits.Count == 2)
             {
@@ -680,7 +689,6 @@ namespace SourceGit.ViewModels
         private Repository _repo = null;
         private Models.Branch _currentBranch = null;
         private bool _hasSingleRemote = false;
-        private CommitDetailSharedData _commitDetailSharedData = null;
         private bool _isLoading = true;
         private List<Models.Commit> _commits = [];
         private ObservableCollection<object> _rows = [];
@@ -698,10 +706,11 @@ namespace SourceGit.ViewModels
         private bool _isSearchingCommits = false;
         private SearchCommitContext _searchCommitContext = null;
 
-        private GridLength _leftArea = new(1, GridUnitType.Star);
+        private GridLength _leftArea = new(3, GridUnitType.Star);
         private GridLength _rightArea = new(1, GridUnitType.Star);
         private GridLength _topArea = new(1, GridUnitType.Star);
         private GridLength _bottomArea = new(1, GridUnitType.Star);
+        private int _selectedBottomTabIndex;
         private bool _isCollapseDetails = false;
     }
 }

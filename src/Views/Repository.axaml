@@ -802,14 +802,7 @@
                                CurrentBranch="{Binding CurrentBranch, Mode=OneWay}"
                                Bisect="{Binding Bisect, Mode=OneWay}"
                                HasSingleRemote="{Binding HasSingleRemote, Mode=OneWay}"
-                               IssueTrackers="{Binding IssueTrackers, Mode=OneWay}">
-                    <v:Histories.IsDetailsPanelExpanded>
-                      <MultiBinding Converter="{x:Static BoolConverters.Or}">
-                        <Binding Source="{x:Static vm:Preferences.Instance}" Path="UseTwoColumnsLayoutInHistories" Mode="OneWay"/>
-                        <Binding Path="IsCollapseDetails" Converter="{x:Static BoolConverters.Not}" Mode="OneWay"/>
-                      </MultiBinding>
-                    </v:Histories.IsDetailsPanelExpanded>
-                  </v:Histories>
+                               IssueTrackers="{Binding IssueTrackers, Mode=OneWay}"/>
                 </Grid>
               </Border>
 

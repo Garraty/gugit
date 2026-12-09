@@ -11,20 +11,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace SourceGit.ViewModels
 {
-    public class CommitDetailSharedData
-    {
-        public int ActiveTabIndex
-        {
-            get;
-            set;
-        }
-
-        public CommitDetailSharedData()
-        {
-            ActiveTabIndex = Preferences.Instance.ShowChangesInCommitDetailByDefault ? 1 : 0;
-        }
-    }
-
     public partial class CommitDetail : ObservableObject, IRevisionFiles
     {
         public Repository Repository
@@ -34,17 +20,11 @@ namespace SourceGit.ViewModels
 
         public int ActiveTabIndex
         {
-            get => _sharedData.ActiveTabIndex;
+            get => _activeTabIndex;
             set
             {
-                if (value != _sharedData.ActiveTabIndex)
-                {
-                    _sharedData.ActiveTabIndex = value;
-                    OnPropertyChanged(nameof(ActiveTabIndex));
-
-                    if (DiffContext == null)
-                        UpdateDetails();
-                }
+                if (SetProperty(ref _activeTabIndex, value) && DiffContext == null)
+                    UpdateDetails();
             }
         }
 
@@ -162,17 +142,16 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _scrollOffset, value);
         }
 
-        public CommitDetail(Repository repo, CommitDetailSharedData sharedData)
+        public CommitDetail(Repository repo, int activeTabIndex = 0)
         {
             _repo = repo;
-            _sharedData = sharedData ?? new CommitDetailSharedData();
+            _activeTabIndex = activeTabIndex;
             WebLinks = Models.CommitLink.Get(repo.Remotes);
         }
 
-        public CommitDetail Clone()
+        public CommitDetail Clone(int? activeTabIndex = null)
         {
-            var cloned = new CommitDetail(_repo, null);
-            cloned.ActiveTabIndex = ActiveTabIndex;
+            var cloned = new CommitDetail(_repo, activeTabIndex ?? ActiveTabIndex);
             cloned.Commit = _commit;
             return cloned;
         }
@@ -734,7 +713,7 @@ namespace SourceGit.ViewModels
         private static partial Regex REG_INLINECODE_FORMAT();
 
         private Repository _repo = null;
-        private CommitDetailSharedData _sharedData = null;
+        private int _activeTabIndex;
         private Models.Commit _commit = null;
         private Models.CommitFullMessage _fullMessage = null;
         private Models.CommitSignInfo _signInfo = null;

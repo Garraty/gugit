@@ -16,73 +16,6 @@ using Avalonia.VisualTree;
 
 namespace SourceGit.Views
 {
-    public class HistoriesLayout : Grid
-    {
-        public static readonly DirectProperty<HistoriesLayout, bool> UseHorizontalProperty =
-            AvaloniaProperty.RegisterDirect<HistoriesLayout, bool>(
-                nameof(UseHorizontal),
-                static o => o.UseHorizontal,
-                static (o, v) => o.UseHorizontal = v);
-
-        public bool UseHorizontal
-        {
-            get => _useHorizontal;
-            set => SetAndRaise(UseHorizontalProperty, ref _useHorizontal, value);
-        }
-
-        protected override Type StyleKeyOverride => typeof(Grid);
-
-        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
-        {
-            base.OnPropertyChanged(change);
-
-            if (change.Property == UseHorizontalProperty && IsLoaded)
-                RefreshLayout();
-        }
-
-        protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
-        {
-            base.OnAttachedToVisualTree(e);
-            RefreshLayout();
-        }
-
-        private void RefreshLayout()
-        {
-            if (UseHorizontal)
-            {
-                var rowSpan = RowDefinitions.Count;
-                for (int i = 0; i < Children.Count; i++)
-                {
-                    var child = Children[i];
-                    child.SetValue(RowProperty, 0);
-                    child.SetValue(RowSpanProperty, rowSpan);
-                    child.SetValue(ColumnProperty, i);
-                    child.SetValue(ColumnSpanProperty, 1);
-
-                    if (child is GridSplitter splitter)
-                        splitter.BorderThickness = new Thickness(1, 0, 0, 0);
-                }
-            }
-            else
-            {
-                var colSpan = ColumnDefinitions.Count;
-                for (int i = 0; i < Children.Count; i++)
-                {
-                    var child = Children[i];
-                    child.SetValue(RowProperty, i);
-                    child.SetValue(RowSpanProperty, 1);
-                    child.SetValue(ColumnProperty, 0);
-                    child.SetValue(ColumnSpanProperty, colSpan);
-
-                    if (child is GridSplitter splitter)
-                        splitter.BorderThickness = new Thickness(0, 1, 0, 0);
-                }
-            }
-        }
-
-        private bool _useHorizontal = false;
-    }
-
     public class HistoriesCommitList : DataGrid
     {
         public static readonly DirectProperty<HistoriesCommitList, IList<object>> HistoryRowsProperty =
@@ -385,18 +318,6 @@ namespace SourceGit.Views
             set => SetAndRaise(IsScrollToTopVisibleProperty, ref _isScrollToTopVisible, value);
         }
 
-        public static readonly DirectProperty<Histories, bool> IsDetailsPanelExpandedProperty =
-            AvaloniaProperty.RegisterDirect<Histories, bool>(
-                nameof(IsDetailsPanelExpanded),
-                static o => o.IsDetailsPanelExpanded,
-                static (o, v) => o.IsDetailsPanelExpanded = v);
-
-        public bool IsDetailsPanelExpanded
-        {
-            get => _isDetailsPanelExpanded;
-            set => SetAndRaise(IsDetailsPanelExpandedProperty, ref _isDetailsPanelExpanded, value);
-        }
-
         public Histories()
         {
             InitializeComponent();
@@ -565,33 +486,6 @@ namespace SourceGit.Views
             if (DataContext is not ViewModels.Histories histories)
                 return;
 
-            var pref = ViewModels.Preferences.Instance;
-
-            var layout = new MenuItem();
-            layout.Header = new TextBlock() { Text = "LAYOUT", FontWeight = FontWeight.Bold };
-            layout.IsEnabled = false;
-
-            var isHorizontal = pref.UseTwoColumnsLayoutInHistories;
-            var horizontal = new MenuItem();
-            horizontal.Header = "Horizontal";
-            if (isHorizontal)
-                horizontal.Icon = this.CreateMenuIcon("Icons.Check");
-            horizontal.Click += (_, ev) =>
-            {
-                pref.UseTwoColumnsLayoutInHistories = true;
-                ev.Handled = true;
-            };
-
-            var vertical = new MenuItem();
-            vertical.Header = "Vertical";
-            if (!isHorizontal)
-                vertical.Icon = this.CreateMenuIcon("Icons.Check");
-            vertical.Click += (_, ev) =>
-            {
-                pref.UseTwoColumnsLayoutInHistories = false;
-                ev.Handled = true;
-            };
-
             var showFlags = new MenuItem();
             showFlags.Header = new TextBlock() { Text = "SHOW FLAGS", FontWeight = FontWeight.Bold };
             showFlags.IsEnabled = false;
@@ -756,10 +650,6 @@ namespace SourceGit.Views
 
             var menu = new ContextMenu();
             menu.Placement = PlacementMode.BottomEdgeAlignedLeft;
-            menu.Items.Add(layout);
-            menu.Items.Add(horizontal);
-            menu.Items.Add(vertical);
-            menu.Items.Add(new MenuItem() { Header = "-" });
             menu.Items.Add(showFlags);
             menu.Items.Add(reflog);
             menu.Items.Add(firstParentOnly);
@@ -896,9 +786,6 @@ namespace SourceGit.Views
 
         private void OnTabHeaderPointerPressed(object sender, PointerPressedEventArgs e)
         {
-            if (ViewModels.Preferences.Instance.UseTwoColumnsLayoutInHistories)
-                return;
-
             if (DataContext is not ViewModels.Histories vm)
                 return;
 
@@ -938,7 +825,7 @@ namespace SourceGit.Views
                 if (vm.DetailContext is ViewModels.CommitDetail detail)
                 {
                     var standalone = new CommitDetailStandalone();
-                    standalone.DataContext = detail.Clone();
+                    standalone.DataContext = detail.Clone(activeTabIndex: vm.SelectedBottomTabIndex == 1 ? 2 : 1);
                     this.ShowWindow(standalone);
                 }
                 else if (vm.DetailContext is ViewModels.RevisionCompare compare)
@@ -2055,7 +1942,6 @@ namespace SourceGit.Views
         private bool _hasSingleRemote = false;
         private AvaloniaList<Models.IssueTracker> _issueTrackers = null;
         private bool _isScrollToTopVisible = false;
-        private bool _isDetailsPanelExpanded = true;
         private bool _resizingAuthorColumn = false;
         private Cursor _resizingCursor = new(StandardCursorType.SizeWestEast);
     }

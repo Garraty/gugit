@@ -252,7 +252,7 @@
 
               <DataTemplate DataType="vm:CommitDetail">
                 <Grid>
-                  <v:CommitDetail IsDetailsPanelExpanded="True"/>
+                  <v:CommitDetail/>
 
                   <Button Classes="icon_button"
                           Width="28" Height="28"

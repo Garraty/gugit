@@ -107,12 +107,6 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _layout, value);
         }
 
-        public bool ShowChangesInCommitDetailByDefault
-        {
-            get;
-            set;
-        } = false;
-
         public int MaxHistoryCommits
         {
             get => _maxHistoryCommits;
@@ -199,12 +193,6 @@ namespace SourceGit.ViewModels
         {
             get => _useCompactBranchNamesInGraph;
             set => SetProperty(ref _useCompactBranchNamesInGraph, value);
-        }
-
-        public bool UseTwoColumnsLayoutInHistories
-        {
-            get => _useTwoColumnsLayoutInHistories;
-            set => SetProperty(ref _useTwoColumnsLayoutInHistories, value);
         }
 
         public bool DisplayTimeAsPeriodInHistories
@@ -802,7 +790,6 @@ namespace SourceGit.ViewModels
         private string _ignoreUpdateTag = string.Empty;
 
         private bool _showTagsInGraph = true;
-        private bool _useTwoColumnsLayoutInHistories = false;
         private bool _displayTimeAsPeriodInHistories = false;
         private bool _useSideBySideDiff = false;
         private bool _ignoreWhitespaceChangesInDiff = false;

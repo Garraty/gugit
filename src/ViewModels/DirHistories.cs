@@ -48,7 +48,7 @@ namespace SourceGit.ViewModels
                 Title = dir;
 
             _repo = repo;
-            _detail = new CommitDetail(repo, null);
+            _detail = new CommitDetail(repo);
             _detail.SearchChangeFilter = dir;
 
             Task.Run(async () =>
@@ -83,7 +83,7 @@ namespace SourceGit.ViewModels
             _repo = new Repository(true, repoPath, gitDir); // Trait repository as a bare repository to disable some file operations.
             _repo.RefreshBranches();
 
-            _detail = new CommitDetail(_repo, null);
+            _detail = new CommitDetail(_repo);
             _detail.SearchChangeFilter = dir;
 
             Task.Run(async () =>

@@ -167,7 +167,7 @@ namespace SourceGit.ViewModels
         public InteractiveRebase(Repository repo, Models.Commit on, InteractiveRebasePrefill prefill = null)
         {
             _repo = repo;
-            _commitDetail = new CommitDetail(repo, null);
+            _commitDetail = new CommitDetail(repo);
             Current = repo.CurrentBranch;
             On = on;
             IsLoading = true;

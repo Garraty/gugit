@@ -8,24 +8,22 @@
              xmlns:c="using:SourceGit.Converters"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="SourceGit.Views.Histories"
-             x:DataType="vm:Histories"
-             x:Name="ThisControl">
-  <!-- Round the child bounds without rounding the stacked rows before measuring the selected tab. -->
-  <v:HistoriesLayout UseHorizontal="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseTwoColumnsLayoutInHistories}"
-                     UseLayoutRounding="{Binding UseHorizontal, RelativeSource={RelativeSource Self}}">
-    <v:HistoriesLayout.RowDefinitions>
+             x:DataType="vm:Histories">
+  <!-- Round the pane contents after measuring the history and changes rows. -->
+  <Grid>
+    <Grid.RowDefinitions>
       <RowDefinition Height="{Binding TopArea, Mode=TwoWay}" MinHeight="100"/>
       <RowDefinition Height="3"/>
       <RowDefinition Height="{Binding BottomArea, Mode=TwoWay}" MinHeight="28"/>
-    </v:HistoriesLayout.RowDefinitions>
+    </Grid.RowDefinitions>
 
-    <v:HistoriesLayout.ColumnDefinitions>
-      <ColumnDefinition Width="{Binding LeftArea, Mode=TwoWay}" MinWidth="100"/>
-      <ColumnDefinition Width="3"/>
-      <ColumnDefinition Width="{Binding RightArea, Mode=TwoWay}" MinWidth="100"/>
-    </v:HistoriesLayout.ColumnDefinitions>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="{Binding LeftArea, Mode=TwoWay}" MinWidth="200"/>
+      <ColumnDefinition Width="4"/>
+      <ColumnDefinition Width="{Binding RightArea, Mode=TwoWay}" MinWidth="240"/>
+    </Grid.ColumnDefinitions>
 
-    <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" UseLayoutRounding="True">
+    <Grid Grid.Row="0" UseLayoutRounding="True" ClipToBounds="True">
       <v:HistoriesCommitList x:Name="CommitListContainer"
                              Classes="static_scrollbar"
                              ScrollViewer.AllowAutoHide="False"
@@ -378,100 +376,88 @@
       <v:LoadingIcon Width="48" Height="48" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsLoading}"/>
     </Grid>
 
-    <GridSplitter Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
-                  UseLayoutRounding="True"
-                  MinWidth="1" MinHeight="1"
+    <GridSplitter Grid.Column="1"
+                  ResizeDirection="Columns"
                   HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-                  Background="Transparent"
-                  BorderBrush="{DynamicResource Brush.Border0}"
-                  Focusable="False"
-                  IsEnabled="{Binding #ThisControl.IsDetailsPanelExpanded, Mode=OneWay}"/>
+                  Background="Transparent" BorderBrush="{DynamicResource Brush.Border0}"
+                  BorderThickness="1,0,0,0" Focusable="False"/>
 
-    <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" UseLayoutRounding="True">
-      <ContentControl Content="{Binding DetailContext, Mode=OneWay}">
+    <Grid Grid.Column="2" RowDefinitions="24,*" ClipToBounds="True">
+      <Border BorderBrush="{DynamicResource Brush.Border0}" BorderThickness="0,0,0,1">
+        <TextBlock Classes="tab_header" Text="INFORMATION"
+                   Margin="8,0" VerticalAlignment="Center"/>
+      </Border>
+      <ContentControl Grid.Row="1" Content="{Binding DetailContext}">
         <ContentControl.DataTemplates>
-          <DataTemplate DataType="m:Null">
-            <TabControl Padding="0,4">
-                <TabItem>
-                  <TabItem.Header>
-                    <Border Background="Transparent" PointerPressed="OnTabHeaderPointerPressed">
-                      <TextBlock Classes="tab_header" Text="INFORMATION"/>
-                    </Border>
-                  </TabItem.Header>
-
-                  <Grid IsVisible="{Binding #ThisControl.IsDetailsPanelExpanded, Mode=OneWay}">
-                    <Path Width="128" Height="128"
-                          Data="{StaticResource Icons.Detail}"
-                          HorizontalAlignment="Center"
-                          Fill="{DynamicResource Brush.FG2}"/>
-
-                    <StackPanel Margin="0,8" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom">
-                      <Path Width="12" Height="12" VerticalAlignment="Center" Data="{StaticResource Icons.Info}" Fill="{DynamicResource Brush.FG2}"/>
-                      <TextBlock Margin="4,0" Text="TIPS:" FontWeight="Bold" Foreground="{DynamicResource Brush.FG2}"/>
-                      <TextBlock Text="Hold 'Ctrl' or 'Shift' to select multiple commits." Foreground="{DynamicResource Brush.FG2}" IsVisible="{OnPlatform True, macOS=False}"/>
-                      <TextBlock Text="Hold ⌘ or ⇧ to select multiple commits." Foreground="{DynamicResource Brush.FG2}" IsVisible="{OnPlatform False, macOS=True}"/>
-                    </StackPanel>
-                  </Grid>
-                </TabItem>
-
-                <TabItem IsEnabled="False">
-                  <TabItem.Header>
-                    <TextBlock Classes="tab_header" Text="CHANGES"/>
-                  </TabItem.Header>
-                </TabItem>
-
-                <TabItem IsEnabled="False">
-                  <TabItem.Header>
-                    <TextBlock Classes="tab_header" Text="FILES"/>
-                  </TabItem.Header>
-                </TabItem>
-              </TabControl>
-          </DataTemplate>
-
           <DataTemplate DataType="vm:CommitDetail">
-            <v:CommitDetail IsDetailsPanelExpanded="{Binding #ThisControl.IsDetailsPanelExpanded, Mode=OneWay}"/>
+            <v:CommitInformation/>
           </DataTemplate>
-
           <DataTemplate DataType="vm:WorkingCopyHistoryRow">
-            <TabControl SelectedIndex="1" Padding="0,4">
-              <TabItem>
-                <TabItem.Header>
-                  <Border Background="Transparent" PointerPressed="OnTabHeaderPointerPressed">
-                    <TextBlock Classes="tab_header" Text="INFORMATION"/>
-                  </Border>
-                </TabItem.Header>
-                <Grid ColumnDefinitions="96,*" Margin="0,8" VerticalAlignment="Top"
-                      IsVisible="{Binding #ThisControl.IsDetailsPanelExpanded, Mode=OneWay}">
-                  <TextBlock Classes="info_label" VerticalAlignment="Center" Text="PARENT"/>
-                  <StackPanel Grid.Column="1" Margin="12,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Classes="icon_button" Padding="0" MinHeight="24" Cursor="Hand"
-                            IsVisible="{Binding IsUnstaged}" Click="OnWorkingCopyParentClicked">
-                      <TextBlock Text="{Binding ParentRow.Label}" Foreground="DarkOrange" TextDecorations="Underline"/>
-                    </Button>
-                    <Button Classes="icon_button" Padding="0" MinHeight="24" Cursor="Hand"
-                            IsVisible="{Binding ParentCommitSHA, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                            Click="OnWorkingCopyParentClicked" ToolTip.Tip="{Binding ParentCommitSHA}">
-                      <TextBlock Text="{Binding ParentCommitSHA, Converter={x:Static c:StringConverters.ToShortSHA}}"
-                                 FontFamily="{DynamicResource Fonts.Monospace}" Foreground="DarkOrange" TextDecorations="Underline"/>
-                    </Button>
-                    <TextBlock Text="No parent commit" Foreground="{DynamicResource Brush.FG2}" VerticalAlignment="Center">
-                      <TextBlock.IsVisible>
-                        <MultiBinding Converter="{x:Static BoolConverters.And}">
-                          <Binding Path="!IsUnstaged"/>
-                          <Binding Path="ParentCommitSHA" Converter="{x:Static StringConverters.IsNullOrEmpty}"/>
-                        </MultiBinding>
-                      </TextBlock.IsVisible>
-                    </TextBlock>
-                  </StackPanel>
-                </Grid>
-              </TabItem>
-              <TabItem>
-                <TabItem.Header>
-                  <Border Background="Transparent" PointerPressed="OnTabHeaderPointerPressed">
-                    <TextBlock Classes="tab_header" Text="CHANGES"/>
-                  </Border>
-                </TabItem.Header>
-                <Grid Margin="4" IsVisible="{Binding #ThisControl.IsDetailsPanelExpanded, Mode=OneWay}">
+            <Grid ColumnDefinitions="96,*" Margin="0,8" VerticalAlignment="Top">
+              <TextBlock Classes="info_label" VerticalAlignment="Center" Text="PARENT"/>
+              <StackPanel Grid.Column="1" Margin="12,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Classes="icon_button" Padding="0" MinHeight="24" Cursor="Hand"
+                        IsVisible="{Binding IsUnstaged}" Click="OnWorkingCopyParentClicked">
+                  <TextBlock Text="{Binding ParentRow.Label}" Foreground="DarkOrange" TextDecorations="Underline"/>
+                </Button>
+                <Button Classes="icon_button" Padding="0" MinHeight="24" Cursor="Hand"
+                        IsVisible="{Binding ParentCommitSHA, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                        Click="OnWorkingCopyParentClicked" ToolTip.Tip="{Binding ParentCommitSHA}">
+                  <TextBlock Text="{Binding ParentCommitSHA, Converter={x:Static c:StringConverters.ToShortSHA}}"
+                             FontFamily="{DynamicResource Fonts.Monospace}" Foreground="DarkOrange" TextDecorations="Underline"/>
+                </Button>
+                <TextBlock Text="No parent commit" Foreground="{DynamicResource Brush.FG2}" VerticalAlignment="Center">
+                  <TextBlock.IsVisible>
+                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                      <Binding Path="!IsUnstaged"/>
+                      <Binding Path="ParentCommitSHA" Converter="{x:Static StringConverters.IsNullOrEmpty}"/>
+                    </MultiBinding>
+                  </TextBlock.IsVisible>
+                </TextBlock>
+              </StackPanel>
+            </Grid>
+          </DataTemplate>
+          <DataTemplate DataType="m:Count">
+            <TextBlock Margin="8" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Foreground="{DynamicResource Brush.FG2}"
+                       Text="{Binding Value, StringFormat='Selected {0} commits'}"/>
+          </DataTemplate>
+          <DataTemplate DataType="m:Null">
+            <TextBlock Margin="8" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Foreground="{DynamicResource Brush.FG2}" TextWrapping="Wrap"
+                       Text="Select a single commit to see its information."/>
+          </DataTemplate>
+          <DataTemplate DataType="vm:RevisionCompare">
+            <TextBlock Margin="8" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Foreground="{DynamicResource Brush.FG2}" TextWrapping="Wrap"
+                       Text="Select a single commit to see its information."/>
+          </DataTemplate>
+        </ContentControl.DataTemplates>
+      </ContentControl>
+    </Grid>
+
+    <GridSplitter Grid.Row="1" Grid.ColumnSpan="3"
+                  ResizeDirection="Rows"
+                  HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                  Background="Transparent" BorderBrush="{DynamicResource Brush.Border0}"
+                  BorderThickness="0,1,0,0" Focusable="False"
+                  IsEnabled="{Binding !IsCollapseDetails}"/>
+
+    <Grid Grid.Row="2" Grid.ColumnSpan="3" UseLayoutRounding="True">
+      <TabControl SelectedIndex="{Binding SelectedBottomTabIndex, Mode=TwoWay}" Padding="0,4">
+        <TabItem>
+          <TabItem.Header>
+            <Border Background="Transparent" PointerPressed="OnTabHeaderPointerPressed">
+              <TextBlock Classes="tab_header" Text="CHANGES"/>
+            </Border>
+          </TabItem.Header>
+          <ContentControl Content="{Binding DetailContext}" IsVisible="{Binding !IsCollapseDetails}">
+            <ContentControl.DataTemplates>
+              <DataTemplate DataType="vm:CommitDetail">
+                <v:CommitChanges Margin="4,0"/>
+              </DataTemplate>
+              <DataTemplate DataType="vm:WorkingCopyHistoryRow">
+                <Grid Margin="4">
                   <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="{Binding Source={x:Static vm:Preferences.Instance}, Path=Layout.CommitDetailChangesLeftWidth, Mode=TwoWay}" MinWidth="200"/>
                     <ColumnDefinition Width="4"/>
@@ -519,86 +505,56 @@
                     </ContentControl.DataTemplates>
                   </ContentControl>
                 </Grid>
-              </TabItem>
-              <TabItem>
-                <TabItem.Header>
-                  <Border Background="Transparent" PointerPressed="OnTabHeaderPointerPressed">
-                    <TextBlock Classes="tab_header" Text="FILES"/>
-                  </Border>
-                </TabItem.Header>
-                <v:RevisionFiles DataContext="{Binding Files}" Margin="4,0"
-                                 IsVisible="{Binding #ThisControl.IsDetailsPanelExpanded, Mode=OneWay}"/>
-              </TabItem>
-            </TabControl>
-          </DataTemplate>
-
-          <DataTemplate DataType="vm:RevisionCompare">
-            <TabControl SelectedIndex="1" Padding="0">
-              <TabItem IsEnabled="False">
-                <TabItem.Header>
-                  <TextBlock Classes="tab_header" Text="INFORMATION"/>
-                </TabItem.Header>
-              </TabItem>
-
-              <TabItem>
-                <TabItem.Header>
-                  <Border Background="Transparent" PointerPressed="OnTabHeaderPointerPressed">
-                    <TextBlock Classes="tab_header" Text="CHANGES"/>
-                  </Border>
-                </TabItem.Header>
-
-                <v:RevisionCompare IsVisible="{Binding #ThisControl.IsDetailsPanelExpanded, Mode=OneWay}"/>
-              </TabItem>
-
-              <TabItem IsEnabled="False">
-                <TabItem.Header>
-                  <TextBlock Classes="tab_header" Text="FILES"/>
-                </TabItem.Header>
-              </TabItem>
-            </TabControl>
-          </DataTemplate>
-
-          <DataTemplate DataType="m:Count">
-            <TabControl Padding="0,4">
-              <TabItem>
-                <TabItem.Header>
-                  <Border Background="Transparent" PointerPressed="OnTabHeaderPointerPressed">
-                    <TextBlock Classes="tab_header" Text="INFORMATION"/>
-                  </Border>
-                </TabItem.Header>
-
-                <StackPanel Orientation="Vertical"
-                            HorizontalAlignment="Center" VerticalAlignment="Center"
-                            IsVisible="{Binding #ThisControl.IsDetailsPanelExpanded, Mode=OneWay}">
-
-                  <Path Width="128" Height="128"
-                        Data="{StaticResource Icons.Detail}"
-                        HorizontalAlignment="Center"
-                        Fill="{DynamicResource Brush.FG2}"/>
-
-                  <TextBlock HorizontalAlignment="Center"
-                             Margin="0,16"
-                             FontSize="24" FontWeight="Bold"
-                             Foreground="{DynamicResource Brush.FG2}"
-                             Text="{Binding Value, StringFormat='SELECTED {0} COMMITS'}"/>
-                </StackPanel>
-              </TabItem>
-
-              <TabItem IsEnabled="False">
-                <TabItem.Header>
-                  <TextBlock Classes="tab_header" Text="CHANGES"/>
-                </TabItem.Header>
-              </TabItem>
-
-              <TabItem IsEnabled="False">
-                <TabItem.Header>
-                  <TextBlock Classes="tab_header" Text="FILES"/>
-                </TabItem.Header>
-              </TabItem>
-            </TabControl>
-          </DataTemplate>
-        </ContentControl.DataTemplates>
-      </ContentControl>
+              </DataTemplate>
+              <DataTemplate DataType="vm:RevisionCompare">
+                <v:RevisionCompare/>
+              </DataTemplate>
+              <DataTemplate DataType="m:Null">
+                <TextBlock Margin="8" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Foreground="{DynamicResource Brush.FG2}" TextWrapping="Wrap"
+                           Text="Select a commit or compare two revisions to see changes."/>
+              </DataTemplate>
+              <DataTemplate DataType="m:Count">
+                <TextBlock Margin="8" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Foreground="{DynamicResource Brush.FG2}" TextWrapping="Wrap"
+                           Text="Select a commit or compare two revisions to see changes."/>
+              </DataTemplate>
+            </ContentControl.DataTemplates>
+          </ContentControl>
+        </TabItem>
+        <TabItem>
+          <TabItem.Header>
+            <Border Background="Transparent" PointerPressed="OnTabHeaderPointerPressed">
+              <TextBlock Classes="tab_header" Text="FILES"/>
+            </Border>
+          </TabItem.Header>
+          <ContentControl Content="{Binding DetailContext}" IsVisible="{Binding !IsCollapseDetails}">
+            <ContentControl.DataTemplates>
+              <DataTemplate DataType="vm:CommitDetail">
+                <v:RevisionFiles Margin="4,0"/>
+              </DataTemplate>
+              <DataTemplate DataType="vm:WorkingCopyHistoryRow">
+                <v:RevisionFiles DataContext="{Binding Files}" Margin="4,0"/>
+              </DataTemplate>
+              <DataTemplate DataType="m:Null">
+                <TextBlock Margin="8" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Foreground="{DynamicResource Brush.FG2}" TextWrapping="Wrap"
+                           Text="Select a single commit to see its files."/>
+              </DataTemplate>
+              <DataTemplate DataType="m:Count">
+                <TextBlock Margin="8" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Foreground="{DynamicResource Brush.FG2}" TextWrapping="Wrap"
+                           Text="Select a single commit to see its files."/>
+              </DataTemplate>
+              <DataTemplate DataType="vm:RevisionCompare">
+                <TextBlock Margin="8" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Foreground="{DynamicResource Brush.FG2}" TextWrapping="Wrap"
+                           Text="Select a single commit to see its files."/>
+              </DataTemplate>
+            </ContentControl.DataTemplates>
+          </ContentControl>
+        </TabItem>
+      </TabControl>
 
       <StackPanel Orientation="Horizontal"
                   HorizontalAlignment="Right" VerticalAlignment="Top"
@@ -626,8 +582,7 @@
                       Width="28" Height="28"
                       Padding="0"
                       HotKey="{OnPlatform Ctrl+J, macOS=⌘+J}"
-                      IsChecked="{Binding IsCollapseDetails, Mode=TwoWay}"
-                      IsVisible="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseTwoColumnsLayoutInHistories, Mode=OneWay, Converter={x:Static BoolConverters.Not}}">
+                      IsChecked="{Binding IsCollapseDetails, Mode=TwoWay}">
           <ToolTip.Tip>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
               <TextBlock Text="Collapse details" VerticalAlignment="Center"/>
@@ -642,5 +597,5 @@
         </ToggleButton>
       </StackPanel>
     </Grid>
-  </v:HistoriesLayout>
+  </Grid>
 </UserControl>
