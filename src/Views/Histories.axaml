@@ -459,7 +459,7 @@
                 <v:CommitChanges Margin="4,0"/>
               </DataTemplate>
               <DataTemplate DataType="vm:WorkingCopyHistoryRow">
-                <Grid Margin="4">
+                <Grid Margin="4,0">
                   <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="{Binding Source={x:Static vm:Preferences.Instance}, Path=Layout.CommitDetailChangesLeftWidth, Mode=TwoWay}" MinWidth="200"/>
                     <ColumnDefinition Width="4"/>
