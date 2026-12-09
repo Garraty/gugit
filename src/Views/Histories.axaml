@@ -9,8 +9,8 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="SourceGit.Views.Histories"
              x:DataType="vm:Histories">
-  <!-- Round the pane contents after measuring the history and changes rows. -->
-  <Grid>
+  <!-- Round each pane independently so a commit's desired size cannot shift the row divider. -->
+  <Grid UseLayoutRounding="False">
     <Grid.RowDefinitions>
       <RowDefinition Height="{Binding TopArea, Mode=TwoWay}" MinHeight="100"/>
       <RowDefinition Height="3"/>
@@ -378,11 +378,12 @@
 
     <GridSplitter Grid.Column="1"
                   ResizeDirection="Columns"
+                  UseLayoutRounding="True"
                   HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                   Background="Transparent" BorderBrush="{DynamicResource Brush.Border0}"
                   BorderThickness="1,0,0,0" Focusable="False"/>
 
-    <Grid Grid.Column="2" RowDefinitions="24,*" ClipToBounds="True">
+    <Grid Grid.Column="2" RowDefinitions="24,*" UseLayoutRounding="True" ClipToBounds="True">
       <Border BorderBrush="{DynamicResource Brush.Border0}" BorderThickness="0,0,0,1">
         <TextBlock Classes="tab_header" Text="INFORMATION"
                    Margin="8,0" VerticalAlignment="Center"/>
@@ -438,6 +439,7 @@
 
     <GridSplitter Grid.Row="1" Grid.ColumnSpan="3"
                   ResizeDirection="Rows"
+                  UseLayoutRounding="True"
                   HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                   Background="Transparent" BorderBrush="{DynamicResource Brush.Border0}"
                   BorderThickness="0,1,0,0" Focusable="False"
