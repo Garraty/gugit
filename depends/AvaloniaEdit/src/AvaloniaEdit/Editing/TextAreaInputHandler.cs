@@ -218,9 +218,10 @@ namespace AvaloniaEdit.Editing
 
             foreach (var commandBinding in CommandBindings)
             {
-                if (commandBinding.Command.Gesture?.Matches(keyEventArgs) == true)
+                var command = commandBinding.Command;
+                if (command.Gesture?.Matches(keyEventArgs) == true && command.CanExecute(null, TextArea))
                 {
-                    commandBinding.Command.Execute(null, (IInputElement)sender);
+                    command.Execute(null, TextArea);
                     keyEventArgs.Handled = true;
                     break;
                 }
