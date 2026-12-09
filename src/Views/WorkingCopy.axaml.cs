@@ -94,7 +94,7 @@ namespace SourceGit.Views
             {
                 var changes = selection.Changes;
 
-                if (e.Key is Key.Space or Key.Enter)
+                if (e.PhysicalKey == PhysicalKey.S && e.KeyModifiers == KeyModifiers.None)
                 {
                     var next = UnstagedChangesView.GetNextChangeWithoutSelection();
                     await vm.StageChangesAsync(changes, next);
@@ -416,7 +416,7 @@ namespace SourceGit.Views
                     var stage = new MenuItem();
                     stage.Header = "Stage";
                     stage.Icon = this.CreateMenuIcon("Icons.File.Add");
-                    stage.Tag = "Enter/Space";
+                    stage.Tag = "S";
                     stage.Click += async (_, e) =>
                     {
                         var next = UnstagedChangesView.GetNextChangeWithoutSelection();
@@ -823,7 +823,7 @@ namespace SourceGit.Views
                 var stage = new MenuItem();
                 stage.Header = string.Format("Stage {0} files", changes.Count);
                 stage.Icon = this.CreateMenuIcon("Icons.File.Add");
-                stage.Tag = "Enter/Space";
+                stage.Tag = "S";
                 stage.Click += async (_, e) =>
                 {
                     var next = UnstagedChangesView.GetNextChangeWithoutSelection();
