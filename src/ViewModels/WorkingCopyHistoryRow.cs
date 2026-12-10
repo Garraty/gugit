@@ -52,8 +52,7 @@ namespace SourceGit.ViewModels
                     return;
 
                 var change = value is { Count: 1, HasFolder: false } ? value.Changes[0] : null;
-                DiffContext = change == null ? null : new DiffContext(repo,
-                    new Models.DiffOption(change, IsUnstaged, allowChunkEditing: false), _diffContext);
+                DiffContext = change == null ? null : CreateDiff(change, _diffContext);
             }
         }
 
@@ -61,6 +60,11 @@ namespace SourceGit.ViewModels
         {
             get => _diffContext;
             private set => SetProperty(ref _diffContext, value);
+        }
+
+        internal DiffContext CreateDiff(Models.Change change, DiffContext previous = null)
+        {
+            return new DiffContext(repo, new Models.DiffOption(change, IsUnstaged, allowChunkEditing: false), previous);
         }
 
         public void SetChanges(List<Models.Change> changes, bool isSelected)

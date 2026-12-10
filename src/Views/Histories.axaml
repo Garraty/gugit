@@ -475,7 +475,8 @@
                                                 EnableCompactFolders="{Binding Source={x:Static vm:Preferences.Instance}, Path=EnableCompactFoldersInChangesTree}"
                                                 IsUnstagedChange="{Binding IsUnstaged}"
                                                 Changes="{Binding VisibleChanges, Mode=OneWay}"
-                                                Selection="{Binding Selection, Mode=TwoWay}"/>
+                                                Selection="{Binding Selection, Mode=TwoWay}"
+                                                ContextRequested="OnWorkingCopyChangesContextRequested"/>
                         <TextBlock Text="No changes" IsVisible="{Binding IsClean}"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                       </Grid>

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.IO;
 using System.Threading.Tasks;
 
@@ -166,7 +167,11 @@ namespace SourceGit.ViewModels
         public int SelectedBottomTabIndex
         {
             get => _selectedBottomTabIndex;
-            set => SetProperty(ref _selectedBottomTabIndex, value);
+            set
+            {
+                if (SetProperty(ref _selectedBottomTabIndex, value))
+                    OnPropertyChanged(nameof(IsOpenAsStandaloneVisible));
+            }
         }
 
         public Models.Bisect Bisect
@@ -232,7 +237,9 @@ namespace SourceGit.ViewModels
 
         public bool IsOpenAsStandaloneVisible
         {
-            get => DetailContext is CommitDetail or RevisionCompare;
+            get => DetailContext is CommitDetail or RevisionCompare ||
+                (!IsCollapseDetails && SelectedBottomTabIndex == 0 &&
+                 DetailContext is WorkingCopyHistoryRow { DiffContext: not null });
         }
 
         public bool IsCollapseDetails
@@ -244,6 +251,7 @@ namespace SourceGit.ViewModels
                 {
                     OnPropertyChanged(nameof(TopArea));
                     OnPropertyChanged(nameof(BottomArea));
+                    OnPropertyChanged(nameof(IsOpenAsStandaloneVisible));
                 }
             }
         }
@@ -253,7 +261,15 @@ namespace SourceGit.ViewModels
             _repo = repo;
             _stagedRow = new(repo.FullPath, "Commit index", false);
             _unstagedRow = new(repo.FullPath, "Working directory", true) { ParentRow = _stagedRow };
+            _stagedRow.PropertyChanged += OnWorkingCopyRowPropertyChanged;
+            _unstagedRow.PropertyChanged += OnWorkingCopyRowPropertyChanged;
             _searchCommitContext = new SearchCommitContext(repo.FullPath, this);
+        }
+
+        private void OnWorkingCopyRowPropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (sender == DetailContext && e.PropertyName == nameof(WorkingCopyHistoryRow.DiffContext))
+                OnPropertyChanged(nameof(IsOpenAsStandaloneVisible));
         }
 
         public void SetWorkingCopyChanges(List<Models.Change> unstaged, List<Models.Change> staged)

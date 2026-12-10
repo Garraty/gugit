@@ -817,6 +817,40 @@ namespace SourceGit.Views
             }
         }
 
+        private void OnWorkingCopyChangesContextRequested(object sender, ContextRequestedEventArgs e)
+        {
+            if (sender is not ChangeCollectionView { DataContext: ViewModels.WorkingCopyHistoryRow row, Selection: { Count: > 0 } selection } view ||
+                this.FindRepository()?.WorkingCopy is not { } workingCopy)
+                return;
+
+            var menu = WorkingCopy.CreateChangesContextMenu(view, workingCopy, selection, showShortcuts: false);
+            if (selection is { Count: 1, HasFolder: false })
+            {
+                var change = selection.Changes[0];
+                var openDiff = new MenuItem
+                {
+                    Header = "Open Diff in Separate Window",
+                    Icon = this.CreateMenuIcon("Icons.OpenAsStandalone"),
+                    Tag = OperatingSystem.IsMacOS() ? "⌘+N" : "Ctrl+N",
+                };
+                openDiff.Click += (_, args) =>
+                {
+                    OpenWorkingCopyDiff(row, change);
+                    args.Handled = true;
+                };
+
+                menu.Items.Insert(0, openDiff);
+            }
+
+            menu.Open(view);
+            e.Handled = true;
+        }
+
+        private void OpenWorkingCopyDiff(ViewModels.WorkingCopyHistoryRow row, Models.Change change)
+        {
+            this.ShowWindow(new DiffStandalone { DataContext = row.CreateDiff(change) });
+        }
+
         private void OnWorkingCopyParentClicked(object sender, RoutedEventArgs e)
         {
             if (sender is Control { DataContext: ViewModels.WorkingCopyHistoryRow row })
@@ -846,6 +880,10 @@ namespace SourceGit.Views
                     var standalone = new RevisionCompareStandalone();
                     standalone.DataContext = compare.Clone();
                     this.ShowWindow(standalone);
+                }
+                else if (vm is { IsOpenAsStandaloneVisible: true, DetailContext: ViewModels.WorkingCopyHistoryRow row })
+                {
+                    OpenWorkingCopyDiff(row, row.Selection.Changes[0]);
                 }
             }
 

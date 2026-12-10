@@ -44,22 +44,12 @@ namespace SourceGit.Views
             e.Handled = true;
         }
 
-        private void OnUnstagedContextRequested(object sender, ContextRequestedEventArgs e)
+        private void OnChangesContextRequested(object sender, ContextRequestedEventArgs e)
         {
-            if (DataContext is ViewModels.WorkingCopy { Repository: { } repo, SelectedUnstaged: { Count: > 0 } selection } vm)
+            if (sender is ChangeCollectionView { Selection: { Count: > 0 } selection } view &&
+                DataContext is ViewModels.WorkingCopy vm)
             {
-                var menu = CreateContextMenuForUnstagedChanges(repo, vm, selection);
-                menu?.Open(sender as Control);
-                e.Handled = true;
-            }
-        }
-
-        private void OnStagedContextRequested(object sender, ContextRequestedEventArgs e)
-        {
-            if (DataContext is ViewModels.WorkingCopy { Repository: { } repo, SelectedStaged: { Count: > 0 } selection } vm)
-            {
-                var menu = CreateContextMenuForStagedChanges(repo, vm, selection);
-                menu?.Open(sender as Control);
+                CreateChangesContextMenu(view, vm, selection, showShortcuts: true).Open(view);
                 e.Handled = true;
             }
         }
@@ -294,8 +284,16 @@ namespace SourceGit.Views
             e.Handled = true;
         }
 
-        private ContextMenu CreateContextMenuForUnstagedChanges(ViewModels.Repository repo, ViewModels.WorkingCopy vm, ViewModels.ChangeSelection selection)
+        internal static ContextMenu CreateChangesContextMenu(ChangeCollectionView view, ViewModels.WorkingCopy vm, ViewModels.ChangeSelection selection, bool showShortcuts)
         {
+            return view.IsUnstagedChange
+                ? CreateContextMenuForUnstagedChanges(view, vm, selection, showShortcuts)
+                : CreateContextMenuForStagedChanges(view, vm, selection, showShortcuts);
+        }
+
+        private static ContextMenu CreateContextMenuForUnstagedChanges(ChangeCollectionView view, ViewModels.WorkingCopy vm, ViewModels.ChangeSelection selection, bool showShortcuts)
+        {
+            var repo = vm.Repository;
             var changes = selection.Changes;
             var menu = new ContextMenu();
 
@@ -306,12 +304,13 @@ namespace SourceGit.Views
 
                 if (!change.IsConflicted && !selection.HasFolder)
                 {
-                    TryAddOpenFileToContextMenu(menu, path);
+                    AddOpenFileToContextMenu(view, menu, path, showShortcuts);
 
                     var diffWithMerger = new MenuItem();
                     diffWithMerger.Header = "Open in External Merge Tool";
-                    diffWithMerger.Icon = this.CreateMenuIcon("Icons.OpenWith");
-                    diffWithMerger.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+D" : "Ctrl+Shift+D";
+                    diffWithMerger.Icon = view.CreateMenuIcon("Icons.OpenWith");
+                    if (showShortcuts)
+                        diffWithMerger.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+D" : "Ctrl+Shift+D";
                     diffWithMerger.Click += (_, ev) =>
                     {
                         vm.UseExternalDiffTool(change, true);
@@ -326,7 +325,7 @@ namespace SourceGit.Views
                     var absPath = selection.IsSingleFolder ? Native.OS.GetAbsPath(repo.FullPath, selection.SingleFolderPath) : path;
                     var explore = new MenuItem();
                     explore.Header = "Reveal in File Explorer";
-                    explore.Icon = this.CreateMenuIcon("Icons.Explore");
+                    explore.Icon = view.CreateMenuIcon("Icons.Explore");
                     explore.IsEnabled = Path.Exists(absPath);
                     explore.Click += (_, e) =>
                     {
@@ -342,7 +341,7 @@ namespace SourceGit.Views
                 if (change.IsConflicted)
                 {
                     var useTheirs = new MenuItem();
-                    useTheirs.Icon = this.CreateMenuIcon("Icons.Incoming");
+                    useTheirs.Icon = view.CreateMenuIcon("Icons.Incoming");
                     useTheirs.Click += async (_, e) =>
                     {
                         await vm.UseTheirsAsync(changes);
@@ -350,7 +349,7 @@ namespace SourceGit.Views
                     };
 
                     var useMine = new MenuItem();
-                    useMine.Icon = this.CreateMenuIcon("Icons.Local");
+                    useMine.Icon = view.CreateMenuIcon("Icons.Local");
                     useMine.Click += async (_, e) =>
                     {
                         await vm.UseMineAsync(changes);
@@ -388,17 +387,17 @@ namespace SourceGit.Views
                     {
                         var mergeBuiltin = new MenuItem();
                         mergeBuiltin.Header = "Merge (Built-in)";
-                        mergeBuiltin.Icon = this.CreateMenuIcon("Icons.Conflict");
+                        mergeBuiltin.Icon = view.CreateMenuIcon("Icons.Conflict");
                         mergeBuiltin.Click += async (_, e) =>
                         {
                             var head = await new Commands.QuerySingleCommit(repo.FullPath, "HEAD").GetResultAsync();
-                            this.ShowWindow(new ViewModels.MergeConflictEditor(repo, head, change.Path));
+                            view.ShowWindow(new ViewModels.MergeConflictEditor(repo, head, change.Path));
                             e.Handled = true;
                         };
 
                         var mergeExternal = new MenuItem();
                         mergeExternal.Header = "Merge (External)";
-                        mergeExternal.Icon = this.CreateMenuIcon("Icons.OpenWith");
+                        mergeExternal.Icon = view.CreateMenuIcon("Icons.OpenWith");
                         mergeExternal.Click += async (_, e) =>
                         {
                             await vm.UseExternalMergeToolAsync(change);
@@ -415,29 +414,31 @@ namespace SourceGit.Views
                 {
                     var stage = new MenuItem();
                     stage.Header = "Stage";
-                    stage.Icon = this.CreateMenuIcon("Icons.File.Add");
-                    stage.Tag = "S";
+                    stage.Icon = view.CreateMenuIcon("Icons.File.Add");
+                    if (showShortcuts)
+                        stage.Tag = "S";
                     stage.Click += async (_, e) =>
                     {
-                        var next = UnstagedChangesView.GetNextChangeWithoutSelection();
+                        var next = view.GetNextChangeWithoutSelection();
                         await vm.StageChangesAsync(changes, next);
                         e.Handled = true;
                     };
 
                     var discard = new MenuItem();
                     discard.Header = "Discard...";
-                    discard.Icon = this.CreateMenuIcon("Icons.Undo");
-                    discard.Tag = "R/Back/Delete";
+                    discard.Icon = view.CreateMenuIcon("Icons.Undo");
+                    if (showShortcuts)
+                        discard.Tag = "R/Back/Delete";
                     discard.Click += (_, e) =>
                     {
-                        var next = UnstagedChangesView.GetNextChangeWithoutSelection();
+                        var next = view.GetNextChangeWithoutSelection();
                         vm.Discard(changes, next);
                         e.Handled = true;
                     };
 
                     var stash = new MenuItem();
                     stash.Header = "Stash...";
-                    stash.Icon = this.CreateMenuIcon("Icons.Stashes.Add");
+                    stash.Icon = view.CreateMenuIcon("Icons.Stashes.Add");
                     stash.Click += (_, e) =>
                     {
                         if (repo.CanCreatePopup())
@@ -448,10 +449,10 @@ namespace SourceGit.Views
 
                     var patch = new MenuItem();
                     patch.Header = "Save as Patch...";
-                    patch.Icon = this.CreateMenuIcon("Icons.Save");
+                    patch.Icon = view.CreateMenuIcon("Icons.Save");
                     patch.Click += async (_, e) =>
                     {
-                        var storageProvider = TopLevel.GetTopLevel(this)?.StorageProvider;
+                        var storageProvider = TopLevel.GetTopLevel(view)?.StorageProvider;
                         if (storageProvider == null)
                             return;
 
@@ -476,7 +477,7 @@ namespace SourceGit.Views
 
                     var assumeUnchanged = new MenuItem();
                     assumeUnchanged.Header = "Assume unchanged";
-                    assumeUnchanged.Icon = this.CreateMenuIcon("Icons.File.Ignore");
+                    assumeUnchanged.Icon = view.CreateMenuIcon("Icons.File.Ignore");
                     assumeUnchanged.IsVisible = change.WorkTree != Models.ChangeState.Untracked;
                     assumeUnchanged.Click += async (_, e) =>
                     {
@@ -499,7 +500,7 @@ namespace SourceGit.Views
                     {
                         var addToIgnore = new MenuItem();
                         addToIgnore.Header = "Git Ignore";
-                        addToIgnore.Icon = this.CreateMenuIcon("Icons.GitIgnore");
+                        addToIgnore.Icon = view.CreateMenuIcon("Icons.GitIgnore");
 
                         var ignoreFolder = new MenuItem();
                         ignoreFolder.Header = "Ignore untracked files in this folder";
@@ -518,7 +519,7 @@ namespace SourceGit.Views
                     {
                         var addToIgnore = new MenuItem();
                         addToIgnore.Header = "Git Ignore";
-                        addToIgnore.Icon = this.CreateMenuIcon("Icons.GitIgnore");
+                        addToIgnore.Icon = view.CreateMenuIcon("Icons.GitIgnore");
 
                         var isRooted = change.Path!.IndexOf('/') <= 0;
                         var singleFile = new MenuItem();
@@ -578,7 +579,7 @@ namespace SourceGit.Views
                     {
                         var lfs = new MenuItem();
                         lfs.Header = "Git LFS";
-                        lfs.Icon = this.CreateMenuIcon("Icons.LFS");
+                        lfs.Icon = view.CreateMenuIcon("Icons.LFS");
 
                         var isLFSFiltered = new Commands.IsLFSFiltered(repo.FullPath, change.Path).GetResult();
                         if (!isLFSFiltered)
@@ -610,7 +611,7 @@ namespace SourceGit.Views
 
                         var lfsLock = new MenuItem();
                         lfsLock.Header = "Lock";
-                        lfsLock.Icon = this.CreateMenuIcon("Icons.Lock");
+                        lfsLock.Icon = view.CreateMenuIcon("Icons.Lock");
                         lfsLock.IsEnabled = repo.Remotes.Count > 0;
                         if (repo.Remotes.Count == 1)
                         {
@@ -639,7 +640,7 @@ namespace SourceGit.Views
 
                         var lfsUnlock = new MenuItem();
                         lfsUnlock.Header = "Unlock";
-                        lfsUnlock.Icon = this.CreateMenuIcon("Icons.Unlock");
+                        lfsUnlock.Icon = view.CreateMenuIcon("Icons.Unlock");
                         lfsUnlock.IsEnabled = repo.Remotes.Count > 0;
                         if (repo.Remotes.Count == 1)
                         {
@@ -678,10 +679,10 @@ namespace SourceGit.Views
                 {
                     var history = new MenuItem();
                     history.Header = "Dir History";
-                    history.Icon = this.CreateMenuIcon("Icons.Histories");
+                    history.Icon = view.CreateMenuIcon("Icons.Histories");
                     history.Click += (_, e) =>
                     {
-                        this.ShowWindow(new ViewModels.DirHistories(repo, selection.SingleFolderPath));
+                        view.ShowWindow(new ViewModels.DirHistories(repo, selection.SingleFolderPath));
                         e.Handled = true;
                     };
 
@@ -692,20 +693,20 @@ namespace SourceGit.Views
                 {
                     var history = new MenuItem();
                     history.Header = "File History";
-                    history.Icon = this.CreateMenuIcon("Icons.Histories");
+                    history.Icon = view.CreateMenuIcon("Icons.Histories");
                     history.Click += (_, e) =>
                     {
-                        this.ShowWindow(new ViewModels.FileHistories(repo.FullPath, change.Path));
+                        view.ShowWindow(new ViewModels.FileHistories(repo.FullPath, change.Path));
                         e.Handled = true;
                     };
 
                     var blame = new MenuItem();
                     blame.Header = "Blame" + " (HEAD-only)";
-                    blame.Icon = this.CreateMenuIcon("Icons.Blame");
+                    blame.Icon = view.CreateMenuIcon("Icons.Blame");
                     blame.Click += async (_, ev) =>
                     {
                         var commit = await new Commands.QuerySingleCommit(repo.FullPath, "HEAD").GetResultAsync();
-                        this.ShowWindow(new ViewModels.Blame(repo.FullPath, change.Path, commit));
+                        view.ShowWindow(new ViewModels.Blame(repo.FullPath, change.Path, commit));
                         ev.Handled = true;
                     };
 
@@ -714,25 +715,27 @@ namespace SourceGit.Views
                     menu.Items.Add(new MenuItem() { Header = "-" });
                 }
 
-                TryToAddCustomActionsToContextMenu(repo, menu, change.Path);
+                TryToAddCustomActionsToContextMenu(view, repo, menu, change.Path);
 
                 var copy = new MenuItem();
                 copy.Header = "Copy Path";
-                copy.Icon = this.CreateMenuIcon("Icons.Copy");
-                copy.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
+                copy.Icon = view.CreateMenuIcon("Icons.Copy");
+                if (showShortcuts)
+                    copy.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
                 copy.Click += async (_, e) =>
                 {
-                    await this.CopyTextAsync(selection.IsSingleFolder ? selection.SingleFolderPath : change.Path);
+                    await view.CopyTextAsync(selection.IsSingleFolder ? selection.SingleFolderPath : change.Path);
                     e.Handled = true;
                 };
 
                 var copyFullPath = new MenuItem();
                 copyFullPath.Header = "Copy Full Path";
-                copyFullPath.Icon = this.CreateMenuIcon("Icons.Copy");
-                copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
+                copyFullPath.Icon = view.CreateMenuIcon("Icons.Copy");
+                if (showShortcuts)
+                    copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
                 copyFullPath.Click += async (_, e) =>
                 {
-                    await this.CopyTextAsync(selection.IsSingleFolder ? Native.OS.GetAbsPath(repo.FullPath, selection.SingleFolderPath) : path);
+                    await view.CopyTextAsync(selection.IsSingleFolder ? Native.OS.GetAbsPath(repo.FullPath, selection.SingleFolderPath) : path);
                     e.Handled = true;
                 };
 
@@ -760,7 +763,7 @@ namespace SourceGit.Views
                     }
 
                     var useTheirs = new MenuItem();
-                    useTheirs.Icon = this.CreateMenuIcon("Icons.Incoming");
+                    useTheirs.Icon = view.CreateMenuIcon("Icons.Incoming");
                     useTheirs.Click += async (_, e) =>
                     {
                         await vm.UseTheirsAsync(changes);
@@ -768,7 +771,7 @@ namespace SourceGit.Views
                     };
 
                     var useMine = new MenuItem();
-                    useMine.Icon = this.CreateMenuIcon("Icons.Local");
+                    useMine.Icon = view.CreateMenuIcon("Icons.Local");
                     useMine.Click += async (_, e) =>
                     {
                         await vm.UseMineAsync(changes);
@@ -809,7 +812,7 @@ namespace SourceGit.Views
                     var dir = Path.Combine(repo.FullPath, selection.SingleFolderPath);
                     var explore = new MenuItem();
                     explore.Header = "Reveal in File Explorer";
-                    explore.Icon = this.CreateMenuIcon("Icons.Explore");
+                    explore.Icon = view.CreateMenuIcon("Icons.Explore");
                     explore.IsEnabled = Directory.Exists(dir);
                     explore.Click += (_, e) =>
                     {
@@ -822,29 +825,31 @@ namespace SourceGit.Views
 
                 var stage = new MenuItem();
                 stage.Header = string.Format("Stage {0} files", changes.Count);
-                stage.Icon = this.CreateMenuIcon("Icons.File.Add");
-                stage.Tag = "S";
+                stage.Icon = view.CreateMenuIcon("Icons.File.Add");
+                if (showShortcuts)
+                    stage.Tag = "S";
                 stage.Click += async (_, e) =>
                 {
-                    var next = UnstagedChangesView.GetNextChangeWithoutSelection();
+                    var next = view.GetNextChangeWithoutSelection();
                     await vm.StageChangesAsync(changes, next);
                     e.Handled = true;
                 };
 
                 var discard = new MenuItem();
                 discard.Header = string.Format("Discard {0} files...", changes.Count);
-                discard.Icon = this.CreateMenuIcon("Icons.Undo");
-                discard.Tag = "R/Back/Delete";
+                discard.Icon = view.CreateMenuIcon("Icons.Undo");
+                if (showShortcuts)
+                    discard.Tag = "R/Back/Delete";
                 discard.Click += (_, e) =>
                 {
-                    var next = UnstagedChangesView.GetNextChangeWithoutSelection();
+                    var next = view.GetNextChangeWithoutSelection();
                     vm.Discard(changes, next);
                     e.Handled = true;
                 };
 
                 var stash = new MenuItem();
                 stash.Header = string.Format("Stash {0} files...", changes.Count);
-                stash.Icon = this.CreateMenuIcon("Icons.Stashes.Add");
+                stash.Icon = view.CreateMenuIcon("Icons.Stashes.Add");
                 stash.Click += (_, e) =>
                 {
                     if (repo.CanCreatePopup())
@@ -855,10 +860,10 @@ namespace SourceGit.Views
 
                 var patch = new MenuItem();
                 patch.Header = "Save as Patch...";
-                patch.Icon = this.CreateMenuIcon("Icons.Save");
+                patch.Icon = view.CreateMenuIcon("Icons.Save");
                 patch.Click += async (_, e) =>
                 {
-                    var storageProvider = TopLevel.GetTopLevel(this)?.StorageProvider;
+                    var storageProvider = TopLevel.GetTopLevel(view)?.StorageProvider;
                     if (storageProvider == null)
                         return;
 
@@ -899,35 +904,37 @@ namespace SourceGit.Views
 
                     var addToIgnore = new MenuItem();
                     addToIgnore.Header = "Git Ignore";
-                    addToIgnore.Icon = this.CreateMenuIcon("Icons.GitIgnore");
+                    addToIgnore.Icon = view.CreateMenuIcon("Icons.GitIgnore");
                     addToIgnore.Items.Add(ignoreFolder);
 
                     var history = new MenuItem();
                     history.Header = "Dir History";
-                    history.Icon = this.CreateMenuIcon("Icons.Histories");
+                    history.Icon = view.CreateMenuIcon("Icons.Histories");
                     history.Click += (_, e) =>
                     {
-                        this.ShowWindow(new ViewModels.DirHistories(repo, selection.SingleFolderPath));
+                        view.ShowWindow(new ViewModels.DirHistories(repo, selection.SingleFolderPath));
                         e.Handled = true;
                     };
 
                     var copy = new MenuItem();
                     copy.Header = "Copy Path";
-                    copy.Icon = this.CreateMenuIcon("Icons.Copy");
-                    copy.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
+                    copy.Icon = view.CreateMenuIcon("Icons.Copy");
+                    if (showShortcuts)
+                        copy.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
                     copy.Click += async (_, e) =>
                     {
-                        await this.CopyTextAsync(selection.SingleFolderPath);
+                        await view.CopyTextAsync(selection.SingleFolderPath);
                         e.Handled = true;
                     };
 
                     var copyFullPath = new MenuItem();
                     copyFullPath.Header = "Copy Full Path";
-                    copyFullPath.Icon = this.CreateMenuIcon("Icons.Copy");
-                    copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
+                    copyFullPath.Icon = view.CreateMenuIcon("Icons.Copy");
+                    if (showShortcuts)
+                        copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
                     copyFullPath.Click += async (_, e) =>
                     {
-                        await this.CopyTextAsync(Native.OS.GetAbsPath(repo.FullPath, selection.SingleFolderPath));
+                        await view.CopyTextAsync(Native.OS.GetAbsPath(repo.FullPath, selection.SingleFolderPath));
                         e.Handled = true;
                     };
 
@@ -944,8 +951,9 @@ namespace SourceGit.Views
             return menu;
         }
 
-        public ContextMenu CreateContextMenuForStagedChanges(ViewModels.Repository repo, ViewModels.WorkingCopy vm, ViewModels.ChangeSelection selection)
+        private static ContextMenu CreateContextMenuForStagedChanges(ChangeCollectionView view, ViewModels.WorkingCopy vm, ViewModels.ChangeSelection selection, bool showShortcuts)
         {
+            var repo = vm.Repository;
             var changes = selection.Changes;
             var menu = new ContextMenu();
 
@@ -954,14 +962,14 @@ namespace SourceGit.Views
             if (services.Count > 0)
             {
                 ai = new MenuItem();
-                ai.Icon = this.CreateMenuIcon("Icons.AIAssist");
+                ai.Icon = view.CreateMenuIcon("Icons.AIAssist");
                 ai.Header = "Generate commit message";
 
                 if (services.Count == 1)
                 {
                     ai.Click += (_, e) =>
                     {
-                        DoOpenAIAssistant(repo, services[0], changes);
+                        DoOpenAIAssistant(view, repo, services[0], changes);
                         e.Handled = true;
                     };
                 }
@@ -975,7 +983,7 @@ namespace SourceGit.Views
                         item.Header = service.Name;
                         item.Click += (_, e) =>
                         {
-                            DoOpenAIAssistant(repo, dup, changes);
+                            DoOpenAIAssistant(view, repo, dup, changes);
                             e.Handled = true;
                         };
 
@@ -991,12 +999,13 @@ namespace SourceGit.Views
 
                 if (!selection.HasFolder)
                 {
-                    TryAddOpenFileToContextMenu(menu, path);
+                    AddOpenFileToContextMenu(view, menu, path, showShortcuts);
 
                     var openWithMerger = new MenuItem();
                     openWithMerger.Header = "Open in External Merge Tool";
-                    openWithMerger.Icon = this.CreateMenuIcon("Icons.OpenWith");
-                    openWithMerger.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+D" : "Ctrl+Shift+D";
+                    openWithMerger.Icon = view.CreateMenuIcon("Icons.OpenWith");
+                    if (showShortcuts)
+                        openWithMerger.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+D" : "Ctrl+Shift+D";
                     openWithMerger.Click += (_, ev) =>
                     {
                         vm.UseExternalDiffTool(change, false);
@@ -1011,7 +1020,7 @@ namespace SourceGit.Views
                     var explore = new MenuItem();
                     explore.IsEnabled = File.Exists(path) || Directory.Exists(path);
                     explore.Header = "Reveal in File Explorer";
-                    explore.Icon = this.CreateMenuIcon("Icons.Explore");
+                    explore.Icon = view.CreateMenuIcon("Icons.Explore");
                     explore.IsEnabled = Path.Exists(absPath);
                     explore.Click += (_, e) =>
                     {
@@ -1026,18 +1035,19 @@ namespace SourceGit.Views
 
                 var unstage = new MenuItem();
                 unstage.Header = "Unstage";
-                unstage.Icon = this.CreateMenuIcon("Icons.File.Remove");
-                unstage.Tag = "S";
+                unstage.Icon = view.CreateMenuIcon("Icons.File.Remove");
+                if (showShortcuts)
+                    unstage.Tag = "S";
                 unstage.Click += async (_, e) =>
                 {
-                    var next = StagedChangesView.GetNextChangeWithoutSelection();
+                    var next = view.GetNextChangeWithoutSelection();
                     await vm.UnstageChangesAsync(changes, next);
                     e.Handled = true;
                 };
 
                 var stash = new MenuItem();
                 stash.Header = "Stash...";
-                stash.Icon = this.CreateMenuIcon("Icons.Stashes.Add");
+                stash.Icon = view.CreateMenuIcon("Icons.Stashes.Add");
                 stash.IsEnabled = !vm.UseAmend;
                 stash.Click += (_, e) =>
                 {
@@ -1049,10 +1059,10 @@ namespace SourceGit.Views
 
                 var patch = new MenuItem();
                 patch.Header = "Save as Patch...";
-                patch.Icon = this.CreateMenuIcon("Icons.Save");
+                patch.Icon = view.CreateMenuIcon("Icons.Save");
                 patch.Click += async (_, e) =>
                 {
-                    var storageProvider = TopLevel.GetTopLevel(this)?.StorageProvider;
+                    var storageProvider = TopLevel.GetTopLevel(view)?.StorageProvider;
                     if (storageProvider == null)
                         return;
 
@@ -1084,11 +1094,11 @@ namespace SourceGit.Views
                 {
                     var lfs = new MenuItem();
                     lfs.Header = "Git LFS";
-                    lfs.Icon = this.CreateMenuIcon("Icons.LFS");
+                    lfs.Icon = view.CreateMenuIcon("Icons.LFS");
 
                     var lfsLock = new MenuItem();
                     lfsLock.Header = "Lock";
-                    lfsLock.Icon = this.CreateMenuIcon("Icons.Lock");
+                    lfsLock.Icon = view.CreateMenuIcon("Icons.Lock");
                     lfsLock.IsEnabled = repo.Remotes.Count > 0;
                     if (repo.Remotes.Count == 1)
                     {
@@ -1117,7 +1127,7 @@ namespace SourceGit.Views
 
                     var lfsUnlock = new MenuItem();
                     lfsUnlock.Header = "Unlock";
-                    lfsUnlock.Icon = this.CreateMenuIcon("Icons.Unlock");
+                    lfsUnlock.Icon = view.CreateMenuIcon("Icons.Unlock");
                     lfsUnlock.IsEnabled = repo.Remotes.Count > 0;
                     if (repo.Remotes.Count == 1)
                     {
@@ -1158,10 +1168,10 @@ namespace SourceGit.Views
                 {
                     var history = new MenuItem();
                     history.Header = "Dir History";
-                    history.Icon = this.CreateMenuIcon("Icons.Histories");
+                    history.Icon = view.CreateMenuIcon("Icons.Histories");
                     history.Click += (_, e) =>
                     {
-                        this.ShowWindow(new ViewModels.DirHistories(repo, selection.SingleFolderPath));
+                        view.ShowWindow(new ViewModels.DirHistories(repo, selection.SingleFolderPath));
                         e.Handled = true;
                     };
 
@@ -1172,20 +1182,20 @@ namespace SourceGit.Views
                 {
                     var history = new MenuItem();
                     history.Header = "File History";
-                    history.Icon = this.CreateMenuIcon("Icons.Histories");
+                    history.Icon = view.CreateMenuIcon("Icons.Histories");
                     history.Click += (_, e) =>
                     {
-                        this.ShowWindow(new ViewModels.FileHistories(repo.FullPath, change.Path));
+                        view.ShowWindow(new ViewModels.FileHistories(repo.FullPath, change.Path));
                         e.Handled = true;
                     };
 
                     var blame = new MenuItem();
                     blame.Header = "Blame" + " (HEAD-only)";
-                    blame.Icon = this.CreateMenuIcon("Icons.Blame");
+                    blame.Icon = view.CreateMenuIcon("Icons.Blame");
                     blame.Click += async (_, e) =>
                     {
                         var commit = await new Commands.QuerySingleCommit(repo.FullPath, "HEAD").GetResultAsync();
-                        this.ShowWindow(new ViewModels.Blame(repo.FullPath, change.Path, commit));
+                        view.ShowWindow(new ViewModels.Blame(repo.FullPath, change.Path, commit));
                         e.Handled = true;
                     };
 
@@ -1194,26 +1204,28 @@ namespace SourceGit.Views
                     menu.Items.Add(new MenuItem() { Header = "-" });
                 }
 
-                TryToAddCustomActionsToContextMenu(repo, menu, change.Path);
+                TryToAddCustomActionsToContextMenu(view, repo, menu, change.Path);
 
                 var copyPath = new MenuItem();
                 copyPath.Header = "Copy Path";
-                copyPath.Icon = this.CreateMenuIcon("Icons.Copy");
-                copyPath.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
+                copyPath.Icon = view.CreateMenuIcon("Icons.Copy");
+                if (showShortcuts)
+                    copyPath.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
                 copyPath.Click += async (_, e) =>
                 {
-                    await this.CopyTextAsync(selection.IsSingleFolder ? selection.SingleFolderPath : change.Path);
+                    await view.CopyTextAsync(selection.IsSingleFolder ? selection.SingleFolderPath : change.Path);
                     e.Handled = true;
                 };
 
                 var copyFullPath = new MenuItem();
                 copyFullPath.Header = "Copy Full Path";
-                copyFullPath.Icon = this.CreateMenuIcon("Icons.Copy");
-                copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
+                copyFullPath.Icon = view.CreateMenuIcon("Icons.Copy");
+                if (showShortcuts)
+                    copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
                 copyFullPath.Click += async (_, e) =>
                 {
                     var target = selection.IsSingleFolder ? Native.OS.GetAbsPath(repo.FullPath, selection.SingleFolderPath) : path;
-                    await this.CopyTextAsync(target);
+                    await view.CopyTextAsync(target);
                     e.Handled = true;
                 };
 
@@ -1228,7 +1240,7 @@ namespace SourceGit.Views
                     var explore = new MenuItem();
                     explore.IsEnabled = Directory.Exists(dir);
                     explore.Header = "Reveal in File Explorer";
-                    explore.Icon = this.CreateMenuIcon("Icons.Explore");
+                    explore.Icon = view.CreateMenuIcon("Icons.Explore");
                     explore.Click += (_, e) =>
                     {
                         Native.OS.OpenInFileManager(dir);
@@ -1241,18 +1253,19 @@ namespace SourceGit.Views
 
                 var unstage = new MenuItem();
                 unstage.Header = string.Format("Unstage {0} files", changes.Count);
-                unstage.Icon = this.CreateMenuIcon("Icons.File.Remove");
-                unstage.Tag = "S";
+                unstage.Icon = view.CreateMenuIcon("Icons.File.Remove");
+                if (showShortcuts)
+                    unstage.Tag = "S";
                 unstage.Click += async (_, e) =>
                 {
-                    var next = StagedChangesView.GetNextChangeWithoutSelection();
+                    var next = view.GetNextChangeWithoutSelection();
                     await vm.UnstageChangesAsync(changes, next);
                     e.Handled = true;
                 };
 
                 var stash = new MenuItem();
                 stash.Header = string.Format("Stash {0} files...", changes.Count);
-                stash.Icon = this.CreateMenuIcon("Icons.Stashes.Add");
+                stash.Icon = view.CreateMenuIcon("Icons.Stashes.Add");
                 stash.IsEnabled = !vm.UseAmend;
                 stash.Click += (_, e) =>
                 {
@@ -1264,10 +1277,10 @@ namespace SourceGit.Views
 
                 var patch = new MenuItem();
                 patch.Header = "Save as Patch...";
-                patch.Icon = this.CreateMenuIcon("Icons.Save");
+                patch.Icon = view.CreateMenuIcon("Icons.Save");
                 patch.Click += async (_, e) =>
                 {
-                    var storageProvider = TopLevel.GetTopLevel(this)?.StorageProvider;
+                    var storageProvider = TopLevel.GetTopLevel(view)?.StorageProvider;
                     if (storageProvider == null)
                         return;
 
@@ -1304,30 +1317,32 @@ namespace SourceGit.Views
                 {
                     var history = new MenuItem();
                     history.Header = "Dir History";
-                    history.Icon = this.CreateMenuIcon("Icons.Histories");
+                    history.Icon = view.CreateMenuIcon("Icons.Histories");
                     history.Click += (_, e) =>
                     {
-                        this.ShowWindow(new ViewModels.DirHistories(repo, selection.SingleFolderPath));
+                        view.ShowWindow(new ViewModels.DirHistories(repo, selection.SingleFolderPath));
                         e.Handled = true;
                     };
 
                     var copyPath = new MenuItem();
                     copyPath.Header = "Copy Path";
-                    copyPath.Icon = this.CreateMenuIcon("Icons.Copy");
-                    copyPath.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
+                    copyPath.Icon = view.CreateMenuIcon("Icons.Copy");
+                    if (showShortcuts)
+                        copyPath.Tag = OperatingSystem.IsMacOS() ? "⌘+C" : "Ctrl+C";
                     copyPath.Click += async (_, e) =>
                     {
-                        await this.CopyTextAsync(selection.SingleFolderPath);
+                        await view.CopyTextAsync(selection.SingleFolderPath);
                         e.Handled = true;
                     };
 
                     var copyFullPath = new MenuItem();
                     copyFullPath.Header = "Copy Full Path";
-                    copyFullPath.Icon = this.CreateMenuIcon("Icons.Copy");
-                    copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
+                    copyFullPath.Icon = view.CreateMenuIcon("Icons.Copy");
+                    if (showShortcuts)
+                        copyFullPath.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+C" : "Ctrl+Shift+C";
                     copyFullPath.Click += async (_, e) =>
                     {
-                        await this.CopyTextAsync(Native.OS.GetAbsPath(repo.FullPath, selection.SingleFolderPath));
+                        await view.CopyTextAsync(Native.OS.GetAbsPath(repo.FullPath, selection.SingleFolderPath));
                         e.Handled = true;
                     };
 
@@ -1342,17 +1357,18 @@ namespace SourceGit.Views
             return menu;
         }
 
-        private void TryAddOpenFileToContextMenu(ContextMenu menu, string fullpath)
+        private static void AddOpenFileToContextMenu(Control view, ContextMenu menu, string fullpath, bool showShortcuts)
         {
             var openWith = new MenuItem();
             openWith.Header = "Open";
-            openWith.Icon = this.CreateMenuIcon("Icons.OpenWith");
+            openWith.Icon = view.CreateMenuIcon("Icons.OpenWith");
             openWith.IsEnabled = File.Exists(fullpath);
             if (openWith.IsEnabled)
             {
                 var defaultEditor = new MenuItem();
                 defaultEditor.Header = "Default Editor (System)";
-                defaultEditor.Tag = OperatingSystem.IsMacOS() ? "⌘+O" : "Ctrl+O";
+                if (showShortcuts)
+                    defaultEditor.Tag = OperatingSystem.IsMacOS() ? "⌘+O" : "Ctrl+O";
                 defaultEditor.Click += (_, ev) =>
                 {
                     Native.OS.OpenWithDefaultEditor(fullpath);
@@ -1385,7 +1401,7 @@ namespace SourceGit.Views
             menu.Items.Add(openWith);
         }
 
-        private void TryToAddCustomActionsToContextMenu(ViewModels.Repository repo, ContextMenu menu, string path)
+        private static void TryToAddCustomActionsToContextMenu(Control view, ViewModels.Repository repo, ContextMenu menu, string path)
         {
             var actions = repo.GetCustomActions(Models.CustomActionScope.File);
             if (actions.Count == 0)
@@ -1394,13 +1410,13 @@ namespace SourceGit.Views
             var target = new Models.CustomActionTargetFile(path, null);
             var custom = new MenuItem();
             custom.Header = "Custom Action";
-            custom.Icon = this.CreateMenuIcon("Icons.Action");
+            custom.Icon = view.CreateMenuIcon("Icons.Action");
 
             foreach (var action in actions)
             {
                 var (dup, label) = action;
                 var item = new MenuItem();
-                item.Icon = this.CreateMenuIcon("Icons.Action");
+                item.Icon = view.CreateMenuIcon("Icons.Action");
                 item.Header = label;
                 item.Click += async (_, e) =>
                 {
@@ -1415,15 +1431,15 @@ namespace SourceGit.Views
             menu.Items.Add(new MenuItem() { Header = "-" });
         }
 
-        private void DoOpenAIAssistant(ViewModels.Repository repo, AI.Service serivce, List<Models.Change> changes)
+        private static void DoOpenAIAssistant(Control view, ViewModels.Repository repo, AI.Service service, List<Models.Change> changes)
         {
-            var owner = TopLevel.GetTopLevel(this) as Window;
+            var owner = TopLevel.GetTopLevel(view) as Window;
             if (owner == null)
                 return;
 
-            var assistant = new ViewModels.AIAssistant(repo, serivce, changes);
-            var view = new AIAssistant() { DataContext = assistant };
-            view.Show(owner);
+            var assistant = new ViewModels.AIAssistant(repo, service, changes);
+            var dialog = new AIAssistant() { DataContext = assistant };
+            dialog.Show(owner);
         }
     }
 }

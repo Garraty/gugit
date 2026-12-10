@@ -156,7 +156,7 @@
                                 EnableCompactFolders="{Binding Source={x:Static vm:Preferences.Instance}, Path=EnableCompactFoldersInChangesTree}"
                                 Changes="{Binding VisibleUnstaged}"
                                 Selection="{Binding SelectedUnstaged, Mode=TwoWay}"
-                                ContextRequested="OnUnstagedContextRequested"
+                                ContextRequested="OnChangesContextRequested"
                                 ChangeDoubleTapped="OnUnstagedChangeDoubleTapped"
                                 KeyDown="OnUnstagedKeyDown"/>
       </Grid>
@@ -217,7 +217,7 @@
                                 EnableCompactFolders="{Binding Source={x:Static vm:Preferences.Instance}, Path=EnableCompactFoldersInChangesTree}"
                                 Changes="{Binding VisibleStaged}"
                                 Selection="{Binding SelectedStaged, Mode=TwoWay}"
-                                ContextRequested="OnStagedContextRequested"
+                                ContextRequested="OnChangesContextRequested"
                                 ChangeDoubleTapped="OnStagedChangeDoubleTapped"
                                 KeyDown="OnStagedKeyDown"/>
       </Grid>
