@@ -642,16 +642,6 @@ namespace SourceGit.Views
                 ev.Handled = true;
             };
 
-            var shaColumn = new MenuItem();
-            shaColumn.Header = "SHA";
-            if (histories.IsSHAColumnVisible)
-                shaColumn.Icon = this.CreateMenuIcon("Icons.Check");
-            shaColumn.Click += (_, ev) =>
-            {
-                histories.IsSHAColumnVisible = !histories.IsSHAColumnVisible;
-                ev.Handled = true;
-            };
-
             var authorTimeColumn = new MenuItem();
             authorTimeColumn.Header = "AUTHOR TIME";
             if (histories.IsAuthorTimeColumnVisible)
@@ -692,7 +682,6 @@ namespace SourceGit.Views
             menu.Items.Add(new MenuItem() { Header = "-" });
             menu.Items.Add(columnsHeader);
             menu.Items.Add(authorColumn);
-            menu.Items.Add(shaColumn);
             menu.Items.Add(authorTimeColumn);
             menu.Items.Add(commitTimeColumn);
             menu.Open(button);

@@ -69,19 +69,6 @@ namespace SourceGit.ViewModels
             }
         }
 
-        public bool IsSHAColumnVisible
-        {
-            get => _repo.UIStates.IsSHAColumnVisibleInHistory;
-            set
-            {
-                if (_repo.UIStates.IsSHAColumnVisibleInHistory != value)
-                {
-                    _repo.UIStates.IsSHAColumnVisibleInHistory = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
         public bool IsAuthorTimeColumnVisible
         {
             get => _repo.UIStates.IsAuthorTimeColumnVisibleInHistory;

@@ -21,12 +21,6 @@ namespace SourceGit.Models
             set;
         } = true;
 
-        public bool IsSHAColumnVisibleInHistory
-        {
-            get;
-            set;
-        } = true;
-
         public bool IsAuthorTimeColumnVisibleInHistory
         {
             get;
