@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
+using Avalonia.Threading;
 
 namespace SourceGit.Views
 {
@@ -41,6 +43,28 @@ namespace SourceGit.Views
                 default:
                     return false;
             }
+        }
+
+        private void OnChangesListPropertyChanged(object sender, AvaloniaPropertyChangedEventArgs e)
+        {
+            if (e.Property != ChangeCollectionView.ChangesProperty ||
+                e.OldValue is not List<Models.Change> { Count: > 0 } ||
+                sender is not ChangeCollectionView { Changes.Count: 0 } view ||
+                !IsLoaded || LocalChangesSearchBox.IsKeyboardFocusWithin)
+                return;
+
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (TopLevel.GetTopLevel(this) is not WorkingCopyWindow { IsActive: true } ||
+                    !IsEffectivelyEnabled || LocalChangesSearchBox.IsKeyboardFocusWithin ||
+                    view.Changes is not { Count: 0 })
+                    return;
+
+                if (view == UnstagedChangesView)
+                    CommitMessageBox.FocusEditor();
+                else if (UnstagedChangesView.Changes is { Count: > 0 })
+                    UnstagedChangesView.TryFocusFile();
+            }, DispatcherPriority.Loaded);
         }
 
         private void OnMainLayoutSizeChanged(object sender, SizeChangedEventArgs e)

@@ -315,6 +315,9 @@ namespace SourceGit.Views
 
         public void TakeFocus()
         {
+            if (_changes is not { Count: > 0 })
+                return;
+
             var container = this.FindDescendantOfType<ChangeCollectionContainer>();
             if (container is { IsFocused: false })
                 container.Focus();
