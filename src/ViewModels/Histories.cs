@@ -113,12 +113,20 @@ namespace SourceGit.ViewModels
                     InsertWorkingCopyRows(rows, _workingCopyIndex);
 
                 _rows = rows;
+                var firstLoad = !HasLoadedCommits;
+                HasLoadedCommits = true;
                 OnPropertyChanged(nameof(Rows));
-                PostCommitsChanged();
+                if (firstLoad && headIndex >= 0 && _detailRequest == 0)
+                    SelectedCommits = [value[headIndex]];
+                else
+                    PostCommitsChanged();
             }
         }
 
         public ObservableCollection<object> Rows => _rows;
+
+        internal bool HasLoadedCommits { get; private set; }
+        internal bool NeedsInitialCommitFocus { get; set; } = true;
 
         public Models.CommitGraph Graph
         {
@@ -595,7 +603,7 @@ namespace SourceGit.ViewModels
             if (_selectedCommits.Count == 0)
                 return;
 
-            if (_commits.Count == 0 || _selectedCommits.Count > 20)
+            if (_commits.Count == 0)
             {
                 SelectedCommits = [];
                 return;

@@ -181,19 +181,19 @@ namespace SourceGit.ViewModels
         public List<BranchTreeNode> LocalBranchTrees
         {
             get => _localBranchTrees;
-            private set => SetProperty(ref _localBranchTrees, value);
+            private set => SetBranchTrees(ref _localBranchTrees, value, nameof(LocalBranchTrees));
         }
 
         public List<BranchTreeNode> RemoteBranchTrees
         {
             get => _remoteBranchTrees;
-            private set => SetProperty(ref _remoteBranchTrees, value);
+            private set => SetBranchTrees(ref _remoteBranchTrees, value, nameof(RemoteBranchTrees));
         }
 
         public List<BranchTreeNode> PinnedBranchTrees
         {
             get => _pinnedBranchTrees;
-            private set => SetProperty(ref _pinnedBranchTrees, value);
+            private set => SetBranchTrees(ref _pinnedBranchTrees, value, nameof(PinnedBranchTrees));
         }
 
         public bool HasPinnedBranches
@@ -547,6 +547,7 @@ namespace SourceGit.ViewModels
             }
 
             _historyFilterMode = _uiStates.GetHistoryFilterMode();
+            _hasLoadedBranches = false;
             _histories = new Histories(this);
             _workingCopy = new WorkingCopy(this) { CommitMessage = _uiStates.LastCommitMessage };
             _stashesPage = new StashesPage(this);
@@ -1313,6 +1314,13 @@ namespace SourceGit.ViewModels
                     Remotes = remotes;
                     Branches = branches;
                     CurrentBranch = branches.Find(x => x.IsCurrent);
+                    if (!_hasLoadedBranches)
+                    {
+                        _hasLoadedBranches = true;
+                        if (BranchTreeNode.SelectCurrent(builder.Locals))
+                            IsLocalBranchGroupExpanded = true;
+                    }
+
                     LocalBranchTrees = builder.Locals;
                     RemoteBranchTrees = builder.Remotes;
                     RebuildPinnedBranchTrees();
@@ -1847,6 +1855,12 @@ namespace SourceGit.ViewModels
             return null;
         }
 
+        private void SetBranchTrees(ref List<BranchTreeNode> trees, List<BranchTreeNode> value, string propertyName)
+        {
+            BranchTreeNode.CopySelection(trees, value);
+            SetProperty(ref trees, value, propertyName);
+        }
+
         private BranchTreeNode.Builder BuildBranchTree(List<Models.Branch> branches, List<Models.Remote> remotes, bool validateExpandedNodes = true)
         {
             var builder = new BranchTreeNode.Builder(_uiStates.LocalBranchSortMode, _uiStates.RemoteBranchSortMode);
@@ -2145,6 +2159,7 @@ namespace SourceGit.ViewModels
         private string _filter = string.Empty;
         private List<Models.Remote> _remotes = [];
         private List<Models.Branch> _branches = [];
+        private bool _hasLoadedBranches = false;
         private Models.Branch _currentBranch = null;
         private List<BranchTreeNode> _localBranchTrees = [];
         private List<BranchTreeNode> _pinnedBranchTrees = [];

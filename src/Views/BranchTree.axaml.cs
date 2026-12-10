@@ -336,16 +336,33 @@ namespace SourceGit.Views
 
             if (change.Property == NodesProperty)
             {
-                Rows.Clear();
-
-                if (_nodes is { Count: > 0 })
+                _disableSelectionChangingEvent = true;
+                try
                 {
-                    var rows = new List<ViewModels.BranchTreeNode>();
-                    MakeRows(rows, _nodes, 0);
-                    Rows.AddRange(rows);
+                    BranchesPresenter.SelectedItems.Clear();
+                    Rows.Clear();
+
+                    if (_nodes is { Count: > 0 })
+                    {
+                        var rows = new List<ViewModels.BranchTreeNode>();
+                        MakeRows(rows, _nodes, 0);
+                        Rows.AddRange(rows);
+                        foreach (var row in rows)
+                        {
+                            if (row.IsSelected)
+                                BranchesPresenter.SelectedItems.Add(row);
+                        }
+                    }
+                }
+                finally
+                {
+                    _disableSelectionChangingEvent = false;
                 }
 
+                UpdateSelectionCorners();
                 RaiseEvent(new RoutedEventArgs(RowsChangedEvent));
+                if (BranchesPresenter.SelectedItem is { } selected)
+                    BranchesPresenter.ScrollIntoView(selected);
             }
             else if (change.Property == IsVisibleProperty)
             {
@@ -404,6 +421,12 @@ namespace SourceGit.Views
             if (selected == null || selected.Count == 0)
                 return;
 
+            UpdateSelectionCorners();
+            RaiseEvent(new RoutedEventArgs(SelectionChangedEvent));
+        }
+
+        private void UpdateSelectionCorners()
+        {
             ViewModels.BranchTreeNode prev = null;
             foreach (var row in Rows)
             {
@@ -423,8 +446,6 @@ namespace SourceGit.Views
 
                 prev = row;
             }
-
-            RaiseEvent(new RoutedEventArgs(SelectionChangedEvent));
         }
 
         private void OnTreeContextRequested(object _1, ContextRequestedEventArgs _2)
@@ -615,7 +636,6 @@ namespace SourceGit.Views
             foreach (var node in nodes)
             {
                 node.Depth = depth;
-                node.IsSelected = false;
                 rows.Add(node);
 
                 if (!node.IsExpanded || node.Backend is Models.Branch)

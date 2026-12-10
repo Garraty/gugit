@@ -12,6 +12,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 namespace SourceGit.Views
@@ -30,19 +31,21 @@ namespace SourceGit.Views
                 if (!SetAndRaise(HistoryRowsProperty, ref _historyRows, value))
                     return;
 
-                if (DataContext is ViewModels.Histories { DetailContext: ViewModels.WorkingCopyHistoryRow row } &&
-                    value != null && value.Contains(row))
+                var previous = _ignoreSelectionChanged;
+                _ignoreSelectionChanged = true;
+                try
                 {
-                    var previous = _ignoreSelectionChanged;
-                    _ignoreSelectionChanged = true;
                     ItemsSource = value;
-                    SelectedItem = row;
+                    if (DataContext is ViewModels.Histories { DetailContext: ViewModels.WorkingCopyHistoryRow row } &&
+                        value != null && value.Contains(row))
+                        SelectedItem = row;
+                }
+                finally
+                {
                     _ignoreSelectionChanged = previous;
                 }
-                else
-                {
-                    ItemsSource = value;
-                }
+
+                ScheduleInitialFocus();
             }
         }
 
@@ -106,6 +109,31 @@ namespace SourceGit.Views
                 SelectedItem = row;
             else
                 ApplySelection();
+
+            ScheduleInitialFocus();
+        }
+
+        private void ScheduleInitialFocus()
+        {
+            if (!IsLoaded ||
+                DataContext is not ViewModels.Histories { HasLoadedCommits: true, NeedsInitialCommitFocus: true } histories)
+                return;
+
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (!IsLoaded || DataContext != histories || !histories.NeedsInitialCommitFocus)
+                    return;
+
+                histories.NeedsInitialCommitFocus = false;
+                var page = this.FindAncestorOfType<LauncherPage>();
+                if (!IsEffectivelyVisible || page?.DataContext is not ViewModels.LauncherPage { Popup: null })
+                    return;
+
+                if (SelectedCommits is [var commit])
+                    FocusSelectedCommit(commit.SHA);
+                else
+                    Focus(NavigationMethod.Directional);
+            }, DispatcherPriority.Loaded);
         }
 
         protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)

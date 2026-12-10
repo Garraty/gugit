@@ -80,6 +80,46 @@ namespace SourceGit.ViewModels
             }
         }
 
+        internal static bool SelectCurrent(List<BranchTreeNode> nodes) =>
+            RestoreSelection(nodes, static node => node.IsCurrent);
+
+        internal static void CopySelection(List<BranchTreeNode> previous, List<BranchTreeNode> replacement)
+        {
+            var selection = new HashSet<string>(StringComparer.Ordinal);
+            CollectSelectedPaths(previous, selection);
+            if (selection.Count > 0)
+                RestoreSelection(replacement, node => selection.Contains(node.Path));
+        }
+
+        private static void CollectSelectedPaths(List<BranchTreeNode> nodes, HashSet<string> selection)
+        {
+            foreach (var node in nodes)
+            {
+                if (node.IsSelected)
+                    selection.Add(node.Path);
+                if (node.IsExpanded)
+                    CollectSelectedPaths(node.Children, selection);
+            }
+        }
+
+        private static bool RestoreSelection(List<BranchTreeNode> nodes, Func<BranchTreeNode, bool> isSelected)
+        {
+            var hasSelection = false;
+            foreach (var node in nodes)
+            {
+                node.IsSelected = isSelected(node);
+                if (RestoreSelection(node.Children, isSelected))
+                {
+                    node.IsExpanded = true;
+                    hasSelection = true;
+                }
+
+                hasSelection |= node.IsSelected;
+            }
+
+            return hasSelection;
+        }
+
         private Models.FilterMode _filterMode = Models.FilterMode.None;
         private bool _isExpanded = false;
         private CornerRadius _cornerRadius = new CornerRadius(4);
