@@ -37,18 +37,16 @@ namespace SourceGit.Views
     {
         protected override Type StyleKeyOverride => typeof(ListBox);
 
-        internal bool TryFocusFirstFile()
+        internal bool FocusFile(object item)
         {
-            foreach (var item in Items)
-            {
-                if (item is Models.Change or ViewModels.ChangeTreeNode { IsFolder: false })
-                {
-                    Select(item);
-                    return true;
-                }
-            }
+            if (!SelectedItems.Contains(item))
+                SelectedItem = item;
 
-            return false;
+            if (ContainerFromItem(item) == null)
+                UpdateLayout();
+
+            ScrollIntoView(item);
+            return ContainerFromItem(item)?.Focus() == true;
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
@@ -185,6 +183,7 @@ namespace SourceGit.Views
         public ChangeCollectionView()
         {
             InitializeComponent();
+            AddHandler(GotFocusEvent, OnFileGotFocus, RoutingStrategies.Bubble, handledEventsToo: true);
         }
 
         public void ToggleNodeIsExpanded(ViewModels.ChangeTreeNode node)
@@ -283,8 +282,36 @@ namespace SourceGit.Views
             return null;
         }
 
-        internal bool TryFocusFirstFile() =>
-            this.FindDescendantOfType<ChangeCollectionContainer>()?.TryFocusFirstFile() == true;
+        internal bool TryFocusFirstFile() => TryFocusFile(restoreLastFocus: false);
+
+        internal bool TryFocusFile(bool restoreLastFocus = true)
+        {
+            if (this.FindDescendantOfType<ChangeCollectionContainer>() is not { } container)
+                return false;
+
+            object firstFile = null;
+            foreach (var item in container.Items)
+            {
+                if (GetFilePath(item) is not { } path)
+                    continue;
+
+                if (!restoreLastFocus || path == _lastFocusedFilePath)
+                    return container.FocusFile(item);
+
+                firstFile ??= item;
+            }
+
+            if (restoreLastFocus && Content is ViewModels.ChangeCollectionAsTree tree)
+            {
+                if (_lastFocusedFilePath != null &&
+                    FindAndRevealTreeFile(tree.Tree, _lastFocusedFilePath) is { } lastFile)
+                    return container.FocusFile(lastFile);
+
+                firstFile ??= FindAndRevealTreeFile(tree.Tree, null);
+            }
+
+            return firstFile != null && container.FocusFile(firstFile);
+        }
 
         public void TakeFocus()
         {
@@ -292,6 +319,40 @@ namespace SourceGit.Views
             if (container is { IsFocused: false })
                 container.Focus();
         }
+
+        private void OnFileGotFocus(object sender, GotFocusEventArgs e)
+        {
+            if (e.Source is ListBoxItem row && GetFilePath(row.DataContext) is { } path)
+                _lastFocusedFilePath = path;
+        }
+
+        private ViewModels.ChangeTreeNode FindAndRevealTreeFile(List<ViewModels.ChangeTreeNode> nodes, string path)
+        {
+            foreach (var node in nodes)
+            {
+                if (!node.IsFolder)
+                {
+                    if (path == null || node.FullPath == path)
+                        return node;
+                }
+                else if (FindAndRevealTreeFile(node.Children, path) is { } file)
+                {
+                    if (!node.IsExpanded)
+                        ToggleNodeIsExpanded(node);
+
+                    return file;
+                }
+            }
+
+            return null;
+        }
+
+        private static string GetFilePath(object item) => item switch
+        {
+            Models.Change change => change.Path,
+            ViewModels.ChangeTreeNode { IsFolder: false } node => node.FullPath,
+            _ => null,
+        };
 
         protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
         {
@@ -514,5 +575,6 @@ namespace SourceGit.Views
         private List<Models.Change> _changes = null;
         private ViewModels.ChangeSelection _selection = new(null);
         private bool _disableSelectionChangingEvent = false;
+        private string _lastFocusedFilePath;
     }
 }

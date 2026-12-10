@@ -19,8 +19,28 @@ namespace SourceGit.Views
 
         internal void FocusFirstFile()
         {
-            if (!UnstagedChangesView.TryFocusFirstFile())
-                StagedChangesView.TryFocusFirstFile();
+            if (!UnstagedChangesView.TryFocusFile())
+                StagedChangesView.TryFocusFile();
+        }
+
+        internal bool TryFocusPane(Key key)
+        {
+            switch (key)
+            {
+                case Key.D1 or Key.NumPad1:
+                    if (!UnstagedChangesView.TryFocusFile())
+                        UnstagedChangesView.Focus();
+                    return true;
+                case Key.D2 or Key.NumPad2:
+                    if (!StagedChangesView.TryFocusFile())
+                        StagedChangesView.Focus();
+                    return true;
+                case Key.D3 or Key.NumPad3:
+                    CommitMessageBox.FocusEditor();
+                    return true;
+                default:
+                    return false;
+            }
         }
 
         private void OnMainLayoutSizeChanged(object sender, SizeChangedEventArgs e)

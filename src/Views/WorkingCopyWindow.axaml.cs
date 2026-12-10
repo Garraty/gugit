@@ -14,7 +14,7 @@ namespace SourceGit.Views
         public WorkingCopyWindow()
         {
             InitializeComponent();
-            AddHandler(KeyDownEvent, SuppressLocalChangesShortcut, RoutingStrategies.Tunnel);
+            AddHandler(KeyDownEvent, OnLocalChangesShortcut, RoutingStrategies.Tunnel);
             AddHandler(KeyDownEvent, OnEscape, RoutingStrategies.Bubble, handledEventsToo: true);
         }
 
@@ -65,10 +65,18 @@ namespace SourceGit.Views
             }, DispatcherPriority.Loaded);
         }
 
-        private static void SuppressLocalChangesShortcut(object sender, KeyEventArgs e)
+        private void OnLocalChangesShortcut(object sender, KeyEventArgs e)
         {
             if (e is { Key: Key.Space, KeyModifiers: KeyModifiers.Control })
+            {
                 e.Handled = true;
+                return;
+            }
+
+            var cmdKey = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
+            if (e.KeyModifiers == cmdKey &&
+                DataContext is ViewModels.LauncherPage { Popup: null })
+                e.Handled = WorkingCopyContent.TryFocusPane(e.Key);
         }
 
         private void OnEscape(object sender, KeyEventArgs e)

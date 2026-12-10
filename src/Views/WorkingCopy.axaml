@@ -76,7 +76,7 @@
       </Border>
 
       <!-- Unstaged -->
-      <Grid Grid.Row="1" RowDefinitions="28,*">
+      <Grid Grid.Row="1" x:Name="UnstagedPane" RowDefinitions="28,*">
         <!-- Unstaged Toolbar -->
         <Border Grid.Row="0" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource Brush.Border0}">
           <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto,Auto,Auto,Auto">
@@ -150,6 +150,7 @@
         <!-- Unstaged Changes -->
         <v:ChangeCollectionView Grid.Row="1"
                                 x:Name="UnstagedChangesView"
+                                Focusable="True" IsTabStop="False"
                                 IsUnstagedChange="True"
                                 Background="{DynamicResource Brush.Contents}"
                                 ViewMode="{Binding Source={x:Static vm:Preferences.Instance}, Path=ChangeViewMode}"
@@ -159,6 +160,8 @@
                                 ContextRequested="OnChangesContextRequested"
                                 ChangeDoubleTapped="OnUnstagedChangeDoubleTapped"
                                 KeyDown="OnUnstagedKeyDown"/>
+        <Border Grid.RowSpan="2" Classes="pane_focus_outline"
+                IsVisible="{Binding #UnstagedPane.IsKeyboardFocusWithin}"/>
       </Grid>
 
       <!-- Splitter -->
@@ -169,7 +172,7 @@
                     Focusable="False"/>
 
       <!-- Staged -->
-      <Grid Grid.Row="3" RowDefinitions="27,*">
+      <Grid Grid.Row="3" x:Name="StagedPane" RowDefinitions="27,*">
         <!-- Staged Toolbar -->
         <Border Grid.Row="0" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource Brush.Border0}">
           <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto">
@@ -211,6 +214,7 @@
         <!-- Staged Changes -->
         <v:ChangeCollectionView Grid.Row="1"
                                 x:Name="StagedChangesView"
+                                Focusable="True" IsTabStop="False"
                                 IsUnstagedChange="False"
                                 Background="{DynamicResource Brush.Contents}"
                                 ViewMode="{Binding Source={x:Static vm:Preferences.Instance}, Path=ChangeViewMode}"
@@ -220,6 +224,8 @@
                                 ContextRequested="OnChangesContextRequested"
                                 ChangeDoubleTapped="OnStagedChangeDoubleTapped"
                                 KeyDown="OnStagedKeyDown"/>
+        <Border Grid.RowSpan="2" Classes="pane_focus_outline"
+                IsVisible="{Binding #StagedPane.IsKeyboardFocusWithin}"/>
       </Grid>
     </Grid>
 
@@ -272,8 +278,11 @@
 
       <!-- Commit Message -->
       <v:CommitMessageToolBox Grid.Row="2"
+                              x:Name="CommitMessageBox"
                               ShowAdvancedOptions="True"
                               CommitMessage="{Binding CommitMessage, Mode=TwoWay}"/>
+      <Border Grid.Row="2" Classes="pane_focus_outline"
+              IsVisible="{Binding #CommitMessageBox.IsKeyboardFocusWithin}"/>
 
       <!-- Commit Options -->
       <Grid Grid.Row="3" VerticalAlignment="Center" ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto,Auto">

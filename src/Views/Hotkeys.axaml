@@ -147,6 +147,23 @@
           <TextBlock Grid.Row="18" Grid.Column="0" Classes="bold" Text="Ctrl+Space"/>
           <TextBlock Grid.Row="18" Grid.Column="1" Margin="16,0,0,0" Text="Open Local Changes"/>
         </Grid>
+
+        <TextBlock Text="LOCAL CHANGES"
+                   Foreground="{DynamicResource Brush.FG2}"
+                   FontWeight="Bold"
+                   FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Increase}}"
+                   Margin="0,8"/>
+
+        <Grid RowDefinitions="20,20,20" ColumnDefinitions="150,*">
+          <TextBlock Grid.Row="0" Grid.Column="0" Classes="bold" Text="{OnPlatform Ctrl+1, macOS=⌘+1}"/>
+          <TextBlock Grid.Row="0" Grid.Column="1" Margin="16,0,0,0" Text="Focus the Unstaged pane"/>
+
+          <TextBlock Grid.Row="1" Grid.Column="0" Classes="bold" Text="{OnPlatform Ctrl+2, macOS=⌘+2}"/>
+          <TextBlock Grid.Row="1" Grid.Column="1" Margin="16,0,0,0" Text="Focus the Staged pane"/>
+
+          <TextBlock Grid.Row="2" Grid.Column="0" Classes="bold" Text="{OnPlatform Ctrl+3, macOS=⌘+3}"/>
+          <TextBlock Grid.Row="2" Grid.Column="1" Margin="16,0,0,0" Text="Focus the commit message editor"/>
+        </Grid>
       </StackPanel>
     </Border>
   </Grid>
