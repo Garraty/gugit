@@ -24,12 +24,34 @@
     <Style Selector="v|CommitBaseInfo.dashboard v|Avatar.commit_identity">
       <Setter Property="IsVisible" Value="False"/>
     </Style>
+    <Style Selector="v|CommitBaseInfo.dashboard :is(Control).commit_identity_readonly">
+      <Setter Property="IsVisible" Value="False"/>
+    </Style>
+    <Style Selector="v|CommitBaseInfo:not(.dashboard) SelectableTextBlock.commit_identity_selectable">
+      <Setter Property="IsVisible" Value="False"/>
+    </Style>
+    <Style Selector="SelectableTextBlock.commit_identity_selectable">
+      <Setter Property="Margin" Value="0,4,0,0"/>
+      <Setter Property="Cursor" Value="IBeam"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="Foreground" Value="{DynamicResource Brush.FG2}"/>
+    </Style>
     <Style Selector="Grid#CommitMetadata > TextBlock.info_label">
       <Setter Property="Margin" Value="0,4,0,0"/>
+    </Style>
+    <Style Selector="v|CommitBaseInfo:not(.dashboard) Grid#CommitMetadata > TextBlock.info_label">
+      <Setter Property="MinWidth" Value="96"/>
+      <Setter Property="TextAlignment" Value="Right"/>
     </Style>
     <Style Selector="v|CommitBaseInfo.dashboard Grid#CommitMetadata > TextBlock.info_label">
       <Setter Property="HorizontalAlignment" Value="Left"/>
       <Setter Property="Margin" Value="16,4,0,0"/>
+    </Style>
+    <Style Selector="v|CommitBaseInfo.dashboard Grid#CommitMetadata > TextBlock.info_label:not(.full_width_heading)">
+      <Setter Property="MinWidth" Value="56"/>
+    </Style>
+    <Style Selector="v|CommitBaseInfo.dashboard StackPanel#CommitShaActions">
+      <Setter Property="IsVisible" Value="False"/>
     </Style>
     <Style Selector="v|CommitBaseInfo.dashboard TextBlock.full_width_heading">
       <Setter Property="Grid.ColumnSpan" Value="2"/>
@@ -69,18 +91,24 @@
             <v:Avatar Grid.Column="0" Classes="commit_identity" Width="64" Height="64" Margin="32,0,0,0" User="{Binding Author}"/>
             <StackPanel Grid.Column="1" Margin="16,0,4,0" Orientation="Vertical">
               <TextBlock Classes="group_header_label" Text="AUTHOR"/>
-              <Border Margin="0,10,0,8" Background="Transparent" ToolTip.Tip="{Binding Author}" Tag="{Binding Author}" ContextRequested="OnUserContextRequested">
+              <Border Classes="commit_identity_readonly" Margin="0,10,0,8" Background="Transparent" ToolTip.Tip="{Binding Author}" Tag="{Binding Author}" ContextRequested="OnUserContextRequested">
                 <TextBlock Foreground="{DynamicResource Brush.FG2}" TextTrimming="CharacterEllipsis">
                   <Run Text="{Binding Author.Name, Mode=OneWay}" Foreground="{DynamicResource Brush.FG1}"/>
                   <Run Text="{Binding Author.Email, Mode=OneWay}"/>
                 </TextBlock>
               </Border>
-              <v:DateTimePresenter Margin="2,0,0,0"
+              <v:DateTimePresenter x:Name="AuthorTimestamp" Classes="commit_identity_readonly" Margin="2,0,0,0"
                                    Timestamp="{Binding AuthorTime}"
                                    FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Decrease}}"
                                    Foreground="{DynamicResource Brush.FG2}"
                                    Background="Transparent"
                                    ContextRequested="OnDateTimeContextMenuRequested"/>
+              <SelectableTextBlock Classes="commit_identity_selectable">
+                <Run Text="{Binding Author.Name, Mode=OneWay}" Foreground="{DynamicResource Brush.FG1}"/>
+                <Run Text="{Binding Author.Email, Mode=OneWay, StringFormat=' {0}'}"/>
+                <LineBreak/>
+                <Run Text="{Binding #AuthorTimestamp.Text, Mode=OneWay}" FontSize="{Binding #AuthorTimestamp.FontSize, Mode=OneWay}"/>
+              </SelectableTextBlock>
             </StackPanel>
           </Grid>
 
@@ -89,18 +117,24 @@
             <v:Avatar Grid.Column="0" Classes="commit_identity" Width="64" Height="64" Margin="32,0,0,0" User="{Binding Committer}"/>
             <StackPanel Grid.Column="1" Margin="16,0,4,0" Orientation="Vertical">
               <TextBlock Classes="group_header_label" Text="COMMITTER"/>
-              <Border Margin="0,10,0,8" Background="Transparent" ToolTip.Tip="{Binding Committer}" Tag="{Binding Committer}" ContextRequested="OnUserContextRequested">
+              <Border Classes="commit_identity_readonly" Margin="0,10,0,8" Background="Transparent" ToolTip.Tip="{Binding Committer}" Tag="{Binding Committer}" ContextRequested="OnUserContextRequested">
                 <TextBlock Foreground="{DynamicResource Brush.FG2}" TextTrimming="CharacterEllipsis">
                   <Run Text="{Binding Committer.Name, Mode=OneWay}" Foreground="{DynamicResource Brush.FG1}"/>
                   <Run Text="{Binding Committer.Email, Mode=OneWay}"/>
                 </TextBlock>
               </Border>
-              <v:DateTimePresenter Margin="2,0,0,0"
+              <v:DateTimePresenter x:Name="CommitterTimestamp" Classes="commit_identity_readonly" Margin="2,0,0,0"
                                    Timestamp="{Binding CommitterTime}"
                                    FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Decrease}}"
                                    Foreground="{DynamicResource Brush.FG2}"
                                    Background="Transparent"
                                    ContextRequested="OnDateTimeContextMenuRequested"/>
+              <SelectableTextBlock Classes="commit_identity_selectable">
+                <Run Text="{Binding Committer.Name, Mode=OneWay}" Foreground="{DynamicResource Brush.FG1}"/>
+                <Run Text="{Binding Committer.Email, Mode=OneWay, StringFormat=' {0}'}"/>
+                <LineBreak/>
+                <Run Text="{Binding #CommitterTimestamp.Text, Mode=OneWay}" FontSize="{Binding #CommitterTimestamp.FontSize, Mode=OneWay}"/>
+              </SelectableTextBlock>
             </StackPanel>
           </Grid>
         </UniformGrid>
@@ -109,14 +143,15 @@
         <Rectangle Grid.Row="1" Height=".65" Margin="8,8,0,8" Fill="{DynamicResource Brush.Border2}" VerticalAlignment="Center"/>
 
         <!-- Base Information -->
-        <Grid x:Name="CommitMetadata" RowDefinitions="24,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="96,*">
+        <Grid x:Name="CommitMetadata" RowDefinitions="24,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,*">
           <!-- SHA -->
           <TextBlock Grid.Row="0" Grid.Column="0" Classes="info_label" VerticalAlignment="Top" Text="SHA"/>
           <Grid Grid.Row="0" Grid.Column="1" ColumnDefinitions="*,Auto" Height="24" HorizontalAlignment="Left">
             <TextBlock Text="{Binding SHA}" Margin="12,0,4,0" FontFamily="{DynamicResource Fonts.Monospace}"
-                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding SHA}"/>
+                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding SHA}"
+                       ContextRequested="OnSHAContextRequested"/>
 
-            <StackPanel Grid.Column="1" Orientation="Horizontal">
+            <StackPanel x:Name="CommitShaActions" Grid.Column="1" Orientation="Horizontal">
               <v:CopyButton Width="24" Cursor="Hand" CopyText="{Binding SHA}" ToolTip.Tip="Copy"/>
 
               <Button Classes="icon_button" Width="24" Cursor="Hand" Click="OnOpenContainsIn" IsVisible="{Binding #ThisControl.SupportsContainsIn}" ToolTip.Tip="Check refs that contains this commit">

@@ -166,7 +166,16 @@ namespace SourceGit.Views
 
         private void OnSHAContextRequested(object sender, ContextRequestedEventArgs e)
         {
-            if (sender is not Control { DataContext: string sha } control)
+            if (sender is not Control control)
+                return;
+
+            var sha = control.DataContext switch
+            {
+                string parentSha => parentSha,
+                Models.Commit commit when Classes.Contains("dashboard") => commit.SHA,
+                _ => null,
+            };
+            if (string.IsNullOrEmpty(sha))
                 return;
 
             var copy = new MenuItem();
