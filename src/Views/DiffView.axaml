@@ -48,12 +48,17 @@
           </ContentControl>
 
           <!-- Title -->
-          <TextBlock Grid.Column="3"
-                     Margin="4,0,0,0"
-                     Text="{Binding Title}"
-                     ToolTip.Tip="{Binding Title}"
-                     FontSize="11"
-                     TextTrimming="CharacterEllipsis"/>
+          <SelectableTextBlock Grid.Column="3"
+                               Margin="4,0,0,0"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Cursor="IBeam"
+                               Text="{Binding Title}"
+                               ToolTip.Tip="{Binding Title}"
+                               Foreground="{DynamicResource Brush.FG1}"
+                               FontFamily="{DynamicResource Fonts.Default}"
+                               FontSize="11"
+                               TextTrimming="CharacterEllipsis"/>
 
           <!-- Toolbar Buttons -->
           <StackPanel Grid.Column="4" Margin="8,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
