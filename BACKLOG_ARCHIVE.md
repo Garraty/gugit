@@ -179,3 +179,9 @@
 **Выполнено.** В **Local Changes** физическая клавиша `S` (`Ы` в русской раскладке) без модификаторов снимает выбранные файлы с индекса, когда фокус находится в списке **Staged**. Для этого действия она заменяет `Enter` и `Space`. Клавиша указана в подсказке кнопки Unstage и в контекстном меню файлов.
 
 Исходник — [WorkingCopy.axaml.cs](src/Views/WorkingCopy.axaml.cs#L152).
+
+## 48. Сворачивание и разворачивание групп по Enter
+
+**Выполнено.** В дереве веток и списках Changes клавиша `Enter` переключает выбранную группу, сохраняя выбор и фокус на ней для повторного переключения.
+
+Исходники — [BranchTree.axaml.cs](src/Views/BranchTree.axaml.cs) и [ChangeCollectionView.axaml.cs](src/Views/ChangeCollectionView.axaml.cs).

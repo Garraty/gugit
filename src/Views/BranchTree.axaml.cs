@@ -507,7 +507,13 @@ namespace SourceGit.Views
         private void OnTreeKeyDown(object _, KeyEventArgs e)
         {
             var cmdKey = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
-            if (e.Key == Key.F && e.KeyModifiers == cmdKey)
+            if (e.Key == Key.Enter && e.KeyModifiers == KeyModifiers.None &&
+                BranchesPresenter.SelectedItems is [ViewModels.BranchTreeNode { IsBranch: false } group])
+            {
+                ToggleNodeIsExpanded(group);
+                e.Handled = true;
+            }
+            else if (e.Key == Key.F && e.KeyModifiers == cmdKey)
             {
                 RaiseEvent(new RoutedEventArgs(SearchRequestedEvent));
                 e.Handled = true;

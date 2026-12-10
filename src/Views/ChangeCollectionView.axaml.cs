@@ -55,7 +55,12 @@ namespace SourceGit.Views
         {
             if (SelectedItems is [ViewModels.ChangeTreeNode node] && e.KeyModifiers == KeyModifiers.None)
             {
-                if (e.Key == Key.Left)
+                if (e.Key == Key.Enter && node.IsFolder)
+                {
+                    this.FindAncestorOfType<ChangeCollectionView>()?.ToggleNodeIsExpanded(node);
+                    e.Handled = true;
+                }
+                else if (e.Key == Key.Left)
                 {
                     if (node.IsExpanded && node.IsFolder)
                     {
