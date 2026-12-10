@@ -848,7 +848,11 @@ namespace SourceGit.Views
 
         private void OpenWorkingCopyDiff(ViewModels.WorkingCopyHistoryRow row, Models.Change change)
         {
-            this.ShowWindow(new DiffStandalone { DataContext = row.CreateDiff(change) });
+            this.ShowWindow(new DiffStandalone
+            {
+                DataContext = row.CreateDiff(change),
+                WindowState = WindowState.Maximized,
+            });
         }
 
         private void OnWorkingCopyParentClicked(object sender, RoutedEventArgs e)
@@ -871,14 +875,20 @@ namespace SourceGit.Views
             {
                 if (vm.DetailContext is ViewModels.CommitDetail detail)
                 {
-                    var standalone = new CommitDetailStandalone();
-                    standalone.DataContext = detail.Clone(activeTabIndex: vm.SelectedBottomTabIndex == 1 ? 2 : 1);
+                    var standalone = new CommitDetailStandalone
+                    {
+                        DataContext = detail.Clone(activeTabIndex: vm.SelectedBottomTabIndex == 1 ? 2 : 1),
+                        WindowState = WindowState.Maximized,
+                    };
                     this.ShowWindow(standalone);
                 }
                 else if (vm.DetailContext is ViewModels.RevisionCompare compare)
                 {
-                    var standalone = new RevisionCompareStandalone();
-                    standalone.DataContext = compare.Clone();
+                    var standalone = new RevisionCompareStandalone
+                    {
+                        DataContext = compare.Clone(),
+                        WindowState = WindowState.Maximized,
+                    };
                     this.ShowWindow(standalone);
                 }
                 else if (vm is { IsOpenAsStandaloneVisible: true, DetailContext: ViewModels.WorkingCopyHistoryRow row })
