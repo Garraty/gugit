@@ -52,10 +52,6 @@
 
 Исходники — [зависимости приложения](src/SourceGit.csproj#L52), [версия Avalonia в AvaloniaEdit](depends/AvaloniaEdit/Directory.Build.props#L5), [релизы Avalonia](https://github.com/AvaloniaUI/Avalonia/releases).
 
-## 20. Закрытие окна Local Changes после коммита
-
-Закрывать окно Local Changes после успешного создания коммита.
-
 ## 22. Пользовательские команды для WIP
 
 Добавить поддержку пользовательских команд (Custom Actions), в том числе для сценария WIP.

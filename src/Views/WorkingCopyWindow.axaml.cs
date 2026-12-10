@@ -37,10 +37,12 @@ namespace SourceGit.Views
 
             var previousFocus = owner.FocusManager?.GetFocusedElement() as Control;
             var window = new WorkingCopyWindow();
+            var workingCopy = repo.WorkingCopy;
             // Set the panel's context before it can inherit the window's LauncherPage context.
-            window.WorkingCopyContent.DataContext = repo.WorkingCopy;
+            window.WorkingCopyContent.DataContext = workingCopy;
             window.DataContext = page;
             page.IsWorkingCopyOpen = true;
+            workingCopy.RequestCloseAfterCommit += window.CloseAfterCommit;
 
             try
             {
@@ -48,10 +50,17 @@ namespace SourceGit.Views
             }
             finally
             {
+                workingCopy.RequestCloseAfterCommit -= window.CloseAfterCommit;
                 page.IsWorkingCopyOpen = false;
                 if (previousFocus is { IsEffectivelyVisible: true } && TopLevel.GetTopLevel(previousFocus) == owner)
                     previousFocus.Focus();
             }
+        }
+
+        private void CloseAfterCommit()
+        {
+            if (IsVisible && DataContext is ViewModels.LauncherPage { Popup: null })
+                Close();
         }
 
         protected override void OnOpened(EventArgs e)

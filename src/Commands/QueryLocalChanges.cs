@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -25,6 +26,22 @@ namespace SourceGit.Commands
                 builder.Append("status -uno --ignore-submodules=dirty --porcelain");
 
             Args = builder.ToString();
+        }
+
+        public async Task<bool> IsUnstagedEmptyAsync()
+        {
+            var result = await ReadToEndAsync().ConfigureAwait(false);
+            if (!result.IsSuccess)
+                return false;
+
+            // In porcelain v1, the second status character represents the working tree.
+            foreach (var line in result.StdOut.AsSpan().EnumerateLines())
+            {
+                if (!line.IsEmpty && (line.Length < 3 || line[1] != ' '))
+                    return false;
+            }
+
+            return true;
         }
 
         public async Task<List<Models.Change>> GetResultAsync()

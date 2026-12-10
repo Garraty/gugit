@@ -8,6 +8,8 @@ namespace SourceGit.ViewModels
 {
     public class WorkingCopy : ObservableObject
     {
+        public event Action RequestCloseAfterCommit;
+
         public Repository Repository
         {
             get => _repo;
@@ -735,9 +737,15 @@ namespace SourceGit.ViewModels
                 }
             }
 
+            var close = succ && RequestCloseAfterCommit != null &&
+                await new Commands.QueryLocalChanges(_repo.FullPath).IsUnstagedEmptyAsync();
+
             _repo.MarkBranchesDirtyManually();
             _repo.RefreshSubmodules(); // Committing will not change submodule's HEAD (stage already changes it), So we need refresh submodules here manually.
             IsCommitting = false;
+
+            if (close)
+                RequestCloseAfterCommit?.Invoke();
         }
 
         private List<Models.Change> GetVisibleChanges(List<Models.Change> changes)
