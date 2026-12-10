@@ -66,6 +66,20 @@ namespace SourceGit.ViewModels
             get => Backend is Models.Branch { IsDetachedHead: true } ? "(Detached)" : (Counter > 0 ? $"({Counter})" : string.Empty);
         }
 
+        public string TrackingStatusSuffix
+        {
+            get
+            {
+                if (Backend is not Models.Branch { IsLocal: true } branch)
+                    return string.Empty;
+
+                if (branch.IsUpstreamInSync)
+                    return " =";
+
+                return branch.IsTrackStatusVisible ? $" ({branch.TrackStatusDescription})" : string.Empty;
+            }
+        }
+
         private Models.FilterMode _filterMode = Models.FilterMode.None;
         private bool _isExpanded = false;
         private CornerRadius _cornerRadius = new CornerRadius(4);

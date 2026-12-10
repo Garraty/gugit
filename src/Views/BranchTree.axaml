@@ -151,7 +151,7 @@
             <Grid Grid.Column="1"
                   Height="24"
                   Background="Transparent"
-                  ColumnDefinitions="18,*,Auto,Auto,Auto"
+                  ColumnDefinitions="18,*,Auto,24"
                   DoubleTapped="OnDoubleTappedBranchNode">
 
               <!-- Icon -->
@@ -160,13 +160,17 @@
                                     VerticalAlignment="Center"
                                     IsExpanded="{Binding IsExpanded}"/>
 
-              <!-- Name -->
-              <TextBlock Grid.Column="1"
-                         FontWeight="{Binding IsCurrent, Converter={x:Static c:BoolConverters.IsBoldToFontWeight}}"
-                         TextTrimming="CharacterEllipsis">
-                <Run Text="{Binding Name}"/>
-                <Run Text="{Binding BranchesCount}" Foreground="{DynamicResource Brush.FG2}"/>
-              </TextBlock>
+              <!-- Name and tracking status -->
+              <DockPanel Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <TextBlock DockPanel.Dock="Right"
+                           Foreground="{DynamicResource Brush.FG1}"
+                           Text="{Binding TrackingStatusSuffix}"/>
+                <TextBlock FontWeight="{Binding IsCurrent, Converter={x:Static c:BoolConverters.IsBoldToFontWeight}}"
+                           TextTrimming="CharacterEllipsis">
+                  <Run Text="{Binding Name}"/>
+                  <Run Text="{Binding BranchesCount}" Foreground="{DynamicResource Brush.FG2}"/>
+                </TextBlock>
+              </DockPanel>
 
               <!-- Upstream invalid tip -->
               <Border Grid.Column="2"
@@ -177,16 +181,8 @@
                 <Path Data="{StaticResource Icons.Error}" Fill="DarkOrange"/>
               </Border>
 
-              <!-- Tracking status -->
-              <v:BranchTreeNodeTrackStatusPresenter Grid.Column="3"
-                                                    VerticalAlignment="Center"
-                                                    FontFamily="{DynamicResource Fonts.Monospace}"
-                                                    FontSize="10"
-                                                    Foreground="{DynamicResource Brush.BadgeFG}"
-                                                    Background="{DynamicResource Brush.Badge}"/>
-
               <!-- Filter Mode Switcher -->
-              <v:FilterModeSwitchButton Grid.Column="4"
+              <v:FilterModeSwitchButton Grid.Column="3"
                                         Width="12"
                                         Margin="4,0,8,0"
                                         Mode="{Binding FilterMode}"/>
