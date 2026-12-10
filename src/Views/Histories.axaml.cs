@@ -347,6 +347,27 @@ namespace SourceGit.Views
             InitializeComponent();
         }
 
+        internal void FocusCommitList() => CommitListContainer.Focus(NavigationMethod.Directional);
+
+        internal void FocusChanges()
+        {
+            if (DataContext is not ViewModels.Histories vm)
+                return;
+
+            vm.IsCollapseDetails = false;
+            vm.SelectedBottomTabIndex = 0;
+            UpdateLayout();
+
+            var panel = ChangesTabContent.FindDescendantOfType<Border>(
+                includeSelf: false, predicate: b => b.IsEffectivelyVisible && b.Classes.Contains("history_changes_list"));
+            if (panel == null || panel.IsKeyboardFocusWithin)
+                return;
+
+            panel.FindDescendantOfType<ChangeCollectionView>()?.TakeFocus();
+            if (!panel.IsKeyboardFocusWithin)
+                panel.Focus();
+        }
+
         public async Task GotoParent()
         {
             if (DataContext is not ViewModels.Histories vm)

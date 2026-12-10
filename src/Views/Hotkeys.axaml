@@ -89,15 +89,15 @@
                    FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Increase}}"
                    Margin="0,8"/>
 
-        <Grid RowDefinitions="20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20" ColumnDefinitions="150,*">
+        <Grid RowDefinitions="20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20" ColumnDefinitions="150,*">
           <TextBlock Grid.Row="0" Grid.Column="0" Classes="bold" Text="{OnPlatform Ctrl+1, macOS=⌘+1}"/>
-          <TextBlock Grid.Row="0" Grid.Column="1" Margin="16,0,0,0" Text="Switch to 'Dashboard'" />
+          <TextBlock Grid.Row="0" Grid.Column="1" Margin="16,0,0,0" Text="Focus the branch tree" />
 
-          <TextBlock Grid.Row="1" Grid.Column="0" Classes="bold" Text="{OnPlatform Ctrl+2 / Ctrl+Space, macOS=⌘+2 / Ctrl+Space}"/>
-          <TextBlock Grid.Row="1" Grid.Column="1" Margin="16,0,0,0" Text="Open Local Changes" />
+          <TextBlock Grid.Row="1" Grid.Column="0" Classes="bold" Text="{OnPlatform Ctrl+2, macOS=⌘+2}"/>
+          <TextBlock Grid.Row="1" Grid.Column="1" Margin="16,0,0,0" Text="Focus the commit list" />
 
           <TextBlock Grid.Row="2" Grid.Column="0" Classes="bold" Text="{OnPlatform Ctrl+3, macOS=⌘+3}"/>
-          <TextBlock Grid.Row="2" Grid.Column="1" Margin="16,0,0,0" Text="Switch to 'Stashes'" />
+          <TextBlock Grid.Row="2" Grid.Column="1" Margin="16,0,0,0" Text="Focus the Changes tree" />
           
           <TextBlock Grid.Row="3" Grid.Column="0" Classes="bold" Text="{OnPlatform Ctrl+Shift+F, macOS=⌘+⇧+F}"/>
           <TextBlock Grid.Row="3" Grid.Column="1" Margin="16,0,0,0" Text="Toggle commit search panel" />
@@ -143,6 +143,9 @@
 
           <TextBlock Grid.Row="17" Grid.Column="0" Classes="bold" Text="{x:Static v:DiffView.ExternalMergeToolShortcut}"/>
           <TextBlock Grid.Row="17" Grid.Column="1" Margin="16,0,0,0" Text="Open selected diff in external merge tool"/>
+
+          <TextBlock Grid.Row="18" Grid.Column="0" Classes="bold" Text="Ctrl+Space"/>
+          <TextBlock Grid.Row="18" Grid.Column="1" Margin="16,0,0,0" Text="Open Local Changes"/>
         </Grid>
       </StackPanel>
     </Border>

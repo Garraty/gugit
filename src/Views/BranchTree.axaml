@@ -9,8 +9,10 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="SourceGit.Views.BranchTree"
              x:Name="ThisControl">
+  <Panel>
   <ListBox x:Name="BranchesPresenter"
            Classes="repo_left_content_list"
+           Focusable="True"
            ItemsSource="{Binding #ThisControl.Rows}"
            SelectionMode="Multiple"
            SelectionChanged="OnNodesSelectionChanged"
@@ -192,4 +194,6 @@
       </DataTemplate>
     </ListBox.ItemTemplate>
   </ListBox>
+    <Border Classes="pane_focus_outline" IsVisible="{Binding #BranchesPresenter.IsKeyboardFocusWithin}"/>
+  </Panel>
 </UserControl>

@@ -114,7 +114,8 @@
         </Grid>
 
         <!-- Changes -->
-        <Border Grid.Row="1" CornerRadius="4,4,0,0" Margin="0,4,0,0" BorderBrush="{DynamicResource Brush.Border2}" BorderThickness="1">
+        <Border Grid.Row="1" CornerRadius="4,4,0,0" Margin="0,4,0,0"
+                Classes="history_changes_list" Focusable="True" IsTabStop="False" BorderThickness="1">
           <Border CornerRadius="4,4,0,0" Background="{DynamicResource Brush.Contents}" ClipToBounds="True">
             <v:ChangeCollectionView ViewMode="{Binding Source={x:Static vm:Preferences.Instance}, Path=ChangeViewMode}"
                                     EnableCompactFolders="{Binding Source={x:Static vm:Preferences.Instance}, Path=EnableCompactFoldersInChangesTree}"

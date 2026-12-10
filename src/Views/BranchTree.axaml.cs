@@ -227,6 +227,16 @@ namespace SourceGit.Views
             InitializeComponent();
         }
 
+        internal void TakeFocus()
+        {
+            if (BranchesPresenter.IsKeyboardFocusWithin)
+                return;
+
+            var index = Math.Max(0, BranchesPresenter.SelectedIndex);
+            if (BranchesPresenter.ContainerFromIndex(index)?.Focus() != true)
+                BranchesPresenter.Focus();
+        }
+
         public void Select(Models.Branch branch, bool focus = false)
         {
             if (branch == null)

@@ -47,7 +47,7 @@
     <StackPanel Grid.Column="1" Orientation="Horizontal">
       <Button Classes="icon_button" Width="32" Margin="0,0,16,0" IsVisible="{Binding !IsBare}"
               AutomationProperties.Name="Open Local Changes" Click="OnOpenWorkingCopy"
-              ToolTip.Tip="{OnPlatform 'Open Local Changes (Ctrl+2)', macOS='Open Local Changes (⌘+2)'}">
+              ToolTip.Tip="Open Local Changes (Ctrl+Space)">
         <Path Width="14" Height="14" Data="{StaticResource Icons.Changes}"/>
       </Button>
 

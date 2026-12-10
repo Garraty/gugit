@@ -348,6 +348,7 @@
       </Border>
 
       <v:LoadingIcon Width="48" Height="48" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsLoading}"/>
+      <Border Classes="pane_focus_outline" IsVisible="{Binding #CommitListContainer.IsKeyboardFocusWithin}"/>
     </Grid>
 
     <GridSplitter Grid.Column="1"
@@ -436,7 +437,7 @@
               <TextBlock Classes="tab_header" Text="CHANGES"/>
             </Border>
           </TabItem.Header>
-          <ContentControl Content="{Binding DetailContext}" IsVisible="{Binding !IsCollapseDetails}">
+          <ContentControl x:Name="ChangesTabContent" Content="{Binding DetailContext}" IsVisible="{Binding !IsCollapseDetails}">
             <ContentControl.DataTemplates>
               <DataTemplate DataType="vm:CommitDetail">
                 <v:CommitChanges Margin="4,0"/>
@@ -468,7 +469,7 @@
                       <v:ChangeViewModeSwitcher Grid.Column="1" Width="18" Height="18" Margin="4,0,0,0"
                                                 ViewMode="{Binding Source={x:Static vm:Preferences.Instance}, Path=ChangeViewMode, Mode=TwoWay}"/>
                     </Grid>
-                    <Border Grid.Row="1" Margin="0,4,0,0" BorderBrush="{DynamicResource Brush.Border2}"
+                    <Border Grid.Row="1" Margin="0,4,0,0" Classes="history_changes_list" Focusable="True" IsTabStop="False"
                             Background="{DynamicResource Brush.Contents}" BorderThickness="1" CornerRadius="4" ClipToBounds="True">
                       <Grid>
                         <v:ChangeCollectionView ViewMode="{Binding Source={x:Static vm:Preferences.Instance}, Path=ChangeViewMode}"

@@ -11,6 +11,21 @@
     </StackPanel>
   </Design.PreviewWith>
 
+  <Style Selector="Border.pane_focus_outline">
+    <Setter Property="IsHitTestVisible" Value="False"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="2"/>
+  </Style>
+
+  <Style Selector="Border.history_changes_list">
+    <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border2}"/>
+  </Style>
+
+  <Style Selector="v|Histories Border.history_changes_list:focus-within">
+    <Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}"/>
+  </Style>
+
   <Style Selector="Window">
     <Style.Resources>
       <SolidColorBrush x:Key="SystemControlErrorTextForegroundBrush" Color="Red"/>

@@ -86,6 +86,38 @@ namespace SourceGit.Views
             InitializeComponent();
         }
 
+        internal void FocusDashboardPane(Key key)
+        {
+            if (DataContext is not ViewModels.Repository repo)
+                return;
+
+            repo.SelectedViewIndex = 0;
+            switch (key)
+            {
+                case Key.D1 or Key.NumPad1:
+                    repo.Histories.IsSearchingCommits = false;
+                    if (LocalBranchTree.Rows.Count > 0)
+                    {
+                        repo.IsLocalBranchGroupExpanded = true;
+                        UpdateLayout();
+                        LocalBranchTree.TakeFocus();
+                    }
+                    else if (RemoteBranchTree.Rows.Count > 0)
+                    {
+                        repo.IsRemoteGroupExpanded = true;
+                        UpdateLayout();
+                        RemoteBranchTree.TakeFocus();
+                    }
+                    break;
+                case Key.D2 or Key.NumPad2:
+                    HistoriesView.FocusCommitList();
+                    break;
+                case Key.D3 or Key.NumPad3:
+                    HistoriesView.FocusChanges();
+                    break;
+            }
+        }
+
         protected override void OnLoaded(RoutedEventArgs e)
         {
             base.OnLoaded(e);

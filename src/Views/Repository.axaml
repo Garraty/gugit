@@ -48,25 +48,11 @@
           </ItemsPanelTemplate>
         </ListBox.ItemsPanel>
 
-        <ListBoxItem ToolTip.Placement="Right">
-          <ToolTip.Tip>
-            <TextBlock>
-              <Run Text="Dashboard" Foreground="{DynamicResource Brush.FG1}"/>
-              <Run Text=" "/>
-              <Run Text="{OnPlatform Ctrl+1, macOS=⌘+1}" FontSize="11" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
-            </TextBlock>
-          </ToolTip.Tip>
+        <ListBoxItem ToolTip.Placement="Right" ToolTip.Tip="Dashboard">
           <Path Classes="icon" Data="{StaticResource Icons.Dashboard}"/>
         </ListBoxItem>
 
-        <ListBoxItem IsVisible="{Binding !IsBare}" ToolTip.Placement="Right">
-          <ToolTip.Tip>
-            <TextBlock>
-              <Run Text="Stashes" Foreground="{DynamicResource Brush.FG1}"/>
-              <Run Text=" "/>
-              <Run Text="{OnPlatform Ctrl+3, macOS=⌘+3}" FontSize="11" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
-            </TextBlock>
-          </ToolTip.Tip>
+        <ListBoxItem IsVisible="{Binding !IsBare}" ToolTip.Placement="Right" ToolTip.Tip="Stashes">
           <Grid>
             <Path Classes="icon" Data="{StaticResource Icons.Stashes}"/>
             <Border Height="14"
@@ -797,7 +783,7 @@
                   </Border>
 
                   <!-- History -->
-                  <v:Histories Grid.Row="2"
+                  <v:Histories Grid.Row="2" x:Name="HistoriesView"
                                DataContext="{Binding Histories, Mode=OneWay}"
                                CurrentBranch="{Binding CurrentBranch, Mode=OneWay}"
                                Bisect="{Binding Bisect, Mode=OneWay}"

@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.VisualTree;
 
 namespace SourceGit.Views
 {
@@ -42,7 +43,7 @@ namespace SourceGit.Views
                 CaptionHeight = new GridLength(38);
 
             InitializeComponent();
-            AddHandler(KeyDownEvent, OnOpenLocalChangesShortcut, RoutingStrategies.Tunnel);
+            AddHandler(KeyDownEvent, OnRepositoryShortcut, RoutingStrategies.Tunnel);
             PositionChanged += OnPositionChanged;
 
             var layout = ViewModels.Preferences.Instance.Layout;
@@ -127,14 +128,26 @@ namespace SourceGit.Views
             }
         }
 
-        private async void OnOpenLocalChangesShortcut(object sender, KeyEventArgs e)
+        private async void OnRepositoryShortcut(object sender, KeyEventArgs e)
         {
-            if (e is { Key: Key.Space, KeyModifiers: KeyModifiers.Control } &&
-                DataContext is ViewModels.Launcher { CommandPalette: null } launcher &&
-                launcher.ActivePage is { Popup: null, Data: ViewModels.Repository { IsBare: false, IsDashboardVisible: true } } page)
+            if (DataContext is not ViewModels.Launcher { CommandPalette: null } launcher ||
+                launcher.ActivePage is not { Popup: null, Data: ViewModels.Repository repo } page)
+                return;
+
+            if (e is { Key: Key.Space, KeyModifiers: KeyModifiers.Control } && !repo.IsBare && repo.IsDashboardVisible)
             {
                 e.Handled = true;
                 await WorkingCopyWindow.ShowAsync(this, page);
+                return;
+            }
+
+            var cmdKey = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
+            if (e.KeyModifiers == cmdKey &&
+                e.Key is Key.D1 or Key.NumPad1 or Key.D2 or Key.NumPad2 or Key.D3 or Key.NumPad3 &&
+                this.FindDescendantOfType<Repository>() is { } repositoryView)
+            {
+                repositoryView.FocusDashboardPane(e.Key);
+                e.Handled = true;
             }
         }
 
@@ -269,18 +282,6 @@ namespace SourceGit.Views
                 {
                     switch (e.Key)
                     {
-                        case Key.D1 or Key.NumPad1:
-                            repo.SelectedViewIndex = 0;
-                            e.Handled = true;
-                            return;
-                        case Key.D2 or Key.NumPad2:
-                            e.Handled = true;
-                            await WorkingCopyWindow.ShowAsync(this, vm.ActivePage);
-                            return;
-                        case Key.D3 or Key.NumPad3 when !repo.IsBare:
-                            repo.SelectedViewIndex = 1;
-                            e.Handled = true;
-                            return;
                         case Key.P when e.KeyModifiers.HasFlag(KeyModifiers.Shift):
                             vm.CommandPalette = new ViewModels.RepositoryCommandPalette(repo);
                             e.Handled = true;
