@@ -3,7 +3,6 @@ using System.Collections.Generic;
 
 using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.VisualTree;
 
 namespace SourceGit.Views
 {
@@ -48,13 +47,7 @@ namespace SourceGit.Views
             if (DataContext is ViewModels.CommitDetail detail && sender is Grid { DataContext: Models.Change change })
             {
                 detail.ChangeSelection = new(new List<Models.Change> { change });
-                if (this.FindAncestorOfType<Histories>()?.DataContext is ViewModels.Histories histories)
-                {
-                    histories.SelectedBottomTabIndex = 0;
-                    histories.IsCollapseDetails = false;
-                }
-                else
-                    detail.ActiveTabIndex = 1;
+                detail.ActiveTabIndex = 1;
             }
 
             e.Handled = true;

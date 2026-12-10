@@ -365,7 +365,16 @@
       <ContentControl Grid.Row="1" Content="{Binding DetailContext}">
         <ContentControl.DataTemplates>
           <DataTemplate DataType="vm:CommitDetail">
-            <v:CommitInformation/>
+            <ScrollViewer Margin="4,0,0,0"
+                          Offset="{Binding ScrollOffset, Mode=TwoWay}"
+                          HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+              <v:CommitBaseInfo Classes="dashboard"
+                                Content="{Binding Commit}"
+                                FullMessage="{Binding FullMessage}"
+                                SignInfo="{Binding SignInfo}"
+                                WebLinks="{Binding WebLinks}"
+                                Margin="0,0,12,0"/>
+            </ScrollViewer>
           </DataTemplate>
           <DataTemplate DataType="vm:WorkingCopyHistoryRow">
             <Grid ColumnDefinitions="96,*" Margin="0,8" VerticalAlignment="Top">

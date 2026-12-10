@@ -9,14 +9,31 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="SourceGit.Views.CommitBaseInfo"
              x:Name="ThisControl">
+  <UserControl.Styles>
+    <Style Selector="v|CommitBaseInfo:not(.dashboard) Grid#CommitMetadata">
+      <Setter Property="Grid.Row" Value="2"/>
+    </Style>
+    <Style Selector="v|CommitBaseInfo:not(.dashboard) UniformGrid#CommitIdentity">
+      <Setter Property="Rows" Value="1"/>
+    </Style>
+    <Style Selector="v|CommitBaseInfo.dashboard UniformGrid#CommitIdentity">
+      <Setter Property="Grid.Row" Value="2"/>
+      <Setter Property="Columns" Value="1"/>
+      <Setter Property="RowSpacing" Value="12"/>
+    </Style>
+    <Style Selector="v|CommitBaseInfo.dashboard v|Avatar.commit_identity">
+      <Setter Property="IsVisible" Value="False"/>
+    </Style>
+  </UserControl.Styles>
+
   <UserControl.DataTemplates>
     <DataTemplate DataType="m:Commit">
-      <StackPanel Orientation="Vertical">
+      <Grid RowDefinitions="Auto,Auto,Auto">
         <!-- Author & Committer -->
-        <UniformGrid Rows="1" Margin="0,8">
+        <UniformGrid x:Name="CommitIdentity" Margin="0,8">
           <!-- Author -->
-          <Grid ColumnDefinitions="96,*">
-            <v:Avatar Grid.Column="0" Width="64" Height="64" HorizontalAlignment="Right" User="{Binding Author}"/>
+          <Grid ColumnDefinitions="Auto,*">
+            <v:Avatar Grid.Column="0" Classes="commit_identity" Width="64" Height="64" Margin="32,0,0,0" User="{Binding Author}"/>
             <StackPanel Grid.Column="1" Margin="16,0,4,0" Orientation="Vertical">
               <TextBlock Classes="group_header_label" Text="AUTHOR"/>
               <Border Margin="0,10,0,8" Background="Transparent" ToolTip.Tip="{Binding Author}" Tag="{Binding Author}" ContextRequested="OnUserContextRequested">
@@ -35,8 +52,8 @@
           </Grid>
 
           <!-- Committer -->
-          <Grid ColumnDefinitions="96,*" IsVisible="{Binding IsCommitterVisible}">
-            <v:Avatar Grid.Column="0" Width="64" Height="64" HorizontalAlignment="Right" User="{Binding Committer}"/>
+          <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding IsCommitterVisible}">
+            <v:Avatar Grid.Column="0" Classes="commit_identity" Width="64" Height="64" Margin="32,0,0,0" User="{Binding Committer}"/>
             <StackPanel Grid.Column="1" Margin="16,0,4,0" Orientation="Vertical">
               <TextBlock Classes="group_header_label" Text="COMMITTER"/>
               <Border Margin="0,10,0,8" Background="Transparent" ToolTip.Tip="{Binding Committer}" Tag="{Binding Committer}" ContextRequested="OnUserContextRequested">
@@ -56,10 +73,10 @@
         </UniformGrid>
 
         <!-- Line -->
-        <Rectangle Height=".65" Margin="8,8,0,8" Fill="{DynamicResource Brush.Border2}" VerticalAlignment="Center"/>
+        <Rectangle Grid.Row="1" Height=".65" Margin="8,8,0,8" Fill="{DynamicResource Brush.Border2}" VerticalAlignment="Center"/>
 
         <!-- Base Information -->
-        <Grid RowDefinitions="24,Auto,Auto,Auto" ColumnDefinitions="96,*">
+        <Grid x:Name="CommitMetadata" RowDefinitions="24,Auto,Auto,Auto" ColumnDefinitions="96,*">
           <!-- SHA -->
           <TextBlock Grid.Row="0" Grid.Column="0" Classes="info_label" VerticalAlignment="Top" Margin="0,4,0,0" Text="SHA" />
           <Grid Grid.Row="0" Grid.Column="1" ColumnDefinitions="*,Auto" Height="24" HorizontalAlignment="Left">
@@ -214,7 +231,7 @@
             </v:CommitMessagePresenter.DataTemplates>
           </v:CommitMessagePresenter>
         </Grid>
-      </StackPanel>
+      </Grid>
     </DataTemplate>
   </UserControl.DataTemplates>
 </UserControl>
