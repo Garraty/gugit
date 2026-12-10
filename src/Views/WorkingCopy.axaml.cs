@@ -309,8 +309,7 @@ namespace SourceGit.Views
                     var diffWithMerger = new MenuItem();
                     diffWithMerger.Header = "Open in External Merge Tool";
                     diffWithMerger.Icon = view.CreateMenuIcon("Icons.OpenWith");
-                    if (showShortcuts)
-                        diffWithMerger.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+D" : "Ctrl+Shift+D";
+                    diffWithMerger.Tag = DiffView.ExternalMergeToolShortcut;
                     diffWithMerger.Click += (_, ev) =>
                     {
                         vm.UseExternalDiffTool(change, true);
@@ -1004,8 +1003,7 @@ namespace SourceGit.Views
                     var openWithMerger = new MenuItem();
                     openWithMerger.Header = "Open in External Merge Tool";
                     openWithMerger.Icon = view.CreateMenuIcon("Icons.OpenWith");
-                    if (showShortcuts)
-                        openWithMerger.Tag = OperatingSystem.IsMacOS() ? "⌘+⇧+D" : "Ctrl+Shift+D";
+                    openWithMerger.Tag = DiffView.ExternalMergeToolShortcut;
                     openWithMerger.Click += (_, ev) =>
                     {
                         vm.UseExternalDiffTool(change, false);
