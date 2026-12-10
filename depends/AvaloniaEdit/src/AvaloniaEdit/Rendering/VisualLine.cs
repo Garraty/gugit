@@ -124,6 +124,13 @@ namespace AvaloniaEdit.Rendering
         /// </summary>
         public double Height { get; private set; }
 
+        internal double TextHeight { get; private set; }
+
+        internal void SetMinimumHeight(double height)
+        {
+            Height = Math.Max(TextHeight, height);
+        }
+
         /// <summary>
         /// Gets the Y position of the line. This is measured in device-independent pixels relative to the start of the document.
         /// </summary>
@@ -307,9 +314,10 @@ namespace AvaloniaEdit.Rendering
             double defaultLineHeight = TextView.DefaultLineHeight;
             _textLines = new ReadOnlyCollection<TextLine>(textLines);
 
-            Height = 0;
+            TextHeight = 0;
             foreach (var line in textLines)
-                Height += Math.Max(line.Height, defaultLineHeight);
+                TextHeight += Math.Max(line.Height, defaultLineHeight);
+            Height = TextHeight;
         }
 
         /// <summary>

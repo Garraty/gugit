@@ -237,7 +237,7 @@ namespace SourceGit.Views
 
                     var lastTextLine = line.TextLines[^1];
                     var startY = line.GetTextLineVisualYPosition(line.TextLines[0], VisualYPosition.LineTop) - textView.VerticalOffset;
-                    var endY = line.GetTextLineVisualYPosition(lastTextLine, VisualYPosition.LineBottom) - textView.VerticalOffset;
+                    var endY = startY + line.Height;
 
                     var bg = GetBrushByLineType(info.Type);
                     if (bg != null)
@@ -1212,6 +1212,15 @@ namespace SourceGit.Views
 
     public class SingleSideTextDiffPresenter : ThemedTextDiffPresenter
     {
+        public static readonly StyledProperty<SingleSideTextDiffPresenter> LineHeightPeerProperty =
+            AvaloniaProperty.Register<SingleSideTextDiffPresenter, SingleSideTextDiffPresenter>(nameof(LineHeightPeer));
+
+        public SingleSideTextDiffPresenter LineHeightPeer
+        {
+            get => GetValue(LineHeightPeerProperty);
+            set => SetValue(LineHeightPeerProperty, value);
+        }
+
         public SingleSideTextDiffPresenter() : base(new TextArea(), new TextDocument())
         {
             TextArea.LeftMargins.Add(new LineNumberMargin(true, false));
@@ -1222,6 +1231,9 @@ namespace SourceGit.Views
         protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
+
+            if (change.Property == LineHeightPeerProperty)
+                TextArea.TextView.SetLineHeightPeer(LineHeightPeer?.TextArea.TextView);
 
             if (change.Property == BlockNavigationProperty)
             {
@@ -1340,7 +1352,7 @@ namespace SourceGit.Views
                     startLine.GetTextLineVisualYPosition(startLine.TextLines[0], VisualYPosition.LineTop) - view.VerticalOffset :
                     0;
                 var rectEndY = endLine != null ?
-                    endLine.GetTextLineVisualYPosition(endLine.TextLines[^1], VisualYPosition.LineBottom) - view.VerticalOffset :
+                    endLine.VisualTop + endLine.Height - view.VerticalOffset :
                     view.Bounds.Height;
 
                 diff.GetCombinedRangeForSingleSide(ref startIdx, ref endIdx, IsOld);
@@ -1358,7 +1370,7 @@ namespace SourceGit.Views
                     if (index > lines.Count)
                         break;
 
-                    var endY = line.GetTextLineVisualYPosition(line.TextLines[^1], VisualYPosition.LineBottom);
+                    var endY = line.VisualTop + line.Height;
                     if (endY > y)
                     {
                         lineIdx = index - 1;
@@ -1386,7 +1398,7 @@ namespace SourceGit.Views
                     startLine.GetTextLineVisualYPosition(startLine.TextLines[0], VisualYPosition.LineTop) - view.VerticalOffset :
                     0;
                 var rectEndY = endLine != null ?
-                    endLine.GetTextLineVisualYPosition(endLine.TextLines[^1], VisualYPosition.LineBottom) - view.VerticalOffset :
+                    endLine.VisualTop + endLine.Height - view.VerticalOffset :
                     view.Bounds.Height;
 
                 diff.GetCombinedRangeForBothSides(ref startIdx, ref endIdx, IsOld);

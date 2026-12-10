@@ -53,6 +53,7 @@
             </Grid.ColumnDefinitions>
 
             <v:SingleSideTextDiffPresenter Grid.Column="0"
+                                           x:Name="OldDiffPresenter"
                                            IsOld="True"
                                            FileName="{Binding Option.Path}"
                                            Foreground="{DynamicResource Brush.FG1}"
@@ -68,7 +69,7 @@
                                            FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=EditorFontSize}"
                                            TabWidth="{Binding Source={x:Static vm:Preferences.Instance}, Path=EditorTabWidth}"
                                            UseSyntaxHighlighting="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseSyntaxHighlighting}"
-                                           WordWrap="False"
+                                           WordWrap="{Binding Source={x:Static vm:Preferences.Instance}, Path=EnableDiffViewWordWrap}"
                                            ShowHiddenSymbols="{Binding Source={x:Static vm:Preferences.Instance}, Path=ShowHiddenSymbolsInDiffView}"
                                            SelectedChunk="{Binding SelectedChunk, Mode=TwoWay}"
                                            BlockNavigation="{Binding BlockNavigation, Mode=OneWay}"/>
@@ -84,6 +85,7 @@
 
             <v:SingleSideTextDiffPresenter Grid.Column="2"
                                            IsOld="False"
+                                           LineHeightPeer="{Binding #OldDiffPresenter}"
                                            FileName="{Binding Option.Path}"
                                            Foreground="{DynamicResource Brush.FG1}"
                                            LineBrush="{DynamicResource Brush.Border2}"
@@ -98,7 +100,7 @@
                                            FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=EditorFontSize}"
                                            TabWidth="{Binding Source={x:Static vm:Preferences.Instance}, Path=EditorTabWidth}"
                                            UseSyntaxHighlighting="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseSyntaxHighlighting}"
-                                           WordWrap="False"
+                                           WordWrap="{Binding Source={x:Static vm:Preferences.Instance}, Path=EnableDiffViewWordWrap}"
                                            ShowHiddenSymbols="{Binding Source={x:Static vm:Preferences.Instance}, Path=ShowHiddenSymbolsInDiffView}"
                                            SelectedChunk="{Binding SelectedChunk, Mode=TwoWay}"
                                            BlockNavigation="{Binding BlockNavigation, Mode=OneWay}"/>

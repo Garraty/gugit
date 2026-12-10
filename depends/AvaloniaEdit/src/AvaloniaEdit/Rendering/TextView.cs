@@ -159,6 +159,7 @@ namespace AvaloniaEdit.Rendering
                 _heightTree = new HeightTree(newValue, DefaultLineHeight);
                 CachedElements = new TextViewCachedElements();
             }
+            ResetLineHeightPair();
             InvalidateMeasure();
             DocumentChanged?.Invoke(this, new DocumentChangedEventArgs(oldValue, newValue));
         }
@@ -173,6 +174,7 @@ namespace AvaloniaEdit.Rendering
 
         private void OnChanging(object sender, DocumentChangeEventArgs e)
         {
+            ResetLineHeightPair();
             Redraw(e.Offset, e.RemovalLength);
         }
 
@@ -220,6 +222,7 @@ namespace AvaloniaEdit.Rendering
                 InvalidateDefaultTextMetrics();
 
             UpdateBuiltinElementGeneratorsFromOptions();
+            ResetLineHeightPair();
             Redraw();
         }
 
@@ -868,6 +871,45 @@ namespace AvaloniaEdit.Rendering
 
         private Size _lastAvailableSize;
         private bool _inMeasure;
+        private TextView _lineHeightPeer;
+
+        /// <summary>
+        /// Pairs two unfolded text views with corresponding document lines. When both views wrap,
+        /// each pair occupies the height of its taller line.
+        /// </summary>
+        public void SetLineHeightPeer(TextView peer)
+        {
+            VerifyAccess();
+            if (ReferenceEquals(peer, this))
+                throw new ArgumentException("A text view cannot be paired with itself.", nameof(peer));
+            if (_lineHeightPeer == peer)
+                return;
+
+            var oldPeer = _lineHeightPeer;
+            ResetLineHeightPair();
+            _lineHeightPeer = null;
+            if (oldPeer != null)
+                oldPeer._lineHeightPeer = null;
+
+            if (peer != null)
+            {
+                peer.SetLineHeightPeer(null);
+                _lineHeightPeer = peer;
+                peer._lineHeightPeer = this;
+                ResetLineHeightPair();
+            }
+        }
+
+        private void ResetLineHeightPair()
+        {
+            if (_lineHeightPeer == null || (_canHorizontallyScroll && _lineHeightPeer._canHorizontallyScroll))
+                return;
+
+            _heightTree?.RebuildDocument();
+            _lineHeightPeer._heightTree?.RebuildDocument();
+            Redraw();
+            _lineHeightPeer.Redraw();
+        }
 
         /// <inheritdoc/>
         protected override Size MeasureOverride(Size availableSize)
@@ -878,7 +920,10 @@ namespace AvaloniaEdit.Rendering
 
             if (!_canHorizontallyScroll && !availableSize.Width.IsClose(_lastAvailableSize.Width))
             {
-                ClearVisualLines();
+                if (_lineHeightPeer == null)
+                    ClearVisualLines();
+                else
+                    ResetLineHeightPair();
             }
 
             _lastAvailableSize = availableSize;
@@ -1057,6 +1102,55 @@ namespace AvaloniaEdit.Rendering
             if (_heightTree.GetIsCollapsed(documentLine.LineNumber))
                 throw new InvalidOperationException("Trying to build visual line from collapsed line");
 
+            var visualLine = FormatVisualLine(documentLine, globalTextRunProperties, paragraphProperties,
+                elementGeneratorsArray, lineTransformersArray, availableSize);
+
+            MatchPeerLineHeight(visualLine);
+            _heightTree.SetHeight(documentLine, visualLine.Height);
+            return visualLine;
+        }
+
+        private void MatchPeerLineHeight(VisualLine visualLine)
+        {
+            var peer = _lineHeightPeer;
+            if (peer == null || _canHorizontallyScroll || peer._canHorizontallyScroll ||
+                peer._document?.LineCount != _document.LineCount || peer._lastAvailableSize.Width <= 0)
+                return;
+
+            // Format only the corresponding line, even when it is offscreen in the other view.
+            var lineNumber = visualLine.FirstDocumentLine.LineNumber;
+            var peerLine = peer._document.GetLineByNumber(lineNumber);
+            var peerVisualLine = peer.GetVisualLine(lineNumber);
+            var measuredLine = peerVisualLine;
+            if (measuredLine == null)
+            {
+                var properties = peer.CreateGlobalTextRunProperties();
+                measuredLine = peer.FormatVisualLine(peerLine, properties, peer.CreateParagraphProperties(properties),
+                    peer._elementGenerators.ToArray(), peer._lineTransformers.ToArray(), peer._lastAvailableSize);
+            }
+
+            visualLine.SetMinimumHeight(measuredLine.TextHeight);
+            if (peerVisualLine == null)
+                measuredLine.Dispose();
+
+            // Both height trees must know about padding so a shared scroll offset maps to the same row.
+            if (peer._heightTree.GetHeight(peerLine) != visualLine.Height)
+            {
+                peer._heightTree.SetHeight(peerLine, visualLine.Height);
+                if (peerVisualLine != null)
+                    peer.Redraw(peerVisualLine);
+                else
+                    peer.InvalidateMeasure();
+            }
+        }
+
+        private VisualLine FormatVisualLine(DocumentLine documentLine,
+                                   TextRunProperties globalTextRunProperties,
+                                   VisualLineTextParagraphProperties paragraphProperties,
+                                   IReadOnlyList<VisualLineElementGenerator> elementGeneratorsArray,
+                                   IReadOnlyList<IVisualLineTransformer> lineTransformersArray,
+                                   Size availableSize)
+        {
             //Debug.WriteLine("Building line " + documentLine.LineNumber);
 
             VisualLine visualLine = new VisualLine(this, documentLine);
@@ -1133,7 +1227,6 @@ namespace AvaloniaEdit.Rendering
                 lastLineBreak = textLine.TextLineBreak;
             }
             visualLine.SetTextLines(textLines);
-            _heightTree.SetHeight(visualLine.FirstDocumentLine, visualLine.Height);
             return visualLine;
         }
 
@@ -1952,6 +2045,7 @@ namespace AvaloniaEdit.Rendering
                 RecreateCachedElements();
                 // and we need to re-measure the font metrics:
                 InvalidateDefaultTextMetrics();
+                ResetLineHeightPair();
                 Redraw();
             }
             if (change.Property == ColumnRulerPenProperty)
@@ -2076,6 +2170,7 @@ namespace AvaloniaEdit.Rendering
                 if (_canHorizontallyScroll != value)
                 {
                     _canHorizontallyScroll = value;
+                    ResetLineHeightPair();
                     ClearVisualLines();
                     InvalidateMeasure();
                 }
