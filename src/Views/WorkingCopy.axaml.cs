@@ -157,12 +157,12 @@ namespace SourceGit.Views
             {
                 var changes = selection.Changes;
 
-                if (e.Key is Key.Space or Key.Enter)
+                if (e.PhysicalKey == PhysicalKey.S && e.KeyModifiers == KeyModifiers.None)
                 {
+                    e.Handled = true;
                     var next = StagedChangesView.GetNextChangeWithoutSelection();
                     await vm.UnstageChangesAsync(changes, next);
                     StagedChangesView.TakeFocus();
-                    e.Handled = true;
                 }
                 else if (e.Key is Key.O && e.KeyModifiers == cmdKey && changes.Count == 1)
                 {
@@ -1027,7 +1027,7 @@ namespace SourceGit.Views
                 var unstage = new MenuItem();
                 unstage.Header = "Unstage";
                 unstage.Icon = this.CreateMenuIcon("Icons.File.Remove");
-                unstage.Tag = "Enter/Space";
+                unstage.Tag = "S";
                 unstage.Click += async (_, e) =>
                 {
                     var next = StagedChangesView.GetNextChangeWithoutSelection();
@@ -1242,7 +1242,7 @@ namespace SourceGit.Views
                 var unstage = new MenuItem();
                 unstage.Header = string.Format("Unstage {0} files", changes.Count);
                 unstage.Icon = this.CreateMenuIcon("Icons.File.Remove");
-                unstage.Tag = "Enter/Space";
+                unstage.Tag = "S";
                 unstage.Click += async (_, e) =>
                 {
                     var next = StagedChangesView.GetNextChangeWithoutSelection();
