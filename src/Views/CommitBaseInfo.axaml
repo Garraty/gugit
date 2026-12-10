@@ -24,6 +24,39 @@
     <Style Selector="v|CommitBaseInfo.dashboard v|Avatar.commit_identity">
       <Setter Property="IsVisible" Value="False"/>
     </Style>
+    <Style Selector="Grid#CommitMetadata > TextBlock.info_label">
+      <Setter Property="Margin" Value="0,4,0,0"/>
+    </Style>
+    <Style Selector="v|CommitBaseInfo.dashboard Grid#CommitMetadata > TextBlock.info_label">
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="Margin" Value="16,4,0,0"/>
+    </Style>
+    <Style Selector="v|CommitBaseInfo.dashboard TextBlock.full_width_heading">
+      <Setter Property="Grid.ColumnSpan" Value="2"/>
+    </Style>
+    <Style Selector="v|CommitBaseInfo:not(.dashboard) Border#CommitRefs">
+      <Setter Property="Grid.Row" Value="2"/>
+      <Setter Property="Grid.Column" Value="1"/>
+      <Setter Property="Margin" Value="12,0,0,0"/>
+    </Style>
+    <Style Selector="v|CommitBaseInfo.dashboard Border#CommitRefs">
+      <Setter Property="Grid.Row" Value="3"/>
+      <Setter Property="Grid.ColumnSpan" Value="2"/>
+      <Setter Property="Margin" Value="16,0,4,0"/>
+    </Style>
+    <Style Selector="v|CommitBaseInfo.dashboard TextBlock#MessageHeading">
+      <Setter Property="Margin" Value="16,8,4,0"/>
+    </Style>
+    <Style Selector="v|CommitBaseInfo:not(.dashboard) SelectableTextBlock#MessageBody">
+      <Setter Property="Grid.Row" Value="4"/>
+      <Setter Property="Grid.Column" Value="1"/>
+      <Setter Property="Margin" Value="12,4,0,0"/>
+    </Style>
+    <Style Selector="v|CommitBaseInfo.dashboard SelectableTextBlock#MessageBody">
+      <Setter Property="Grid.Row" Value="5"/>
+      <Setter Property="Grid.ColumnSpan" Value="2"/>
+      <Setter Property="Margin" Value="16,4,4,0"/>
+    </Style>
   </UserControl.Styles>
 
   <UserControl.DataTemplates>
@@ -76,9 +109,9 @@
         <Rectangle Grid.Row="1" Height=".65" Margin="8,8,0,8" Fill="{DynamicResource Brush.Border2}" VerticalAlignment="Center"/>
 
         <!-- Base Information -->
-        <Grid x:Name="CommitMetadata" RowDefinitions="24,Auto,Auto,Auto" ColumnDefinitions="96,*">
+        <Grid x:Name="CommitMetadata" RowDefinitions="24,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="96,*">
           <!-- SHA -->
-          <TextBlock Grid.Row="0" Grid.Column="0" Classes="info_label" VerticalAlignment="Top" Margin="0,4,0,0" Text="SHA" />
+          <TextBlock Grid.Row="0" Grid.Column="0" Classes="info_label" VerticalAlignment="Top" Text="SHA"/>
           <Grid Grid.Row="0" Grid.Column="1" ColumnDefinitions="*,Auto" Height="24" HorizontalAlignment="Left">
             <TextBlock Text="{Binding SHA}" Margin="12,0,4,0" FontFamily="{DynamicResource Fonts.Monospace}"
                        VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding SHA}"/>
@@ -118,7 +151,7 @@
           </Grid>
 
           <!-- PARENTS -->
-          <TextBlock Grid.Row="1" Grid.Column="0" Classes="info_label" VerticalAlignment="Top" Margin="0,4,0,0" Text="PARENTS" IsVisible="{Binding Parents, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"/>
+          <TextBlock Grid.Row="1" Grid.Column="0" Classes="info_label" VerticalAlignment="Top" Text="PARENTS" IsVisible="{Binding Parents, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"/>
           <ItemsControl Grid.Row="1" Grid.Column="1" Height="24" Margin="12,0,0,0" ItemsSource="{Binding Parents}" IsVisible="{Binding Parents, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}">
             <ItemsControl.ItemsPanel>
               <ItemsPanelTemplate>
@@ -167,8 +200,8 @@
           </ItemsControl>
 
           <!-- REFS -->
-          <TextBlock Grid.Row="2" Grid.Column="0" Classes="info_label" VerticalAlignment="Top" Margin="0,4,0,0" Text="REFS" IsVisible="{Binding HasDecorators}"/>
-          <Border Grid.Row="2" Grid.Column="1" Margin="12,0,0,0" MinHeight="24" IsVisible="{Binding HasDecorators}">
+          <TextBlock Grid.Row="2" Classes="info_label full_width_heading" VerticalAlignment="Top" Text="REFS" IsVisible="{Binding HasDecorators}"/>
+          <Border x:Name="CommitRefs" MinHeight="24" IsVisible="{Binding HasDecorators}">
             <v:CommitRefsPresenter Foreground="{DynamicResource Brush.FG1}"
                                    FontSize="12"
                                    AllowWrap="True"
@@ -178,9 +211,8 @@
           </Border>
 
           <!-- Messages -->
-          <TextBlock Grid.Row="3" Grid.Column="0" Classes="info_label" VerticalAlignment="Top" Margin="0,4,0,0" Text="MESSAGE" />
-          <v:CommitMessagePresenter Grid.Row="3" Grid.Column="1"
-                                    Margin="12,4,0,0"
+          <TextBlock x:Name="MessageHeading" Grid.Row="4" Classes="info_label full_width_heading" VerticalAlignment="Top" Text="MESSAGE"/>
+          <v:CommitMessagePresenter x:Name="MessageBody"
                                     FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize}"
                                     Foreground="{DynamicResource Brush.FG1}"
                                     FullMessage="{Binding #ThisControl.FullMessage}"
